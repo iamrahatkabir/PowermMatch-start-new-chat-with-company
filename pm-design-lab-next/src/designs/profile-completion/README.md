@@ -14,13 +14,14 @@ flow/
   data.ts             ← fixed content: roles, tasks, courses, licenses, help texts (WHY), FAQ, benefits (BENINFO), policies, demo answers
   flow.ts             ← plain logic: nextQuestion(q, answers), checkAddress(), initials(), digits()
   storeLink.ts        ← openStore(): App Store on Apple devices, Google Play otherwise (search links until real app pages exist)
+  googleMaps.ts       ← loadGoogleMaps() (key: NEXT_PUBLIC_GOOGLE_MAPS_KEY in .env.local, not in git), MAP_STYLE
   liveJobs.ts         ← dummy live jobs across Denmark, MAP_TOUR (cities the camera visits), MAP_ZOOM, project() + tileGrid(points) for map tiles, tileUrl, MAP_ATTRIBUTION
   useProfileFlow.ts   ← all state + actions; returns a ProfileFlow (current StepView, primary button, header, crumbs, popups)
   ui/StepBody.tsx     ← the question area (role tiles, options, inputs, pay, photo, video, review, consent, welcome, done)
   ui/Screens.tsx      ← MobileScreen and DesktopScreen around the StepBody (header, progress, breadcrumbs, help cards, popups)
   ui/ProfileCreatedMobile.tsx ← phone "Profile created" screen, only in the Mobile View design (`<MobileScreen createdScreen />`): +1,000 PowerPoints, what happens next, app download
   ui/ProfileCreatedSheet.tsx ← phone "Profile created" pop-over (Mobile View B): coin, +PowerPoints, Redeem in the app, close
-  ui/LiveJobsLoading.tsx ← "Matching jobs for you" loading screen: moving Denmark map (OpenStreetMap tiles) + dummy job pins
+  ui/LiveJobsLoading.tsx ← "Matching jobs for you" loading screen: moving Denmark map (Google Maps with a key, else OpenStreetMap tiles) + dummy job pins
   ui/Modals.tsx       ← HelpModal, BenefitDetail, ExitModal (spin wheel / reserved reward), PolicySheet
   ui/BenefitAnimations.tsx ← PowerShop carousel, subscriptions, Salary Swipe, Spin wheel
   ui/icons.tsx        ← inline icons

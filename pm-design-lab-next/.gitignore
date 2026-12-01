@@ -6,3 +6,6 @@ src/lab/designs.generated.ts
 
 
 
+
+# local secrets (API keys)
+.env*.local

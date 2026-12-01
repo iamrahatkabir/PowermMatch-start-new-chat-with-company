@@ -2,17 +2,25 @@
 // "Matching jobs for you" loading screen (Profile Completion Mobile View B, after the pop-over is closed).
 // A live map of Denmark that glides from city to city, dummy job pins popping up on it,
 // and a white card in the middle with a spinner and the loading text.
-import { useEffect, useMemo, useRef } from 'react'
+// Map: Google Maps when NEXT_PUBLIC_GOOGLE_MAPS_KEY is set (flow/googleMaps.ts), otherwise OpenStreetMap tiles.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { asset } from '../data'
-import { LIVE_JOBS, MAP_ATTRIBUTION, MAP_TOUR, tileGrid, tileUrl, type LiveJob } from '../liveJobs'
+import { GOOGLE_MAPS_KEY, loadGoogleMaps, MAP_STYLE } from '../googleMaps'
+import { LIVE_JOBS, MAP_ATTRIBUTION, MAP_TOUR, MAP_ZOOM, project, tileGrid, tileUrl, unproject, type LiveJob } from '../liveJobs'
 
 type Props = {
-  /** Jobs shown as pins (default: dummy Copenhagen jobs) */
+  /** Jobs shown as pins (default: dummy jobs across Denmark) */
   jobs?: LiveJob[]
   /** Phone screen size the map is centred in */
   width?: number
   height?: number
 }
+
+/** The city being visited sits this far down the screen (above the loading card) */
+const FOCUS_Y = 0.27
+/** Seconds to glide from one city to the next */
+const HOP = 2.6
 
 function JobPin({ job, delay }: { job: LiveJob; delay: number }) {
   return (
@@ -35,25 +43,96 @@ function JobPin({ job, delay }: { job: LiveJob; delay: number }) {
   )
 }
 
-export function LiveJobsLoading({ jobs = LIVE_JOBS, width = 390, height = 844 }: Props) {
+const tourStops = (jobs: LiveJob[]) => MAP_TOUR.map((id) => jobs.find((j) => j.id === id)).filter((j): j is LiveJob => !!j)
+const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
+
+/** Google Maps version: the map glides by moving its camera; pins sit in an overlay that follows the map */
+function GoogleLiveMap({ jobs, height, onFail }: { jobs: LiveJob[]; height: number; onFail: () => void }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [pinHost, setPinHost] = useState<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    let raf = 0
+    let cancelled = false
+    let overlay: google.maps.OverlayView | null = null
+    let check: ReturnType<typeof setTimeout> | undefined
+    loadGoogleMaps().then((g) => {
+      if (cancelled || !box.current) return
+      // camera targets: each city placed at FOCUS_Y on the screen
+      const shift = (0.5 - FOCUS_Y) * height
+      const stops = tourStops(jobs).map((j) => { const p = project(j.lat, j.lon, MAP_ZOOM); return { x: p.x, y: p.y + shift } })
+      if (!stops.length) return
+      const first = unproject(stops[0].x, stops[0].y, MAP_ZOOM)
+      const map = new g.Map(box.current, {
+        center: { lat: first.lat, lng: first.lon }, zoom: MAP_ZOOM, styles: MAP_STYLE, backgroundColor: '#F2EFE9',
+        disableDefaultUI: true, gestureHandling: 'none', keyboardShortcuts: false, clickableIcons: false,
+      })
+
+      // pins: one overlay layer, each pin placed from its lat/lon on every redraw
+      const host = document.createElement('div')
+      class PinLayer extends g.OverlayView {
+        onAdd() { this.getPanes()?.overlayMouseTarget.appendChild(host) }
+        draw() {
+          const proj = this.getProjection()
+          if (!proj) return
+          host.querySelectorAll<HTMLElement>('[data-lat]').forEach((el) => {
+            const pt = proj.fromLatLngToDivPixel(new g.LatLng(Number(el.dataset.lat), Number(el.dataset.lon)))
+            if (pt) { el.style.left = `${pt.x}px`; el.style.top = `${pt.y - 14}px` }
+          })
+        }
+        onRemove() { host.remove() }
+      }
+      overlay = new PinLayer()
+      overlay.setMap(map)
+      setPinHost(host)
+
+      // glide city to city and back
+      const start = performance.now()
+      const legs = Math.max(1, stops.length - 1)
+      const tick = (now: number) => {
+        const t = (now - start) / 1000 / HOP
+        const cycle = t % (legs * 2)
+        const pos = cycle < legs ? cycle : legs * 2 - cycle
+        const i = Math.min(legs - 1, Math.floor(pos))
+        const k = ease(pos - i)
+        const a = stops[i]
+        const b = stops[Math.min(stops.length - 1, i + 1)]
+        const c = unproject(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, MAP_ZOOM)
+        map.moveCamera({ center: { lat: c.lat, lng: c.lon } })
+        raf = requestAnimationFrame(tick)
+      }
+      raf = requestAnimationFrame(tick)
+      // Google shows a "can't load Google Maps correctly" dialog when billing or the key is wrong: use OpenStreetMap then
+      check = setTimeout(() => { if (!cancelled && /can.t load Google Maps/i.test(box.current?.textContent ?? '')) onFail() }, 2000)
+    }).catch(() => { if (!cancelled) onFail() })
+    return () => { cancelled = true; cancelAnimationFrame(raf); clearTimeout(check); overlay?.setMap(null) }
+  }, [jobs, height, onFail])
+
+  return (
+    <>
+      <div ref={box} className="absolute inset-0" />
+      {pinHost && createPortal(jobs.map((j, i) => (
+        <div key={j.id} className="absolute" data-lat={j.lat} data-lon={j.lon}><JobPin job={j} delay={0.4 + i * 0.3} /></div>
+      )), pinHost)}
+    </>
+  )
+}
+
+/** OpenStreetMap version (no key): a block of map tiles that slides from city to city */
+function OsmLiveMap({ jobs, width, height }: { jobs: LiveJob[]; width: number; height: number }) {
   const grid = useMemo(() => tileGrid(jobs), [jobs])
   const map = useRef<HTMLDivElement>(null)
-
-  // glide the map from area to area ("here and there"); the visited pin sits above the loading card
   useEffect(() => {
     const el = map.current
     if (!el) return
-    const stops = MAP_TOUR.map((id) => jobs.find((j) => j.id === id)).filter((j): j is LiveJob => !!j)
-      .map((j) => grid.local(j.lat, j.lon))
-      .map(({ left, top }) => ({ transform: `translate(${Math.round(width / 2 - left)}px, ${Math.round(height * 0.27 - top)}px)` }))
+    const stops = tourStops(jobs).map((j) => grid.local(j.lat, j.lon))
+      .map(({ left, top }) => ({ transform: `translate(${Math.round(width / 2 - left)}px, ${Math.round(height * FOCUS_Y - top)}px)` }))
     if (stops.length < 2) return
-    const anim = el.animate(stops, { duration: stops.length * 2600, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
+    const anim = el.animate(stops, { duration: stops.length * HOP * 1000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
     return () => anim.cancel()
   }, [grid, jobs, width, height])
-
   return (
-    <div className="absolute inset-0 z-[6] overflow-hidden bg-[#F2EFE9]" style={{ animation: 'pmFade .35s ease-out both' }} role="status" aria-live="polite">
-      {/* map + pins (moving layer) */}
+    <>
       <div ref={map} className="absolute top-0 left-0" style={{ width: grid.width, height: grid.height }}>
         {grid.tiles.map((t) => (
           <img key={t.key} src={tileUrl(grid.zoom, t.x, t.y)} alt="" draggable={false}
@@ -61,9 +140,21 @@ export function LiveJobsLoading({ jobs = LIVE_JOBS, width = 390, height = 844 }:
         ))}
         {jobs.map((j, i) => {
           const p = grid.local(j.lat, j.lon)
-          return <div key={j.id} className="absolute" style={{ left: p.left, top: p.top - 14 }}><JobPin job={j} delay={0.4 + i * 0.35} /></div>
+          return <div key={j.id} className="absolute" style={{ left: p.left, top: p.top - 14 }}><JobPin job={j} delay={0.4 + i * 0.3} /></div>
         })}
       </div>
+      <span className="absolute right-2 bottom-2 rounded bg-white/80 px-1.5 py-0.5 text-[9px] leading-3 text-gray-500">{MAP_ATTRIBUTION}</span>
+    </>
+  )
+}
+
+export function LiveJobsLoading({ jobs = LIVE_JOBS, width = 390, height = 844 }: Props) {
+  const [useGoogle, setUseGoogle] = useState(!!GOOGLE_MAPS_KEY)
+  const [fail] = useState(() => () => setUseGoogle(false))
+
+  return (
+    <div className="absolute inset-0 z-[6] overflow-hidden bg-[#F2EFE9]" style={{ animation: 'pmFade .35s ease-out both' }} role="status" aria-live="polite">
+      {useGoogle ? <GoogleLiveMap jobs={jobs} height={height} onFail={fail} /> : <OsmLiveMap jobs={jobs} width={width} height={height} />}
 
       {/* top: live label */}
       <div className="absolute top-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5 shadow-sm">
@@ -79,8 +170,6 @@ export function LiveJobsLoading({ jobs = LIVE_JOBS, width = 390, height = 844 }:
           <span className="text-[13px] leading-[18px] text-gray-500">Checking live jobs near you</span>
         </div>
       </div>
-
-      <span className="absolute right-2 bottom-2 rounded bg-white/80 px-1.5 py-0.5 text-[9px] leading-3 text-gray-500">{MAP_ATTRIBUTION}</span>
     </div>
   )
 }

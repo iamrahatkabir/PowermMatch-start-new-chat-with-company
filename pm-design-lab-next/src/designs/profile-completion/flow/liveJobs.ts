@@ -49,6 +49,13 @@ export function project(lat: number, lon: number, zoom = MAP_ZOOM) {
   }
 }
 
+/** World pixels → lat/lon (inverse of project) */
+export function unproject(x: number, y: number, zoom = MAP_ZOOM) {
+  const scale = TILE * 2 ** zoom
+  const n = Math.PI - (2 * Math.PI * y) / scale
+  return { lat: (180 / Math.PI) * Math.atan(Math.sinh(n)), lon: (x / scale) * 360 - 180 }
+}
+
 /**
  * Tiles covering all points plus a margin (in tiles) so the phone never sees past the edge.
  * Positions are local px (top-left of the block = 0,0).

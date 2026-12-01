@@ -25,6 +25,7 @@ or the design system artifact unless a task changes them — their APIs are summ
 - `src/mock/index.ts` — shared mock data. Import from `@/mock`; add to it rather than inventing data inline. Inbox data types (`Conversation`, `ThreadItem`, `Attachment`, …) are in `src/mock/inbox-types.ts`, also exported from `@/mock`.
 - **Types:** every component has typed props (`type Props = {…}`), callbacks typed (`onX?: (v: string) => void`). No `any`, no `@ts-ignore`. Run `npx tsc --noEmit` before finishing a task; it must be clean.
 - `npm run new <slug> [count]` scaffolds a design; `npm run new <slug> +` copies the last variant to the next letter.
+- Secrets (API keys) go in `.env.local` (git-ignored), e.g. `NEXT_PUBLIC_GOOGLE_MAPS_KEY` for the Profile Completion loading map. Never put keys in code or the changelog.
 - `npm run dev` → http://localhost:3000. If 3000 is taken (the owner's separate PowerMatch Design Lab app also uses it), run `PORT=3001 npm run dev`.
 - Routes: `/` gallery · `/d/<slug>?v=B` one variant (toolbar; keys 1–9, ← →, H hides it; drag its grip to move it, double-click the grip to reset). A design can add its own toolbar buttons with `<ToolbarActions>` + `TOOLBAR_BUTTON` from `@/lab/ToolbarSlot`
 
