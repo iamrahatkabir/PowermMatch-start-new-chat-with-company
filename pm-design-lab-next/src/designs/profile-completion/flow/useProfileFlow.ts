@@ -375,14 +375,18 @@ export function useProfileFlow(opts: FlowOptions = {}): ProfileFlow {
     case 'prefTasks':
       view.title = 'Which tasks would you prefer to work with?'
       view.sub = 'Pick all you like. You can skip this.'
-      multi('prefTasks', TASKS)
+      // a task is either preferred or avoided: picking it here removes it from "avoid"
+      view.multi = TASKS.map((v): Option => ({ label: v, on: a.prefTasks.includes(v),
+        onClick: () => setA({ prefTasks: toggle(a.prefTasks, v), avoidTasks: a.avoidTasks.filter((x) => x !== v) }) }))
       if (a.prefTasks.length) cont(true)
       else skip()
       break
     case 'avoidTasks':
       view.title = 'Are there tasks you do not want to work with?'
       view.sub = 'We will not match you with jobs that are mainly these. You can skip this.'
-      multi('avoidTasks', TASKS.filter((x) => !a.prefTasks.includes(x)))
+      // always all tasks (even when every task was picked as preferred); picking one removes it from "preferred"
+      view.multi = TASKS.map((v): Option => ({ label: v, on: a.avoidTasks.includes(v),
+        onClick: () => setA({ avoidTasks: toggle(a.avoidTasks, v), prefTasks: a.prefTasks.filter((x) => x !== v) }) }))
       if (a.avoidTasks.length) cont(true)
       else skip()
       break

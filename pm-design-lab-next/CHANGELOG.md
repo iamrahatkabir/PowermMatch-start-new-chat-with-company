@@ -2,7 +2,12 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-01
+
+- **Profile Completion (all views):** "Are there tasks you do not want to work with?" always lists all 6 tasks, on mobile and web. Before, it hid tasks picked as preferred, so it was empty when all were picked. Now a task is either preferred or avoided: picking it on one list removes it from the other (`useProfileFlow.ts`). Owner asked: "this page in mobile view doesn't show options to select".
+
 ## 2026-11-30
+
 - **Profile Completion Web View (A):** background is now white with gray dots, same as Mobile View (was black). Owner asked: "change the background of webview to same as mobile view".
 - **Profile Completion Mobile View, Web View:** version label in the lab toolbar shortened to "Create profile" (was "Phone / Desktop full screen · Create profile button"). Owner asked: "make the version text short in the navigation bar".
 - **Profile Completion Mobile View (A):** background is now white with gray dots instead of black (new `background="dots"` option on `FullScreenPreview`; Web View stays dark). Owner asked: "change the background from black to white dotted".
