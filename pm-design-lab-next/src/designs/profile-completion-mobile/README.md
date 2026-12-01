@@ -4,4 +4,5 @@ Profile creation on the phone (390), full screen, opened as if the candidate cam
 
 | Version | File | What it is |
 |---|---|---|
-| A | `A.tsx` | `<FullScreenPreview device="mobile" source="direct" background="dots" />` from `profile-completion/parts/FullScreenPreview.tsx` |
+| A | `A.tsx` | `<FullScreenPreview device="mobile" source="direct" background="dots" />` from `profile-completion/parts/FullScreenPreview.tsx`; last step = full "Profile created" page (`flow/ui/ProfileCreatedMobile.tsx`) |
+| B | `B.tsx` | Same, with `createdScreen="sheet"`: last step = pop-over over the dimmed last screen (`flow/ui/ProfileCreatedSheet.tsx`: `done`, `onRedeem`, `onClose`). "Redeem in the app" → `openStore()` in `flow/storeLink.ts` (App Store on Apple devices, Google Play otherwise). After closing: `flow/ui/LiveJobsLoading.tsx` ("Matching jobs for you" over a moving OpenStreetMap map of Denmark with dummy job pins from `flow/liveJobs.ts`; props `jobs`, `width`, `height`) |

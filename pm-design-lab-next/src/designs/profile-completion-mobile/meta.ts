@@ -5,6 +5,7 @@ const meta: DesignMeta = {
   question: 'Profile creation on the phone (390), full screen',
   variants: {
     A: 'Create profile',
+    B: 'Pop-over',
   },
 }
 

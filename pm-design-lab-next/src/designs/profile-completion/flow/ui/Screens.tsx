@@ -1,12 +1,16 @@
 'use client'
 // Profile Completion and Next Steps — the two screens around the question:
 // MobileScreen (390 × 844 phone) and DesktopScreen (1440 × 900 web page). Both take the same ProfileFlow.
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import type { ProfileFlow } from '../useProfileFlow'
 import type { PrimaryAction } from '../types'
 import { BenefitDetail, ExitModal, HelpModal, PolicySheet } from './Modals'
 import { StepBody } from './StepBody'
+import { ProfileCreatedMobile } from './ProfileCreatedMobile'
+import { ProfileCreatedSheet } from './ProfileCreatedSheet'
+import { LiveJobsLoading } from './LiveJobsLoading'
+import { openStore } from '../storeLink'
 import { ArrowLeft, ArrowRight, ChatBubbles, Check, ChevronDown, ChevronRight, HelpCircle, Mic, Star, VideoCam } from './icons'
 
 const LOGO = '/brand/logo-mark.svg'
@@ -18,6 +22,13 @@ export function FlowKeyframes() {
 @keyframes pmSheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes pmFade{from{opacity:0}to{opacity:1}}
 @keyframes pmShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pmPop{0%{transform:scale(.4) rotate(-20deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes pmRing{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+@keyframes pmCoinFall{0%{transform:translateY(-60px) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(860px) rotate(var(--spin));opacity:0}}
+@keyframes pmSpin{to{transform:rotate(360deg)}}
+@keyframes pmShine{0%{background-position:100% 0}45%,100%{background-position:0% 0}}
+@keyframes pmTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}15%{opacity:1;transform:scale(1) rotate(45deg)}30%{opacity:0;transform:scale(.3) rotate(90deg)}}
+@keyframes pmPinPop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
 @keyframes pmPulse{0%,70%,100%{transform:scale(1)}35%{transform:scale(1.05)}}
 .pm-noscrollbar{scrollbar-width:none}.pm-noscrollbar::-webkit-scrollbar{display:none}`}</style>
   )
@@ -70,10 +81,25 @@ const SCRIM = 'absolute inset-0 bg-gray-700/45'
 const IOS = { fontFamily: "-apple-system,BlinkMacSystemFont,'SF Pro Text',var(--font-sans)" }
 const CHROME = { fontFamily: "system-ui,-apple-system,'Segoe UI',var(--font-sans)" }
 
-export function MobileScreen({ flow }: { flow: ProfileFlow }) {
+/** How the last step ("Profile created") looks on the phone */
+export type CreatedScreen = 'original' | 'page' | 'sheet'
+
+/**
+ * `createdScreen`: 'original' = the first done step; 'page' = full page (ProfileCreatedMobile);
+ * 'sheet' = pop-over (ProfileCreatedSheet) over the last screen the candidate saw (Check your answers), dimmed.
+ */
+export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow: ProfileFlow; createdScreen?: CreatedScreen }) {
+  // keep the last screen before "done" so the pop-over can sit on top of it
+  const before = useRef(live)
+  if (!live.isDone) before.current = live
+  const sheet = createdScreen === 'sheet' && live.isDone && !!live.view.done
+  const [sheetOpen, setSheetOpen] = useState(true)
+  useEffect(() => { if (live.isDone) setSheetOpen(true) }, [live.isDone])
+  const flow = sheet ? before.current : live
   const { view, primary } = flow
   return (
     <div className="relative flex h-[844px] w-[390px] flex-col overflow-hidden rounded-[28px] border border-gray-300 bg-white text-gray-900 shadow-xl">
+      {createdScreen === 'page' && flow.isDone && view.done ? <ProfileCreatedMobile done={view.done} primary={primary} logo={LOGO} /> : <>
       <div className="flex h-[60px] flex-none items-center justify-between px-5">
         <img src={LOGO} alt="PowerMatch" className="h-6" />
         {flow.showProgress && <span className="text-[13px] leading-[18px] font-medium tracking-[0.02em] text-gray-400">{flow.stepLabel}</span>}
@@ -106,6 +132,7 @@ export function MobileScreen({ flow }: { flow: ProfileFlow }) {
           <PrimaryButton p={primary} className="h-[52px]" />
         </div>
       )}
+      </>}
 
       {flow.media && (
         <div className="absolute inset-0 z-[5] flex items-center justify-center bg-black/35">
@@ -157,6 +184,10 @@ export function MobileScreen({ flow }: { flow: ProfileFlow }) {
           </div>
         </>
       )}
+      {sheet && live.view.done && (sheetOpen
+        ? <ProfileCreatedSheet done={live.view.done} onRedeem={openStore} onClose={() => setSheetOpen(false)} />
+        // closed: live map of Copenhagen while we match jobs
+        : <LiveJobsLoading />)}
     </div>
   )
 }

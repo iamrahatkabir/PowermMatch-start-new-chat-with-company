@@ -145,7 +145,7 @@ export type StepView = {
   review?: { title: string; value: string; onEdit: () => void }[]
   gdpr?: GdprView
   reqDoneText?: string
-  done?: { chip: string; title: string; text: string; phone: string; reward: Reward | null }
+  done?: { chip: string; title: string; text: string; phone: string; reward: Reward | null; firstName: string; points: number }
   alt?: { label: string; onClick: () => void; muted: boolean; loading: boolean; pin: boolean; found: boolean; denied: boolean }
 }
 

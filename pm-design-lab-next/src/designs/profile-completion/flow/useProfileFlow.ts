@@ -530,7 +530,7 @@ export function useProfileFlow(opts: FlowOptions = {}): ProfileFlow {
       break
     }
     case 'done':
-      view.done = { chip: 'Profile created', title: 'Companies can now find you', text: 'See who is interested and message them in the app.', phone: `+45 ${a.phone || '22 45 67 89'}`, reward: r }
+      view.done = { chip: 'Profile created', title: 'Companies can now find you', text: 'See who is interested and message them in the app.', phone: `+45 ${a.phone || '22 45 67 89'}`, reward: r, firstName: a.name.trim().split(/\s+/)[0] ?? '', points: 1000 }
       primary = { show: true, label: 'Download the app', arrow: false, disabled: false, tone: 'brand', onClick: noop }
       break
   }

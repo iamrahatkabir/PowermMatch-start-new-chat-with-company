@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { GripVertical } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import { getDesign } from './registry'
+import { ToolbarSlotContext } from './ToolbarSlot'
 
 // /d/<slug>?v=B — keys 1-9 / ← → switch variants, H hides the toolbar.
 // The toolbar can be dragged anywhere by its grip (remembered for every design in localStorage);
@@ -24,6 +25,7 @@ export function DesignPage({ slug }: { slug: string }) {
   const params = useSearchParams()
   const design = getDesign(slug)
   const [toolbar, setToolbar] = useState(true)
+  const [slot, setSlot] = useState<HTMLSpanElement | null>(null)
   const keys = design?.keys ?? []
   const v = params.get('v') ?? ''
   const current = keys.includes(v) ? v : keys[0]
@@ -93,7 +95,7 @@ export function DesignPage({ slug }: { slug: string }) {
   const Variant = current && design.components[current]
 
   return (
-    <>
+    <ToolbarSlotContext.Provider value={slot}>
       {Variant && <Variant key={current} />}
 
       {toolbar && (
@@ -124,9 +126,11 @@ export function DesignPage({ slug }: { slug: string }) {
               {k}{design.variants?.[k] && k === current && <span className="ml-1.5 hidden font-normal md:inline">{design.variants[k]}</span>}
             </button>
           ))}
+          {/* design's own buttons (ToolbarActions) */}
+          <span ref={setSlot} className="flex items-center gap-1 empty:hidden" />
           <span className="hidden whitespace-nowrap px-2 text-xs text-gray-400 lg:inline">1–9 · ← → · H hide</span>
         </div>
       )}
-    </>
+    </ToolbarSlotContext.Provider>
   )
 }
