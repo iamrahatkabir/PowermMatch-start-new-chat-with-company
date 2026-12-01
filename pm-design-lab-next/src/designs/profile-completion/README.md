@@ -1,0 +1,43 @@
+# Profile Completion and Next Steps (developer handoff)
+
+Candidate profile creation, one question per screen, on mobile (390) and desktop (1440). Ported 1:1 from the owner's `Profile Creation Step by Step V2.html`.
+
+## Where the code is
+
+| Version | Entry | What it is |
+|---|---|---|
+| A | `A.tsx` → `parts/ProfileCompletionLab.tsx` | Step by step V2: phone and desktop side by side, both driven by one flow |
+
+```
+flow/
+  types.ts            ← data shapes: Question, Answers, StepView (what a step shows), PrimaryAction, ExitView…
+  data.ts             ← fixed content: roles, tasks, courses, licenses, help texts (WHY), FAQ, benefits (BENINFO), policies, demo answers
+  flow.ts             ← plain logic: nextQuestion(q, answers), checkAddress(), initials(), digits()
+  useProfileFlow.ts   ← all state + actions; returns a ProfileFlow (current StepView, primary button, header, crumbs, popups)
+  ui/StepBody.tsx     ← the question area (role tiles, options, inputs, pay, photo, video, review, consent, welcome, done)
+  ui/Screens.tsx      ← MobileScreen and DesktopScreen around the StepBody (header, progress, breadcrumbs, help cards, popups)
+  ui/Modals.tsx       ← HelpModal, BenefitDetail, ExitModal (spin wheel / reserved reward), PolicySheet
+  ui/BenefitAnimations.tsx ← PowerShop carousel, subscriptions, Salary Swipe, Spin wheel
+  ui/icons.tsx        ← inline icons
+parts/ProfileCompletionLab.tsx ← PROTOTYPE ONLY: control bar (Fill demo data, Reset, Came from, Show exit popup)
+parts/FullScreenPreview.tsx    ← PROTOTYPE ONLY: one screen scaled to the window; used by the Mobile View and Web View designs
+```
+Images: `public/profile-completion/` (roles, benefits, welcome steps). Logo: `/brand/logo-mark.svg`.
+
+## Using it
+
+```tsx
+const flow = useProfileFlow({ source: 'gift', giftCard: 'IKEA', subscription: 'Wolt+' })
+<MobileScreen flow={flow} />   // or <DesktopScreen flow={flow} />
+```
+`source`: `direct` (Create profile button) · `spin` · `gift` · `sub`. It changes the welcome title, the reserved reward and the exit popup.
+
+## Flow
+
+welcome → role (or "Can't find your job title?" → reqTitle → reqPhone → reqDone) → address → dist → svend/svendYear (trades) or school → courses → company → from → current/to → tasks → subtasks → (next company or none) → prefTasks → avoidTasks → lic → licTypes → car → payPref → pay → photo → video → notes → name → phone → code → review → done.
+
+- 12 sections (`SECT`) drive the progress bar, "STEP n OF 12" and the desktop breadcrumbs.
+- Review: Edit jumps to a question; the flow returns to review when that group (`group()`) ends.
+- Create profile without ticking the terms shakes the consent box and shows an error.
+- Desktop: moving the mouse out at the top opens the "before you go" popup once (spin wheel for direct visitors, reserved reward otherwise; finish or text me a link).
+- Camera, microphone and location prompts are simulated (iOS alerts on mobile, Chrome bubbles on desktop).

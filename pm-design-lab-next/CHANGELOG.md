@@ -2,6 +2,14 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-11-30
+- **Profile Completion Web View (A):** background is now white with gray dots, same as Mobile View (was black). Owner asked: "change the background of webview to same as mobile view".
+- **Profile Completion Mobile View, Web View:** version label in the lab toolbar shortened to "Create profile" (was "Phone / Desktop full screen · Create profile button"). Owner asked: "make the version text short in the navigation bar".
+- **Profile Completion Mobile View (A):** background is now white with gray dots instead of black (new `background="dots"` option on `FullScreenPreview`; Web View stays dark). Owner asked: "change the background from black to white dotted".
+- **New designs: Profile Completion Mobile View, Profile Completion Web View (A):** the phone / desktop screen full screen, came from Create profile button; shared wrapper `profile-completion/parts/FullScreenPreview.tsx`. Removed the "Open phone / desktop full screen" buttons from Profile Completion and Next Steps (moved here). Owner asked: "two more categories, mobile view and web view; move the full screen buttons there".
+- **Profile Completion and Next Steps (A):** built from the owner's "Profile Creation Step by Step V2.html" in React/TS: phone (390) and desktop (1440) screens side by side, one question per screen, welcome benefits with animations, review, consent, done, exit popup with spin wheel, simulated camera/mic/location prompts, control bar (Fill demo data, Reset, Came from, full screen). Images in `public/profile-completion/`. Owner asked: "turn this HTML into Next.js React, in Profile completion".
+- **New design: Profile Completion and Next Steps (A):** empty canvas in the app shell (`profile-completion`), placeholder until designs are shared. Owner asked: "create a new category Profile Completion and Next Steps".
+
 ## 2026-11-27
 - **Notes in profile, Applicant/Candidate profile notes, Company profile notes (all versions):** AI summary at the top of Notes, from Test designs B: AI icon + "AI Summary of latest 20 notes" + type chips, Updated + refresh, fold arrow; all key points (up to 6), bulleted, 2 lines max in a 580px column. Updates when notes change. New `notes-profile/notes/AiNotesSummary.tsx`, `useAiSummary.ts`, `aiSummary.ts`, `AiMagicIcon.tsx`. Owner asked: "implement version B to all profiles".
 - **Test designs:** swapped C and D: C is now Timeline, D is By type. Owner asked: "move the D to C".
