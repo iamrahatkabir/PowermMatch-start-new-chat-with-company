@@ -23,7 +23,6 @@ export const Gallery = (p: P) => <svg {...line(p, 1.8)}><rect x="3" y="4" width=
 export const Calculator = (p: P) => <svg {...line(p, 1.8)}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h4" /></svg>
 export const Mic = (p: P) => <svg {...line(p, 1.8)}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
 export const Bell = (p: P) => <svg {...line(p, 1.8)}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>
-export const Handshake = (p: P) => <svg {...line(p, 1.8)}><path d="M3 11l4-4 4 2 3-2 7 4" /><path d="M7 7v7l5 5 2-2 2 1 3-3V11" /><path d="M11 15l2 2M13 13l2 2" /></svg>
 export const Plus = (p: P) => <svg {...line(p)}><path d="M12 5v14M5 12h14" /></svg>
 export const Cash = (p: P) => <svg {...line(p, 1.8)}><rect x="2.5" y="6" width="19" height="12" rx="2" /><circle cx="12" cy="12" r="2.5" /></svg>
 export const Message = (p: P) => <svg {...line(p, 1.8)}><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z" /></svg>

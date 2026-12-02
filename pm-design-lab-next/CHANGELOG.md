@@ -2,6 +2,15 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-02
+
+- **Profile Completion Mobile View (A, B):** after 8 seconds of "Matching jobs for you" the phone shows "Jobs for You" (from the owner's product screenshot): logo + menu, search (title, company, city or task) with filter and sort buttons, match cards (briefcase, title, green "Offer" badge, "97% Match" bar, City / Salary / Task / Distance), "See more matches" (5 at a time), empty state. 10 dummy carpenter matches incl. a long title and long tasks. `flow/ui/JobsForYou.tsx`, data `flow/matches.ts`, timing `MatchingThenJobs` in `Screens.tsx`. Owner asked: "matches loading shows for 8 seconds, then this jobs screen".
+- **Profile Completion (demo answers, all views):** demo name "Lars Sørensen" → "Rahat Kabir", so the success screen says "You're all set, Rahat". Owner asked: "name should be Rahat not Lars".
+- **Profile Completion Mobile View (A):** "In the app" badge removed from the +1,000 PowerPoints card. Owner asked: "remove in the app badge".
+- **Profile Completion Mobile View (A):** "Matching you with companies" step now uses the Lucide `Handshake` icon (was a hand-drawn one that didn't read as a handshake; removed from `flow/ui/icons.tsx`). Owner asked: "a handshaking icon from our icon library".
+- **Profile Completion Mobile View (A):** "Log in with … No password needed." line under the bottom button removed. Owner asked: "remove this text".
+- **Profile Completion Mobile View (A):** bottom button "Download the app" → "Redeem coins in the app" (opens App Store / Google Play, `openStore`); the "Matching you with companies" step gets a "View matches" button that opens the "Matching jobs for you" live map screen (same as B). `ProfileCreatedMobile` props: `done`, `logo`, `onRedeem`, `onViewMatches`. Owner asked: "we need Redeem coins in app, and a View matches button on Matching you with companies".
+
 ## 2026-12-01
 
 - **Profile Completion Mobile View (B):** loading map stays on OpenStreetMap: the Google key in `.env.local` is commented out, so Google is not loaded (no error dialog or delay). Google support stays in the code; remove the `#` in `.env.local` to turn it back on once billing works. Owner said: "keep OpenStreetMap".

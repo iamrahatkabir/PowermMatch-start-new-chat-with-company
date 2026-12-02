@@ -10,6 +10,7 @@ import { StepBody } from './StepBody'
 import { ProfileCreatedMobile } from './ProfileCreatedMobile'
 import { ProfileCreatedSheet } from './ProfileCreatedSheet'
 import { LiveJobsLoading } from './LiveJobsLoading'
+import { JobsForYou } from './JobsForYou'
 import { openStore } from '../storeLink'
 import { ArrowLeft, ArrowRight, ChatBubbles, Check, ChevronDown, ChevronRight, HelpCircle, Mic, Star, VideoCam } from './icons'
 
@@ -81,6 +82,19 @@ const SCRIM = 'absolute inset-0 bg-gray-700/45'
 const IOS = { fontFamily: "-apple-system,BlinkMacSystemFont,'SF Pro Text',var(--font-sans)" }
 const CHROME = { fontFamily: "system-ui,-apple-system,'Segoe UI',var(--font-sans)" }
 
+/** Seconds the "Matching jobs for you" map shows before "Jobs for You" */
+const MATCHING_SECONDS = 8
+
+/** "Matching jobs for you" live map, then the "Jobs for You" list */
+function MatchingThenJobs() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), MATCHING_SECONDS * 1000)
+    return () => clearTimeout(t)
+  }, [])
+  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" /> : <LiveJobsLoading />
+}
+
 /** How the last step ("Profile created") looks on the phone */
 export type CreatedScreen = 'original' | 'page' | 'sheet'
 
@@ -94,12 +108,14 @@ export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow:
   if (!live.isDone) before.current = live
   const sheet = createdScreen === 'sheet' && live.isDone && !!live.view.done
   const [sheetOpen, setSheetOpen] = useState(true)
-  useEffect(() => { if (live.isDone) setSheetOpen(true) }, [live.isDone])
+  // 'page': "View matches" opens the live map loading screen
+  const [matchesOpen, setMatchesOpen] = useState(false)
+  useEffect(() => { if (live.isDone) { setSheetOpen(true); setMatchesOpen(false) } }, [live.isDone])
   const flow = sheet ? before.current : live
   const { view, primary } = flow
   return (
     <div className="relative flex h-[844px] w-[390px] flex-col overflow-hidden rounded-[28px] border border-gray-300 bg-white text-gray-900 shadow-xl">
-      {createdScreen === 'page' && flow.isDone && view.done ? <ProfileCreatedMobile done={view.done} primary={primary} logo={LOGO} /> : <>
+      {createdScreen === 'page' && flow.isDone && view.done ? <ProfileCreatedMobile done={view.done} logo={LOGO} onRedeem={openStore} onViewMatches={() => setMatchesOpen(true)} /> : <>
       <div className="flex h-[60px] flex-none items-center justify-between px-5">
         <img src={LOGO} alt="PowerMatch" className="h-6" />
         {flow.showProgress && <span className="text-[13px] leading-[18px] font-medium tracking-[0.02em] text-gray-400">{flow.stepLabel}</span>}
@@ -187,7 +203,8 @@ export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow:
       {sheet && live.view.done && (sheetOpen
         ? <ProfileCreatedSheet done={live.view.done} onRedeem={openStore} onClose={() => setSheetOpen(false)} />
         // closed: live map of Copenhagen while we match jobs
-        : <LiveJobsLoading />)}
+        : <MatchingThenJobs />)}
+      {createdScreen === 'page' && live.isDone && matchesOpen && <MatchingThenJobs />}
     </div>
   )
 }

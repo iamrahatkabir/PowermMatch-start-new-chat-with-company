@@ -4,13 +4,17 @@
 // "What happens next" (created → matching → notification) and the app download button.
 import { cx } from '@/lib/cx'
 import { asset } from '../data'
-import type { PrimaryAction, StepView } from '../types'
-import { Bell, Check, Handshake } from './icons'
+import type { StepView } from '../types'
+import { Handshake } from 'lucide-react'
+import { ArrowRight, Bell, Check } from './icons'
 
 type Props = {
   done: NonNullable<StepView['done']>
-  primary: PrimaryAction
   logo: string
+  /** "Redeem coins in the app": opens App Store / Google Play */
+  onRedeem: () => void
+  /** "View matches" on the matching step */
+  onViewMatches: () => void
 }
 
 type NextStep = { title: string; text: string; state: 'done' | 'now' | 'later' }
@@ -64,7 +68,7 @@ function CoinRain() {
   )
 }
 
-export function ProfileCreatedMobile({ done, primary, logo }: Props) {
+export function ProfileCreatedMobile({ done, logo, onRedeem, onViewMatches }: Props) {
   const extra = done.reward && done.reward.kind !== 'PowerPoints' ? done.reward : null
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
@@ -102,7 +106,6 @@ export function ProfileCreatedMobile({ done, primary, logo }: Props) {
             <span className="text-2xl leading-8 font-bold whitespace-nowrap">+{points(done.points)}</span>
             <span className="text-sm text-gray-600">PowerPoints for creating your profile</span>
           </div>
-          <span className="flex-none rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-gray-700">In the app</span>
         </div>
 
         {/* What happens next */}
@@ -115,7 +118,7 @@ export function ProfileCreatedMobile({ done, primary, logo }: Props) {
                   <span className={cx('relative flex size-9 items-center justify-center rounded-full',
                     s.state === 'done' && 'bg-[#DCFAE6]', s.state === 'now' && 'bg-brand', s.state === 'later' && 'border border-gray-200 bg-white')}>
                     {s.state === 'done' && <Check size={18} color="#079455" width={2.6} />}
-                    {s.state === 'now' && <><span className="absolute inset-0 rounded-full bg-brand" style={{ animation: 'pmRing 1.8s ease-out infinite' }} /><Handshake size={18} color="#101828" className="relative" /></>}
+                    {s.state === 'now' && <><span className="absolute inset-0 rounded-full bg-brand" style={{ animation: 'pmRing 1.8s ease-out infinite' }} /><Handshake size={18} color="#101828" strokeWidth={2} className="relative" /></>}
                     {s.state === 'later' && <Bell size={18} color="#667085" />}
                   </span>
                   {i < STEPS.length - 1 && <span className={cx('my-1 w-0.5 flex-1 rounded-full', s.state === 'done' ? 'bg-[#75E0A7]' : 'bg-gray-200')} />}
@@ -123,6 +126,12 @@ export function ProfileCreatedMobile({ done, primary, logo }: Props) {
                 <div className={cx('flex min-w-0 flex-col gap-0.5 pt-1.5', i < STEPS.length - 1 && 'pb-5')}>
                   <span className="text-base font-semibold">{s.title}</span>
                   <span className="text-sm text-gray-600 text-pretty">{s.text}</span>
+                  {s.state === 'now' && (
+                    <button onClick={onViewMatches}
+                      className="mt-2 flex h-9 w-fit cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold whitespace-nowrap text-gray-700 shadow-xs hover:bg-gray-50">
+                      View matches<ArrowRight size={16} />
+                    </button>
+                  )}
                 </div>
               </li>
             ))}
@@ -144,8 +153,7 @@ export function ProfileCreatedMobile({ done, primary, logo }: Props) {
       </div>
 
       <div className="flex flex-none flex-col gap-2 border-t border-gray-200 px-5 pt-4 pb-6">
-        <button onClick={primary.onClick} className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">{primary.label}</button>
-        <span className="text-center text-[13px] leading-[18px] text-gray-500">Log in with {done.phone}. No password needed.</span>
+        <button onClick={onRedeem} className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">Redeem coins in the app</button>
       </div>
     </div>
   )

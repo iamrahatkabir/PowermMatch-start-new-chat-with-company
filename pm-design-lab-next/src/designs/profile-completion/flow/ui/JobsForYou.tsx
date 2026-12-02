@@ -1,0 +1,111 @@
+'use client'
+// "Jobs for You" (Profile Completion Mobile View, shown after "Matching jobs for you").
+// Built from the owner's screenshot of the product: header, search + filter + sort, job match cards, "See more matches".
+import { useState } from 'react'
+import { cx } from '@/lib/cx'
+import { ArrowDownUp, BadgeCheck, BriefcaseBusiness, Menu, Search, SlidersHorizontal } from 'lucide-react'
+import { distanceLabel, JOB_MATCHES, salaryLabel, searchMatches, type JobMatch } from '../matches'
+
+type Props = {
+  /** All matches, best first (default: dummy carpenter matches) */
+  matches?: JobMatch[]
+  /** How many cards to show before "See more matches" */
+  pageSize?: number
+  logo: string
+  onOpenJob?: (job: JobMatch) => void
+  onFilter?: () => void
+  onSort?: () => void
+  onMenu?: () => void
+}
+
+function Field({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex min-w-0 flex-col">
+      <span className="text-sm text-gray-500">{label}</span>
+      <span className="truncate text-base font-medium text-gray-900" title={value}>{value}</span>
+    </div>
+  )
+}
+
+/** Soft green arcs on the right of the match bar (as in the product design) */
+const ARCS = {
+  backgroundImage: 'radial-gradient(circle at 115% 300%, #D9F9E4 0 118px, #E9FCF0 118px 136px, #DCFAE6 136px 172px, #E9FCF0 172px 190px, #E1FBEA 190px 232px, transparent 232px)',
+  WebkitMaskImage: 'linear-gradient(to right, transparent, #000 30%)',
+  maskImage: 'linear-gradient(to right, transparent, #000 30%)',
+}
+
+function MatchCard({ job, onOpen }: { job: JobMatch; onOpen?: () => void }) {
+  return (
+    <button onClick={onOpen} className="relative flex w-full cursor-pointer flex-col rounded-xl border border-gray-200 bg-white p-4 text-left hover:border-gray-300">
+      {job.offer && (
+        <span className="absolute top-3 right-3 rounded-full border border-[#ABEFC6] bg-[#ECFDF3] px-2 py-px text-xs leading-[18px] font-medium whitespace-nowrap text-[#067647]">Offer</span>
+      )}
+      <div className={cx('flex items-center gap-3', job.offer && 'pr-14')}>
+        <span className="flex size-10 flex-none items-center justify-center rounded-full border border-gray-200 bg-gray-100 text-gray-700"><BriefcaseBusiness size={20} /></span>
+        <span className="line-clamp-2 min-w-0 flex-1 text-[17px] leading-6 font-medium text-gray-900">{job.title}</span>
+      </div>
+
+      {/* match score bar */}
+      <div className="relative mt-6 flex h-9 items-center gap-2 overflow-hidden rounded-lg bg-[#ECFDF3] px-3">
+        <span className="pointer-events-none absolute inset-y-0 right-0 w-[60%]" style={ARCS} aria-hidden />
+        <BadgeCheck size={20} className="relative flex-none fill-[#17B26A] text-white" />
+        <span className="relative text-[15px] leading-[22px] font-medium whitespace-nowrap text-gray-900">{job.match}% Match</span>
+      </div>
+
+      <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3">
+        <Field label="City" value={job.city} />
+        <Field label="Salary" value={salaryLabel(job.salary)} />
+        <Field label="Task" value={job.task} />
+        <Field label="Distance" value={distanceLabel(job.distanceMin)} />
+      </div>
+    </button>
+  )
+}
+
+export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, onOpenJob, onFilter, onSort, onMenu }: Props) {
+  const [q, setQ] = useState('')
+  const [shown, setShown] = useState(pageSize)
+  const found = searchMatches(matches, q)
+  const list = found.slice(0, shown)
+
+  return (
+    <div className="absolute inset-0 z-[6] flex flex-col bg-white" style={{ animation: 'pmFade .35s ease-out both' }}>
+      <div className="flex h-14 flex-none items-center justify-between border-b border-gray-200 px-4">
+        <img src={logo} alt="PowerMatch" className="h-7" />
+        <button onClick={onMenu} aria-label="Menu" className="flex size-10 cursor-pointer items-center justify-center rounded-lg border-0 bg-transparent text-gray-700 hover:bg-gray-50"><Menu size={22} /></button>
+      </div>
+
+      <div className="pm-noscrollbar min-h-0 flex-1 overflow-auto px-4 pt-5 pb-8">
+        <h1 className="m-0 text-xl leading-[30px] font-semibold text-gray-900">Jobs for You</h1>
+
+        <label className="mt-4 block text-sm font-medium text-gray-700" htmlFor="pm-job-search">Search</label>
+        <div className="mt-1.5 flex gap-2">
+          <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 shadow-xs">
+            <Search size={18} className="flex-none text-gray-500" />
+            <input id="pm-job-search" value={q} onChange={(e) => { setQ(e.target.value); setShown(pageSize) }} placeholder="Search by company or job title"
+              className="min-w-0 flex-1 border-0 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500" />
+          </div>
+          <button onClick={onFilter} aria-label="Filter" className="flex size-10 flex-none cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-700 shadow-xs hover:bg-gray-50"><SlidersHorizontal size={18} /></button>
+          <button onClick={onSort} aria-label="Sort" className="flex size-10 flex-none cursor-pointer items-center justify-center rounded-lg border border-gray-300 bg-white text-gray-700 shadow-xs hover:bg-gray-50"><ArrowDownUp size={18} /></button>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4">
+          {list.map((j) => <MatchCard key={j.id} job={j} onOpen={onOpenJob ? () => onOpenJob(j) : undefined} />)}
+          {!found.length && (
+            <div className="flex flex-col items-center gap-1 rounded-xl border border-dashed border-gray-300 px-4 py-8 text-center">
+              <span className="text-base font-semibold text-gray-900">No jobs found</span>
+              <span className="text-sm text-gray-500">Try another company or job title.</span>
+            </div>
+          )}
+        </div>
+
+        {found.length > shown && (
+          <div className="mt-6 flex justify-center">
+            <button onClick={() => setShown((n) => n + pageSize)}
+              className="h-10 cursor-pointer rounded-lg border border-gray-300 bg-white px-5 text-[15px] font-medium whitespace-nowrap text-gray-700 shadow-xs hover:bg-gray-50">See more matches</button>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
