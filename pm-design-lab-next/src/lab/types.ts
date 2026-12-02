@@ -7,6 +7,8 @@ export type DesignMeta = {
   variants: Record<string, string>
   /** Gallery position: lower comes first. Designs without it follow, A–Z by slug. */
   order?: number
+  /** false = no version toolbar on the design page (single-version designs like Settings). */
+  toolbar?: boolean
 }
 
 /** One entry of the generated registry (scripts/registry.mjs). */

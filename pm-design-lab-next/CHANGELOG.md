@@ -4,6 +4,7 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-02
 
+- **Admin Settings:** version toolbar removed (only one version). New `toolbar: false` option in a design's `meta.ts` hides it (`src/lab/DesignPage.tsx`). Owner asked: "remove the version switching navigation from settings".
 - **Admin Settings (A):** global nav removal undone; sidebar is back to the full app nav + Admin settings group. Owner asked: "undo the admin setting changes".
 - **Profile Completion Mobile View (A, B):** "Jobs for You" cards matched to the owner's actual card design: "Offer" badge pinned to the top right corner, gray briefcase circle with the title centred next to it, 24px space before a 36px match bar with soft wide green arcs on the right, fields with 14px labels and 16px values. Owner asked: "here is the actual design of the job cards".
 - **Profile Completion Mobile View (A, B):** after 8 seconds of "Matching jobs for you" the phone shows "Jobs for You" (from the owner's product screenshot): logo + menu, search (title, company, city or task) with filter and sort buttons, match cards (briefcase, title, green "Offer" badge, "97% Match" bar, City / Salary / Task / Distance), "See more matches" (5 at a time), empty state. 10 dummy carpenter matches incl. a long title and long tasks. `flow/ui/JobsForYou.tsx`, data `flow/matches.ts`, timing `MatchingThenJobs` in `Screens.tsx`. Owner asked: "matches loading shows for 8 seconds, then this jobs screen".

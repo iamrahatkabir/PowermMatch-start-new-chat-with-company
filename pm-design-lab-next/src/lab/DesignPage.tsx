@@ -98,7 +98,7 @@ export function DesignPage({ slug }: { slug: string }) {
     <ToolbarSlotContext.Provider value={slot}>
       {Variant && <Variant key={current} />}
 
-      {toolbar && (
+      {toolbar && design.toolbar !== false && (
         <div
           ref={bar}
           className={cx('fixed z-50 flex max-w-[calc(100vw-32px)] items-center gap-1 overflow-x-auto rounded-xl bg-gray-900 p-1.5 text-sm text-white shadow-xl', !pos && 'bottom-4 left-1/2 -translate-x-1/2')}

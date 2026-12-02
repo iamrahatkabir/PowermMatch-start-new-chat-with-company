@@ -18,7 +18,7 @@ Everything you need is in this file. **Do not** read `src/ds/*`, `src/lab/*`, `a
 or the design system artifact unless a task changes them — their APIs are summarised below.
 
 ## Layout
-- `src/designs/<slug>/meta.ts` — `const meta: DesignMeta = { title, question, variants: { A: 'label', … }, order? }` (`DesignMeta` from `@/lab/types`). `order` puts a design higher in the gallery (1 = top); designs without it follow A–Z by title. Now: 1 Notes in inbox, 2 Notes in profile, 3 Applicant/Candidate profile notes, 4 Company profile notes.
+- `src/designs/<slug>/meta.ts` — `const meta: DesignMeta = { title, question, variants: { A: 'label', … }, order? }` (`DesignMeta` from `@/lab/types`). `toolbar: false` hides the version toolbar (Settings). `order` puts a design higher in the gallery (1 = top); designs without it follow A–Z by title. Now: 1 Notes in inbox, 2 Notes in profile, 3 Applicant/Candidate profile notes, 4 Company profile notes.
 - `src/designs/<slug>/A.tsx`, `B.tsx`, … — one page per variant, `export default function VariantA()`. Discovered automatically: `npm run dev` regenerates `src/lab/designs.generated.ts` (don't edit it) whenever a design or variant file is added; `npm run registry` does it by hand.
 - `src/designs/<slug>/parts/*.tsx` — pieces shared by that design's variants. A variant imports the parts it keeps and replaces only the part being tested.
 - Files that use hooks or event handlers start with `'use client'`.

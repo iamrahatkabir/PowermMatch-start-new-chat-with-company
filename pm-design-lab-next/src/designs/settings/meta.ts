@@ -6,6 +6,7 @@ const meta: DesignMeta = {
   variants: {
     A: 'Settings pages (from PowerMatch Design Lab)',
   },
+  toolbar: false,
 }
 
 export default meta
