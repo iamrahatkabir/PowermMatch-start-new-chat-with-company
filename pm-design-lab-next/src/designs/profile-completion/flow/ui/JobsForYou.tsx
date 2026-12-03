@@ -7,6 +7,7 @@ import { ArrowDownUp, BadgeCheck, BriefcaseBusiness, Download, Menu, Search, Sli
 import { APP_PROMPT_SECONDS, AppBenefitsSheet } from './AppBenefitsSheet'
 import { UploadStep } from './UploadStep'
 import { FIRST_PROMPT_SECONDS, REPROMPT_SECONDS, UPLOAD_ITEMS, UploadPrompt, type Missing, type UploadItem } from './UploadPrompt'
+import { asset } from '../data'
 import { distanceLabel, JOB_MATCHES, salaryLabel, searchMatches, type JobMatch } from '../matches'
 
 type Props = {
@@ -36,6 +37,23 @@ function Field({ label, value }: { label: string; value: string }) {
     <div className="flex min-w-0 flex-col">
       <span className="text-sm text-gray-500">{label}</span>
       <span className="truncate text-base font-medium text-gray-900" title={value}>{value}</span>
+    </div>
+  )
+}
+
+/** Short "Complete your details" banner on top of the list while something from the profile flow is still missing.
+ *  The button opens the PowerPoints checklist pop-up. */
+function CompleteDetails({ onOpen }: { onOpen: () => void }) {
+  return (
+    <div className="flex items-center gap-2.5 rounded-xl border border-[#FCE7A2] py-2.5 pr-2.5 pl-2.5"
+      style={{ background: 'linear-gradient(100deg, #FEF7C3 0%, #FFF4E0 55%, #FFE9D6 100%)' }}>
+      <img src={asset('benefits/coin-star.png')} alt="" className="size-8 flex-none object-contain" />
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="truncate text-sm leading-5 font-semibold text-gray-900">Complete your details</span>
+        <span className="truncate text-xs leading-[18px] text-gray-600">Get hired 20% more often</span>
+      </span>
+      <button onClick={onOpen}
+        className="h-8 flex-none cursor-pointer rounded-lg border-0 bg-gray-900 px-2.5 text-[13px] font-semibold whitespace-nowrap text-white hover:bg-gray-800">Complete details</button>
     </div>
   )
 }
@@ -120,6 +138,11 @@ export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, missing,
       </div>
 
       <div className="pm-noscrollbar min-h-0 flex-1 overflow-auto px-4 pt-5 pb-8">
+        {stillMissing && (
+          <div className="mb-5">
+            <CompleteDetails onOpen={() => { prompted.current = true; setPromptOpen(true) }} />
+          </div>
+        )}
         <h1 className="m-0 text-xl leading-[30px] font-semibold text-gray-900">Jobs for You</h1>
 
         <label className="mt-4 block text-sm font-medium text-gray-700" htmlFor="pm-job-search">Search</label>

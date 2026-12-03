@@ -93,7 +93,7 @@ export function ProfileCreatedSheet({ done, onRedeem, onClose }: Props) {
             className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">
             Redeem in the app
           </button>
-          <button onClick={onClose} className="h-11 cursor-pointer border-0 bg-transparent text-[15px] font-medium text-gray-600 hover:text-gray-900">Not now</button>
+          <button onClick={onClose} className="h-11 cursor-pointer border-0 bg-transparent text-[15px] font-medium text-gray-600 hover:text-gray-900">View job matches</button>
         </div>
       </div>
       {/* coins falling over the pop-over */}
