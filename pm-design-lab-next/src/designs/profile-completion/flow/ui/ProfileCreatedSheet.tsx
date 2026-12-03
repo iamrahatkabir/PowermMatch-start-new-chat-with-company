@@ -6,6 +6,7 @@
 import { asset } from '../data'
 import type { StepView } from '../types'
 import { Check, Close } from './icons'
+import { CoinRain } from './ProfileCreatedMobile'
 
 type Props = {
   done: NonNullable<StepView['done']>
@@ -85,6 +86,8 @@ export function ProfileCreatedSheet({ done, onRedeem, onClose }: Props) {
           <button onClick={onClose} className="mt-1 h-11 cursor-pointer border-0 bg-transparent text-[15px] font-medium text-gray-600 hover:text-gray-900">Not now</button>
         </div>
       </div>
+      {/* coins falling over the pop-over */}
+      <CoinRain />
     </div>
   )
 }

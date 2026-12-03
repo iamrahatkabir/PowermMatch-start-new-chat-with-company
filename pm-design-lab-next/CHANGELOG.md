@@ -2,8 +2,20 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-03
+
+- **Profile Completion Mobile View (A + B):** photo/video pop-up on "Jobs for You" now opens 5 s after landing (was 1 s; `FIRST_PROMPT_SECONDS`). Still every 2 min after that. Owner asked.
+- **Profile Completion Mobile View B:** after Create profile, the "Matching jobs for you" map is behind the reward pop-over (instead of the review screen). It stays 8 s after the pop-over closes, then "Jobs for You" (`MatchingThenJobs` `hold` prop in `Screens.tsx`). Owner asked.
+
 ## 2026-12-02
 
+- **Profile Completion Mobile View B:** falling coins over the "You earned 1,000 PowerPoints" pop-over (same `CoinRain` as version A, now exported from `ProfileCreatedMobile.tsx`). Owner asked: "add the coin dropping effect in version B".
+- **Profile Completion Mobile View:** "PowerMatch Benefits" row removed from "Jobs for You". `flow/ui/BenefitsCarousel.tsx` is kept (unused) in case it comes back. Owner asked: "remove powermatch benefits from jobs page".
+- **Profile Completion Mobile View:** PowerShop card text in "PowerMatch Benefits" is now "Turn PowerPoints into gift cards and win gifts." (welcome step unchanged). Owner asked.
+- **Profile Completion Mobile View:** "PowerMatch Benefits" cards can be dragged with the mouse too (touch already swiped). A short drag (40 px) moves one card and it glides into place; a drag is not counted as a tap on the card. Owner asked: "the cards should be dragable for mobile view".
+- **Profile Completion Mobile View (A + B):** "PowerMatch Benefits" row at the top of "Jobs for You" (`flow/ui/BenefitsCarousel.tsx`): the 4 welcome-step cards (PowerShop, Free Subscriptions, Salary Swipe, Spin Wheel), swiped left/right, with dots. Moves to the next card every 4 s, stops while the candidate swipes and starts again after 6 s. The card in view plays its animation. `BenefitCard` is now exported from `StepBody.tsx`. Owner asked: "Power Match Benefits … left right scrollable … automatically scroll".
+- **Profile Completion Mobile View (A + B):** the photo/video upload prompt on "Jobs for You" is now a bottom-sheet pop-up (`flow/ui/UploadPrompt.tsx`). It opens 1 second after entering the matches and again every 2 minutes (`REPROMPT_SECONDS`) while the photo or video is still missing; it stops once both are added. Only the X (top right) closes it; "Not now" removed. Buttons use the primary yellow (`bg-brand`). Owner asked: "show this in a pop-up … right after entering in the matches and after 2 minutes … in each 2 minutes".
+- **Profile Completion Mobile View (A + B):** "Jobs for You" now asks for a profile photo and/or video when they were skipped in the flow, with +100 PowerPoints each (`flow/ui/UploadPrompt.tsx`; `done.missing` from `useProfileFlow.ts`). Tapping a button marks it added and shows the points; close hides it. Demo answers now skip photo and video so "Skip to end" shows the prompt. Owner asked: "if they don't upload their profile picture or video … prompt them … earn 100 PowerPoints".
 - **Admin Settings:** version toolbar removed (only one version). New `toolbar: false` option in a design's `meta.ts` hides it (`src/lab/DesignPage.tsx`). Owner asked: "remove the version switching navigation from settings".
 - **Admin Settings (A):** global nav removal undone; sidebar is back to the full app nav + Admin settings group. Owner asked: "undo the admin setting changes".
 - **Profile Completion Mobile View (A, B):** "Jobs for You" cards matched to the owner's actual card design: "Offer" badge pinned to the top right corner, gray briefcase circle with the title centred next to it, 24px space before a 36px match bar with soft wide green arcs on the right, fields with 14px labels and 16px values. Owner asked: "here is the actual design of the job cards".

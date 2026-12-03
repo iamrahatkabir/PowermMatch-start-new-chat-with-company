@@ -59,7 +59,8 @@ function SuccessBadge({ size = 64 }: { size?: number }) {
 }
 
 /** Welcome: one benefit card with an animation that plays on hover / focus */
-function BenefitCard({ title, text, tint, onHover, onLeave, children }: { title: string; text: string; tint: string; onHover: () => void; onLeave: () => void; children: ReactNode }) {
+/** Benefit card (welcome step; also the "PowerMatch Benefits" row on Jobs for You) */
+export function BenefitCard({ title, text, tint, onHover, onLeave, children }: { title: string; text: string; tint: string; onHover?: () => void; onLeave?: () => void; children: ReactNode }) {
   return (
     <div tabIndex={0} onMouseEnter={onHover} onFocus={onHover} onMouseLeave={onLeave} onBlur={onLeave}
       className="flex min-w-0 flex-col overflow-hidden rounded-2xl outline-none"

@@ -24,6 +24,8 @@ flow/
   ui/ProfileCreatedSheet.tsx ← phone "Profile created" pop-over (Mobile View B): coin, +PowerPoints, Redeem in the app, close
   ui/LiveJobsLoading.tsx ← "Matching jobs for you" loading screen: moving Denmark map (Google Maps with a key, else OpenStreetMap tiles) + dummy job pins
   ui/JobsForYou.tsx   ← "Jobs for You" list after matching: search, filter/sort buttons, match cards, See more matches
+  ui/BenefitsCarousel.tsx ← "PowerMatch Benefits" swipe row (auto-scrolls, mouse drag); not used now, removed from Jobs for You
+  ui/UploadPrompt.tsx ← pop-up on Jobs for You (on entry, then every 2 min): add skipped photo/video, +100 PowerPoints each
   ui/Modals.tsx       ← HelpModal, BenefitDetail, ExitModal (spin wheel / reserved reward), PolicySheet
   ui/BenefitAnimations.tsx ← PowerShop carousel, subscriptions, Salary Swipe, Spin wheel
   ui/icons.tsx        ← inline icons

@@ -1,9 +1,10 @@
 'use client'
 // "Jobs for You" (Profile Completion Mobile View, shown after "Matching jobs for you").
 // Built from the owner's screenshot of the product: header, search + filter + sort, job match cards, "See more matches".
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cx } from '@/lib/cx'
 import { ArrowDownUp, BadgeCheck, BriefcaseBusiness, Menu, Search, SlidersHorizontal } from 'lucide-react'
+import { FIRST_PROMPT_SECONDS, REPROMPT_SECONDS, UploadPrompt, type Missing, type UploadItem } from './UploadPrompt'
 import { distanceLabel, JOB_MATCHES, salaryLabel, searchMatches, type JobMatch } from '../matches'
 
 type Props = {
@@ -12,6 +13,8 @@ type Props = {
   /** How many cards to show before "See more matches" */
   pageSize?: number
   logo: string
+  /** photo / video skipped in the flow → upload pop-up with PowerPoints (on entry, then every REPROMPT_SECONDS) */
+  missing?: Missing
   onOpenJob?: (job: JobMatch) => void
   onFilter?: () => void
   onSort?: () => void
@@ -62,11 +65,23 @@ function MatchCard({ job, onOpen }: { job: JobMatch; onOpen?: () => void }) {
   )
 }
 
-export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, onOpenJob, onFilter, onSort, onMenu }: Props) {
+export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, missing, onOpenJob, onFilter, onSort, onMenu }: Props) {
   const [q, setQ] = useState('')
   const [shown, setShown] = useState(pageSize)
   const found = searchMatches(matches, q)
   const list = found.slice(0, shown)
+
+  // upload pop-up: right after entering, then every REPROMPT_SECONDS while photo/video is still missing
+  const [asked] = useState<UploadItem[]>(() => (['photo', 'video'] as const).filter((k) => missing?.[k]))
+  const [added, setAdded] = useState<UploadItem[]>([])
+  const [promptOpen, setPromptOpen] = useState(false)
+  const prompted = useRef(false)
+  const stillMissing = asked.some((k) => !added.includes(k))
+  useEffect(() => {
+    if (promptOpen || !stillMissing) return
+    const t = setTimeout(() => { prompted.current = true; setPromptOpen(true) }, (prompted.current ? REPROMPT_SECONDS : FIRST_PROMPT_SECONDS) * 1000)
+    return () => clearTimeout(t)
+  }, [promptOpen, stillMissing])
 
   return (
     <div className="absolute inset-0 z-[6] flex flex-col bg-white" style={{ animation: 'pmFade .35s ease-out both' }}>
@@ -106,6 +121,8 @@ export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, onOpenJo
           </div>
         )}
       </div>
+
+      {promptOpen && <UploadPrompt asked={asked} added={added} onAdd={(k) => setAdded((a) => [...a, k])} onClose={() => setPromptOpen(false)} />}
     </div>
   )
 }

@@ -56,7 +56,8 @@ const COINS: [number, number, number, number, number][] = [
   [80, 26, 1.15, 1.9, 300], [24, 36, 1.3, 1.7, 220], [68, 28, 1.4, 1.8, -260], [46, 30, 1.6, 1.6, 320],
 ]
 
-function CoinRain() {
+/** Coins falling from the top of the screen (also used by the pop-over, ProfileCreatedSheet) */
+export function CoinRain() {
   return (
     <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden>
       {COINS.map(([left, size, delay, dur, spin], i) => (

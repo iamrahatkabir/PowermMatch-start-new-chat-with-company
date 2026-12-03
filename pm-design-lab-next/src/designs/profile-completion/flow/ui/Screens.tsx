@@ -85,14 +85,16 @@ const CHROME = { fontFamily: "system-ui,-apple-system,'Segoe UI',var(--font-sans
 /** Seconds the "Matching jobs for you" map shows before "Jobs for You" */
 const MATCHING_SECONDS = 8
 
-/** "Matching jobs for you" live map, then the "Jobs for You" list */
-function MatchingThenJobs() {
+/** "Matching jobs for you" live map, then the "Jobs for You" list.
+ *  `hold`: keep showing the map (e.g. while the reward pop-over is open); the 8 seconds start when it ends. */
+function MatchingThenJobs({ missing, hold = false }: { missing?: { photo: boolean; video: boolean }; hold?: boolean }) {
   const [ready, setReady] = useState(false)
   useEffect(() => {
+    if (hold) return
     const t = setTimeout(() => setReady(true), MATCHING_SECONDS * 1000)
     return () => clearTimeout(t)
-  }, [])
-  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" /> : <LiveJobsLoading />
+  }, [hold])
+  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" missing={missing} /> : <LiveJobsLoading />
 }
 
 /** How the last step ("Profile created") looks on the phone */
@@ -200,11 +202,10 @@ export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow:
           </div>
         </>
       )}
-      {sheet && live.view.done && (sheetOpen
-        ? <ProfileCreatedSheet done={live.view.done} onRedeem={openStore} onClose={() => setSheetOpen(false)} />
-        // closed: live map of Copenhagen while we match jobs
-        : <MatchingThenJobs />)}
-      {createdScreen === 'page' && live.isDone && matchesOpen && <MatchingThenJobs />}
+      {/* B: the matching map is behind the pop-over right away; it stays 8 s after the pop-over closes, then Jobs for You */}
+      {sheet && live.view.done && <MatchingThenJobs missing={live.view.done.missing} hold={sheetOpen} />}
+      {sheet && live.view.done && sheetOpen && <ProfileCreatedSheet done={live.view.done} onRedeem={openStore} onClose={() => setSheetOpen(false)} />}
+      {createdScreen === 'page' && live.isDone && matchesOpen && <MatchingThenJobs missing={live.view.done?.missing} />}
     </div>
   )
 }

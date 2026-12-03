@@ -173,7 +173,8 @@ export const DEMO: Partial<Answers> = {
     { company: 'NCC Danmark', from: '2016', to: '2020', current: false, tasks: ['Nybyg'], subtasks: [] },
   ],
   svend: 'yes', svendYear: '2016', courses: ['First aid', 'Scaffolding'], lic: true, licTypes: ['B'], car: 'From day one',
-  rate: '255', ratePref: '275', photo: true, video: true, name: 'Rahat Kabir', phone: '22 45 67 89', code: '2536',
+  rate: '255', ratePref: '275', photo: false, video: false, // skipped, so "Jobs for You" shows the upload prompt
+  name: 'Rahat Kabir', phone: '22 45 67 89', code: '2536',
 }
 
 export const POLICY = {
