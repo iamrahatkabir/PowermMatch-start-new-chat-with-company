@@ -6,7 +6,7 @@ import { cx } from '@/lib/cx'
 import { asset } from '../data'
 import type { StepView } from '../types'
 import { Handshake } from 'lucide-react'
-import { ArrowRight, Bell, Check } from './icons'
+import { Bell, Check } from './icons'
 import { BenefitsList } from './BenefitsList'
 
 type Props = {
@@ -14,7 +14,7 @@ type Props = {
   logo: string
   /** "Redeem coins in the app": opens App Store / Google Play */
   onRedeem: () => void
-  /** "View matches" (second bottom button, under Redeem) */
+  /** "View job matches" (second bottom button, under Redeem) */
   onViewMatches: () => void
 }
 
@@ -158,7 +158,7 @@ export function ProfileCreatedMobile({ done, logo, onRedeem, onViewMatches }: Pr
         <button onClick={onRedeem} className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">Redeem coins in the app</button>
         <button onClick={onViewMatches}
           className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] border-0 bg-transparent text-base leading-5 font-semibold whitespace-nowrap text-gray-700 hover:bg-gray-50 hover:text-gray-900">
-          View matches<ArrowRight size={18} />
+          View job matches
         </button>
       </div>
     </div>

@@ -4,6 +4,8 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-03
 
+- **Profile Completion Mobile View A:** reward screen button "View matches" renamed "View job matches" (same as B). Owner asked.
+- **Profile Completion Mobile View A:** arrow removed from the "View matches" button on the reward screen. Owner asked.
 - **Profile Completion Mobile View (A + B):** short "Complete your details / Get hired 20% more often" banner at the top of "Jobs for You" (yellow-to-peach gradient, coin, dark "Complete details" button) while anything from the flow is missing. The button opens the PowerPoints checklist pop-up; the banner goes away once everything is added. Owner asked: "keep an option which will encourage them to fill out the profile … highlighted with gradients".
 - **Profile Completion Mobile View B:** reward pop-over's tertiary button "Not now" renamed "View job matches" (still closes it → matching map → Jobs for You). Owner asked.
 - **Profile Completion Mobile View (A + B):** new "PowerMatch Tiers" card first in the benefits list (both Profile created screens + "Download the app" pop-up): owner's tier badges picture (`public/profile-completion/benefits/tiers.png`) and Holdspiller (Start here) → Stamspiller (300 hrs) → Anfører (650 hrs), text "Work more, move up the tiers and unlock up to 1.25× points per hour." Short version of the app's Tier benefits screen. Owner asked.
