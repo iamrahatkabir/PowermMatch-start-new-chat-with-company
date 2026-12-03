@@ -63,3 +63,18 @@ export function checkAddress(v: string) {
     looksOdd: words.some(odd) || zip < 1000 || zip > 9990,
   }
 }
+
+/** Danish city names shown in English where English uses another name */
+const CITY_EN: Record<string, string> = { 'København': 'Copenhagen', 'Kobenhavn': 'Copenhagen', 'Århus': 'Aarhus', 'Helsingør': 'Helsingør' }
+
+/**
+ * City from a Danish address ("Sønder Boulevard 52, 1720 København V" → "Copenhagen"):
+ * the words after the 4-digit postal code, without the district letters (V, K, Ø, NV, C …).
+ * Empty string when there is no postal code + city.
+ */
+export function cityOf(address: string) {
+  const m = address.match(/(?:^|[\s,])\d{4}\s+([^,]+)/)
+  if (!m) return ''
+  const city = m[1].trim().replace(/\s+(?:[A-ZÆØÅ]{1,2})$/, '').trim()
+  return CITY_EN[city] ?? city
+}

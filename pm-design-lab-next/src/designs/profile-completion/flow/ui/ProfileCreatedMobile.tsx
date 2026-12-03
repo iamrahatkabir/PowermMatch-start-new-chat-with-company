@@ -13,7 +13,7 @@ type Props = {
   logo: string
   /** "Redeem coins in the app": opens App Store / Google Play */
   onRedeem: () => void
-  /** "View matches" on the matching step */
+  /** "View matches" (second bottom button, under Redeem) */
   onViewMatches: () => void
 }
 
@@ -127,12 +127,6 @@ export function ProfileCreatedMobile({ done, logo, onRedeem, onViewMatches }: Pr
                 <div className={cx('flex min-w-0 flex-col gap-0.5 pt-1.5', i < STEPS.length - 1 && 'pb-5')}>
                   <span className="text-base font-semibold">{s.title}</span>
                   <span className="text-sm text-gray-600 text-pretty">{s.text}</span>
-                  {s.state === 'now' && (
-                    <button onClick={onViewMatches}
-                      className="mt-2 flex h-9 w-fit cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold whitespace-nowrap text-gray-700 shadow-xs hover:bg-gray-50">
-                      View matches<ArrowRight size={16} />
-                    </button>
-                  )}
                 </div>
               </li>
             ))}
@@ -155,6 +149,10 @@ export function ProfileCreatedMobile({ done, logo, onRedeem, onViewMatches }: Pr
 
       <div className="flex flex-none flex-col gap-2 border-t border-gray-200 px-5 pt-4 pb-6">
         <button onClick={onRedeem} className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">Redeem coins in the app</button>
+        <button onClick={onViewMatches}
+          className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] border-0 bg-transparent text-base leading-5 font-semibold whitespace-nowrap text-gray-700 hover:bg-gray-50 hover:text-gray-900">
+          View matches<ArrowRight size={18} />
+        </button>
       </div>
     </div>
   )

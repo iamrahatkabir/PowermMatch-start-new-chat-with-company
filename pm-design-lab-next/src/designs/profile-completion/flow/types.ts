@@ -147,7 +147,13 @@ export type StepView = {
   reqDoneText?: string
   done?: { chip: string; title: string; text: string; phone: string; reward: Reward | null; firstName: string; points: number
     /** skipped during the flow → "Jobs for You" asks for them */
-    missing: { photo: boolean; video: boolean } }
+    missing: { photo: boolean; video: boolean }
+    /** for the photo / video pages opened from Jobs for You */
+    initials: string; role: string
+    /** city from the candidate's address ("Copenhagen"), '' if unknown → the matching map says "Live jobs in <city>" */
+    city: string
+    /** where the matching map starts (city, else postal-code area), null → default tour */
+    start: { lat: number; lon: number } | null }
   alt?: { label: string; onClick: () => void; muted: boolean; loading: boolean; pin: boolean; found: boolean; denied: boolean }
 }
 

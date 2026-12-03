@@ -4,15 +4,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { cx } from '@/lib/cx'
 import type { ProfileFlow } from '../useProfileFlow'
-import type { PrimaryAction } from '../types'
+import type { StepView } from '../types'
 import { BenefitDetail, ExitModal, HelpModal, PolicySheet } from './Modals'
 import { StepBody } from './StepBody'
 import { ProfileCreatedMobile } from './ProfileCreatedMobile'
 import { ProfileCreatedSheet } from './ProfileCreatedSheet'
 import { LiveJobsLoading } from './LiveJobsLoading'
 import { JobsForYou } from './JobsForYou'
+import { PrimaryButton } from './PrimaryButton'
 import { openStore } from '../storeLink'
-import { ArrowLeft, ArrowRight, ChatBubbles, Check, ChevronDown, ChevronRight, HelpCircle, Mic, Star, VideoCam } from './icons'
+import { ArrowLeft, ChatBubbles, Check, ChevronDown, ChevronRight, HelpCircle, Mic, Star, VideoCam } from './icons'
 
 const LOGO = '/brand/logo-mark.svg'
 
@@ -32,17 +33,6 @@ export function FlowKeyframes() {
 @keyframes pmPinPop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
 @keyframes pmPulse{0%,70%,100%{transform:scale(1)}35%{transform:scale(1.05)}}
 .pm-noscrollbar{scrollbar-width:none}.pm-noscrollbar::-webkit-scrollbar{display:none}`}</style>
-  )
-}
-
-const primaryTone = (p: PrimaryAction) =>
-  p.tone === 'brand' ? 'bg-brand text-gray-900 hover:bg-brand-dark cursor-pointer' : p.tone === 'muted' ? 'bg-gray-100 text-gray-700 cursor-pointer' : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-
-function PrimaryButton({ p, className }: { p: PrimaryAction; className: string }) {
-  return (
-    <button onClick={p.onClick} disabled={p.disabled} className={cx('flex items-center justify-center gap-2 rounded-[10px] border-0 text-base leading-5 font-semibold whitespace-nowrap', primaryTone(p), className)}>
-      {p.label}{p.arrow && <ArrowRight />}
-    </button>
   )
 }
 
@@ -87,14 +77,14 @@ const MATCHING_SECONDS = 8
 
 /** "Matching jobs for you" live map, then the "Jobs for You" list.
  *  `hold`: keep showing the map (e.g. while the reward pop-over is open); the 8 seconds start when it ends. */
-function MatchingThenJobs({ missing, hold = false }: { missing?: { photo: boolean; video: boolean }; hold?: boolean }) {
+function MatchingThenJobs({ done, hold = false }: { done?: NonNullable<StepView['done']>; hold?: boolean }) {
   const [ready, setReady] = useState(false)
   useEffect(() => {
     if (hold) return
     const t = setTimeout(() => setReady(true), MATCHING_SECONDS * 1000)
     return () => clearTimeout(t)
   }, [hold])
-  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" missing={missing} /> : <LiveJobsLoading />
+  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" missing={done?.missing} initials={done?.initials} role={done?.role} stepLogo={LOGO} onDownloadApp={openStore} /> : <LiveJobsLoading area={done?.city} start={done?.start} />
 }
 
 /** How the last step ("Profile created") looks on the phone */
@@ -203,9 +193,9 @@ export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow:
         </>
       )}
       {/* B: the matching map is behind the pop-over right away; it stays 8 s after the pop-over closes, then Jobs for You */}
-      {sheet && live.view.done && <MatchingThenJobs missing={live.view.done.missing} hold={sheetOpen} />}
+      {sheet && live.view.done && <MatchingThenJobs done={live.view.done} hold={sheetOpen} />}
       {sheet && live.view.done && sheetOpen && <ProfileCreatedSheet done={live.view.done} onRedeem={openStore} onClose={() => setSheetOpen(false)} />}
-      {createdScreen === 'page' && live.isDone && matchesOpen && <MatchingThenJobs missing={live.view.done?.missing} />}
+      {createdScreen === 'page' && live.isDone && matchesOpen && <MatchingThenJobs done={live.view.done} />}
     </div>
   )
 }

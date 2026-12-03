@@ -5,7 +5,8 @@ import {
   A0, ADDR, asset, BENINFO, CAR, COMPANIES, COURSES, DEMO, DIST, FAQ, GIFTS, group, HOW, LIC, NOW_Y, POLICY, RANGE, ROLES, SCHOOLS, SEC, SECT,
   SUB, SUBS, TASKS, TRADE, WELCOME_STEPS, WHY, type GiftCard, type Subscription,
 } from './data'
-import { checkAddress, digits, eduQuestion, initials, nextQuestion, toggle } from './flow'
+import { startPointOf } from './liveJobs'
+import { checkAddress, cityOf, digits, eduQuestion, initials, nextQuestion, toggle } from './flow'
 import type {
   Answers, BenefitInfo, BenefitKey, ExitView, Option, Permission, PrimaryAction, Question, Reward, SourceKey, StepView,
 } from './types'
@@ -530,7 +531,7 @@ export function useProfileFlow(opts: FlowOptions = {}): ProfileFlow {
       break
     }
     case 'done':
-      view.done = { chip: 'Profile created', title: 'Companies can now find you', text: 'See who is interested and message them in the app.', phone: `+45 ${a.phone || '22 45 67 89'}`, reward: r, firstName: a.name.trim().split(/\s+/)[0] ?? '', points: 1000, missing: { photo: !a.photo, video: !a.video } }
+      view.done = { chip: 'Profile created', title: 'Companies can now find you', text: 'See who is interested and message them in the app.', phone: `+45 ${a.phone || '22 45 67 89'}`, reward: r, firstName: a.name.trim().split(/\s+/)[0] ?? '', points: 1000, missing: { photo: !a.photo, video: !a.video }, initials: initials(a.name) || 'LS', role: lc, city: cityOf(a.address), start: startPointOf(cityOf(a.address), a.address) }
       primary = { show: true, label: 'Download the app', arrow: false, disabled: false, tone: 'brand', onClick: noop }
       break
   }

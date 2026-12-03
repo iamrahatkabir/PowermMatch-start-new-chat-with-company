@@ -1,14 +1,14 @@
 'use client'
 // "Jobs for You" pop-up: asks for the profile photo and/or video the candidate skipped in the flow,
-// with PowerPoints for each. Opens right after entering the matches, then again every REPROMPT_SECONDS
-// while something is still missing (see JobsForYou). Prototype: tapping a button marks it added (no real camera).
+// with PowerPoints for each. Opens FIRST_PROMPT_SECONDS after the "Download the app" pop-up is closed, then again every REPROMPT_SECONDS
+// while something is still missing (see JobsForYou). A button opens the photo / video page (UploadStep).
 import { Camera, Check, UserRound, Video, X } from 'lucide-react'
 import { asset } from '../data'
 
 /** PowerPoints for each item (photo, video) */
 export const UPLOAD_POINTS = 100
-/** Seconds after entering the matches before the first pop-up */
-export const FIRST_PROMPT_SECONDS = 5
+/** Seconds after the "Download the app" pop-up is closed before the first upload pop-up */
+export const FIRST_PROMPT_SECONDS = 10
 /** Seconds of exploring matches before it asks again */
 export const REPROMPT_SECONDS = 120
 
@@ -22,6 +22,7 @@ type Props = {
   asked: UploadItem[]
   /** items added since (here) */
   added: UploadItem[]
+  /** open the photo / video page */
   onAdd: (item: UploadItem) => void
   onClose: () => void
 }

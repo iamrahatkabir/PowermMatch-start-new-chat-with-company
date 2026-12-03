@@ -79,3 +79,53 @@ export function tileGrid(points: { lat: number; lon: number }[] = LIVE_JOBS, zoo
  *  For production use the app's own map provider (Google Maps needs an API key). */
 export const tileUrl = (z: number, x: number, y: number) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`
 export const MAP_ATTRIBUTION = '© OpenStreetMap contributors'
+
+export type MapPoint = { lat: number; lon: number }
+
+/** Known Danish cities (English / Danish names) → map position */
+const CITY_POINTS: Record<string, MapPoint> = {
+  copenhagen: { lat: 55.6761, lon: 12.5683 }, 'københavn': { lat: 55.6761, lon: 12.5683 }, frederiksberg: { lat: 55.6786, lon: 12.5333 },
+  hellerup: { lat: 55.7310, lon: 12.5700 }, valby: { lat: 55.6600, lon: 12.5050 }, lyngby: { lat: 55.7700, lon: 12.5040 },
+  'kongens lyngby': { lat: 55.7700, lon: 12.5040 }, hvidovre: { lat: 55.6420, lon: 12.4730 }, glostrup: { lat: 55.6660, lon: 12.4030 },
+  ballerup: { lat: 55.7310, lon: 12.3630 }, taastrup: { lat: 55.6510, lon: 12.2920 }, amager: { lat: 55.6500, lon: 12.6000 },
+  'helsingør': { lat: 56.0360, lon: 12.6130 }, 'hillerød': { lat: 55.9270, lon: 12.3000 }, roskilde: { lat: 55.6420, lon: 12.0800 },
+  'køge': { lat: 55.4580, lon: 12.1820 }, 'næstved': { lat: 55.2300, lon: 11.7600 }, 'holbæk': { lat: 55.7170, lon: 11.7130 },
+  slagelse: { lat: 55.4030, lon: 11.3540 }, odense: { lat: 55.4040, lon: 10.4020 }, svendborg: { lat: 55.0600, lon: 10.6100 },
+  kolding: { lat: 55.4900, lon: 9.4720 }, fredericia: { lat: 55.5650, lon: 9.7520 }, vejle: { lat: 55.7090, lon: 9.5360 },
+  esbjerg: { lat: 55.4760, lon: 8.4590 }, 'sønderborg': { lat: 54.9090, lon: 9.7920 }, horsens: { lat: 55.8610, lon: 9.8500 },
+  aarhus: { lat: 56.1570, lon: 10.2110 }, 'århus': { lat: 56.1570, lon: 10.2110 }, silkeborg: { lat: 56.1700, lon: 9.5450 },
+  herning: { lat: 56.1390, lon: 8.9730 }, holstebro: { lat: 56.3600, lon: 8.6160 }, viborg: { lat: 56.4530, lon: 9.4020 },
+  randers: { lat: 56.4610, lon: 10.0360 }, aalborg: { lat: 57.0480, lon: 9.9190 }, 'hjørring': { lat: 57.4640, lon: 9.9820 },
+  frederikshavn: { lat: 57.4410, lon: 10.5370 },
+}
+
+/** Rough area by postal code (first digit) when the city is not in the list */
+const POSTAL_AREAS: [number, number, MapPoint][] = [
+  [1000, 2999, CITY_POINTS.copenhagen], [3000, 3699, CITY_POINTS['hillerød']], [3700, 3799, { lat: 55.1, lon: 14.9 }],
+  [4000, 4999, CITY_POINTS.roskilde], [5000, 5999, CITY_POINTS.odense], [6000, 6999, CITY_POINTS.kolding],
+  [7000, 7999, CITY_POINTS.vejle], [8000, 8999, CITY_POINTS.aarhus], [9000, 9999, CITY_POINTS.aalborg],
+]
+
+/** Where the matching map starts for a candidate: their city, else their postal-code area, else null (default tour) */
+export function startPointOf(city: string, address: string): MapPoint | null {
+  const known = CITY_POINTS[city.trim().toLowerCase()]
+  if (known) return known
+  const zip = Number((address.match(/(?:^|[\s,])(\d{4})(?=[\s,]|$)/) ?? [])[1] ?? 0)
+  return POSTAL_AREAS.find(([a, b]) => zip >= a && zip <= b)?.[2] ?? null
+}
+
+const dist2 = (a: MapPoint, b: MapPoint) => (a.lat - b.lat) ** 2 + ((a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) ** 2
+
+/**
+ * Camera stops for the map: MAP_TOUR cities, but starting at `start` (the candidate's city) and going on
+ * from the tour city nearest to it. Without `start`: the normal tour.
+ */
+export function tourPoints(jobs: LiveJob[], start?: MapPoint | null): MapPoint[] {
+  const tour = MAP_TOUR.map((id) => jobs.find((j) => j.id === id)).filter((j): j is LiveJob => !!j).map((j) => ({ lat: j.lat, lon: j.lon }))
+  if (!start || !tour.length) return tour
+  let near = 0
+  tour.forEach((p, i) => { if (dist2(p, start) < dist2(tour[near], start)) near = i })
+  const rest = [...tour.slice(near), ...tour.slice(0, near)]
+  // the nearest tour city is the same place (within ~10 km): start there instead of adding a stop
+  return dist2(rest[0], start) < 0.01 ? [start, ...rest.slice(1)] : [start, ...rest]
+}

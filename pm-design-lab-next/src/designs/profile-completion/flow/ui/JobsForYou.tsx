@@ -3,7 +3,9 @@
 // Built from the owner's screenshot of the product: header, search + filter + sort, job match cards, "See more matches".
 import { useEffect, useRef, useState } from 'react'
 import { cx } from '@/lib/cx'
-import { ArrowDownUp, BadgeCheck, BriefcaseBusiness, Menu, Search, SlidersHorizontal } from 'lucide-react'
+import { ArrowDownUp, BadgeCheck, BriefcaseBusiness, Download, Menu, Search, SlidersHorizontal } from 'lucide-react'
+import { APP_PROMPT_SECONDS, AppBenefitsSheet } from './AppBenefitsSheet'
+import { UploadStep } from './UploadStep'
 import { FIRST_PROMPT_SECONDS, REPROMPT_SECONDS, UploadPrompt, type Missing, type UploadItem } from './UploadPrompt'
 import { distanceLabel, JOB_MATCHES, salaryLabel, searchMatches, type JobMatch } from '../matches'
 
@@ -15,10 +17,18 @@ type Props = {
   logo: string
   /** photo / video skipped in the flow → upload pop-up with PowerPoints (on entry, then every REPROMPT_SECONDS) */
   missing?: Missing
+  /** shown in the photo circle on the photo page */
+  initials?: string
+  /** candidate's trade, lower case (video tips) */
+  role?: string
+  /** logo on the photo / video pages (same as the profile flow) */
+  stepLogo?: string
   onOpenJob?: (job: JobMatch) => void
   onFilter?: () => void
   onSort?: () => void
   onMenu?: () => void
+  /** "Download the app" in the app benefits pop-up (App Store / Google Play) */
+  onDownloadApp?: () => void
 }
 
 function Field({ label, value }: { label: string; value: string }) {
@@ -65,23 +75,42 @@ function MatchCard({ job, onOpen }: { job: JobMatch; onOpen?: () => void }) {
   )
 }
 
-export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, missing, onOpenJob, onFilter, onSort, onMenu }: Props) {
+export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, missing, initials = 'LS', role, stepLogo, onOpenJob, onFilter, onSort, onMenu, onDownloadApp }: Props) {
   const [q, setQ] = useState('')
   const [shown, setShown] = useState(pageSize)
   const found = searchMatches(matches, q)
   const list = found.slice(0, shown)
 
-  // upload pop-up: right after entering, then every REPROMPT_SECONDS while photo/video is still missing
+  // Pop-ups, one at a time:
+  // 1. "Download the app" (benefits): once, APP_PROMPT_SECONDS after landing (also any time from the sticky button)
+  // 2. photo/video upload: FIRST_PROMPT_SECONDS after the benefits pop-up is closed, then every REPROMPT_SECONDS
+  //    while photo/video is still missing
   const [asked] = useState<UploadItem[]>(() => (['photo', 'video'] as const).filter((k) => missing?.[k]))
   const [added, setAdded] = useState<UploadItem[]>([])
   const [promptOpen, setPromptOpen] = useState(false)
   const prompted = useRef(false)
+  // the upload pop-up's buttons open the same photo / video page as the profile flow
+  const [uploading, setUploading] = useState<UploadItem | null>(null)
+  const [appOpen, setAppOpen] = useState(false)
+  const appShown = useRef(false)
+  const [landedAt] = useState(() => Date.now())
+  const [appClosedAt, setAppClosedAt] = useState<number | null>(null)
+  const openApp = () => { appShown.current = true; setAppOpen(true) }
+  const closeApp = () => { setAppOpen(false); setAppClosedAt((t) => t ?? Date.now()) }
+
+  useEffect(() => {
+    if (appShown.current || appOpen || promptOpen || uploading) return
+    const t = setTimeout(openApp, Math.max(0, landedAt + APP_PROMPT_SECONDS * 1000 - Date.now()))
+    return () => clearTimeout(t)
+  }, [appOpen, promptOpen, uploading, landedAt])
+
   const stillMissing = asked.some((k) => !added.includes(k))
   useEffect(() => {
-    if (promptOpen || !stillMissing) return
-    const t = setTimeout(() => { prompted.current = true; setPromptOpen(true) }, (prompted.current ? REPROMPT_SECONDS : FIRST_PROMPT_SECONDS) * 1000)
+    if (promptOpen || uploading || appOpen || !stillMissing || appClosedAt === null) return
+    const wait = prompted.current ? REPROMPT_SECONDS * 1000 : Math.max(0, appClosedAt + FIRST_PROMPT_SECONDS * 1000 - Date.now())
+    const t = setTimeout(() => { prompted.current = true; setPromptOpen(true) }, wait)
     return () => clearTimeout(t)
-  }, [promptOpen, stillMissing])
+  }, [promptOpen, uploading, appOpen, stillMissing, appClosedAt])
 
   return (
     <div className="absolute inset-0 z-[6] flex flex-col bg-white" style={{ animation: 'pmFade .35s ease-out both' }}>
@@ -122,7 +151,22 @@ export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, missing,
         )}
       </div>
 
-      {promptOpen && <UploadPrompt asked={asked} added={added} onAdd={(k) => setAdded((a) => [...a, k])} onClose={() => setPromptOpen(false)} />}
+      {/* sticky: always visible under the list */}
+      <div className="flex-none border-t border-gray-200 bg-white px-4 pt-3 pb-5">
+        <button onClick={openApp}
+          className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[10px] border-0 bg-brand text-base font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">
+          <Download size={20} className="flex-none" />See more jobs on mobile app
+        </button>
+      </div>
+
+      {appOpen && <AppBenefitsSheet onDownload={() => onDownloadApp?.()} onClose={closeApp} />}
+      {promptOpen && <UploadPrompt asked={asked} added={added} onAdd={(k) => { setPromptOpen(false); setUploading(k) }} onClose={() => setPromptOpen(false)} />}
+      {/* saved → back to the pop-up, which shows the points earned and what is still missing */}
+      {uploading && (
+        <UploadStep item={uploading} logo={stepLogo ?? logo} initials={initials} role={role}
+          onSave={() => { setAdded((a) => [...a, uploading]); setUploading(null); setPromptOpen(true) }}
+          onBack={() => setUploading(null)} />
+      )}
     </div>
   )
 }
