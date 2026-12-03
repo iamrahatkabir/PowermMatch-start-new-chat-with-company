@@ -6,7 +6,7 @@ import { cx } from '@/lib/cx'
 import { ArrowDownUp, BadgeCheck, BriefcaseBusiness, Download, Menu, Search, SlidersHorizontal } from 'lucide-react'
 import { APP_PROMPT_SECONDS, AppBenefitsSheet } from './AppBenefitsSheet'
 import { UploadStep } from './UploadStep'
-import { FIRST_PROMPT_SECONDS, REPROMPT_SECONDS, UploadPrompt, type Missing, type UploadItem } from './UploadPrompt'
+import { FIRST_PROMPT_SECONDS, REPROMPT_SECONDS, UPLOAD_ITEMS, UploadPrompt, type Missing, type UploadItem } from './UploadPrompt'
 import { distanceLabel, JOB_MATCHES, salaryLabel, searchMatches, type JobMatch } from '../matches'
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
   /** How many cards to show before "See more matches" */
   pageSize?: number
   logo: string
-  /** photo / video skipped in the flow → upload pop-up with PowerPoints (on entry, then every REPROMPT_SECONDS) */
+  /** photo / video / work experience skipped in the flow → PowerPoints pop-up (see the timing below) */
   missing?: Missing
   /** shown in the photo circle on the photo page */
   initials?: string
@@ -85,7 +85,7 @@ export function JobsForYou({ matches = JOB_MATCHES, pageSize = 5, logo, missing,
   // 1. "Download the app" (benefits): once, APP_PROMPT_SECONDS after landing (also any time from the sticky button)
   // 2. photo/video upload: FIRST_PROMPT_SECONDS after the benefits pop-up is closed, then every REPROMPT_SECONDS
   //    while photo/video is still missing
-  const [asked] = useState<UploadItem[]>(() => (['photo', 'video'] as const).filter((k) => missing?.[k]))
+  const [asked] = useState<UploadItem[]>(() => UPLOAD_ITEMS.filter((k) => missing?.[k]))
   const [added, setAdded] = useState<UploadItem[]>([])
   const [promptOpen, setPromptOpen] = useState(false)
   const prompted = useRef(false)

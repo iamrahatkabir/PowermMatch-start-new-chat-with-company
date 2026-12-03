@@ -186,10 +186,7 @@ export function LiveJobsLoading({ jobs = LIVE_JOBS, width = 390, height = 844, a
       {/* middle: loading card */}
       <div className="absolute top-1/2 left-1/2 flex w-[232px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-4 rounded-2xl border border-gray-200 bg-white px-5 pt-7 pb-6 text-center shadow-xl">
         <span className="size-14 rounded-full border-[5px] border-gray-200 border-t-gray-900" style={{ animation: 'pmSpin .9s linear infinite' }} />
-        <div className="flex flex-col gap-1">
-          <span className="text-[17px] leading-6 font-semibold text-gray-900">Matching jobs for you</span>
-          <span className="text-[13px] leading-[18px] text-gray-500">Checking live jobs near you</span>
-        </div>
+        <span className="text-[17px] leading-6 font-semibold text-gray-900">Matching jobs for you</span>
       </div>
     </div>
   )

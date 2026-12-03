@@ -167,12 +167,10 @@ export const A0: Answers = {
 }
 /** "Fill demo data": a finished profile, opens on the review step */
 export const DEMO: Partial<Answers> = {
-  role: 'Carpenter', address: ADDR[1], dist: 30, worked: true,
-  exps: [
-    { company: 'MT Højgaard', from: '2020', to: '', current: true, tasks: ['Renovering', 'Facade & Beklædning'], subtasks: [] },
-    { company: 'NCC Danmark', from: '2016', to: '2020', current: false, tasks: ['Nybyg'], subtasks: [] },
-  ],
-  svend: 'yes', svendYear: '2016', courses: ['First aid', 'Scaffolding'], lic: true, licTypes: ['B'], car: 'From day one',
+  // no work experience, courses, preferred tasks, photo or video: so "Jobs for You" shows all of them in the PowerPoints pop-up
+  role: 'Carpenter', address: ADDR[1], dist: 30, worked: false,
+  exps: [],
+  svend: 'yes', svendYear: '2016', courses: [], lic: true, licTypes: ['B'], car: 'From day one',
   rate: '255', ratePref: '275', photo: false, video: false, // skipped, so "Jobs for You" shows the upload prompt
   name: 'Rahat Kabir', phone: '22 45 67 89', code: '2536',
 }

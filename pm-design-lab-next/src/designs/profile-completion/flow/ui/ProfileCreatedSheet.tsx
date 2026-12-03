@@ -7,6 +7,7 @@ import { asset } from '../data'
 import type { StepView } from '../types'
 import { Check, Close } from './icons'
 import { CoinRain } from './ProfileCreatedMobile'
+import { BenefitsList } from './BenefitsList'
 
 type Props = {
   done: NonNullable<StepView['done']>
@@ -52,7 +53,8 @@ export function ProfileCreatedSheet({ done, onRedeem, onClose }: Props) {
         <Close size={20} />
       </button>
 
-      <div className="relative bg-white px-6 pt-[72px] pb-7 text-center"
+      {/* sheet: coin on the curved top; text + benefits scroll; buttons stay at the bottom */}
+      <div className="relative flex max-h-[calc(100%-96px)] flex-col bg-white pt-16 text-center"
         style={{ borderTopLeftRadius: '50% 48px', borderTopRightRadius: '50% 48px', animation: 'pmSheetUp .4s cubic-bezier(.2,.9,.3,1) both' }}>
         {/* coin on the curve, with a soft glow */}
         <span className="pointer-events-none absolute -top-[52px] left-1/2 size-[150px] -translate-x-1/2 rounded-full bg-brand/40 blur-2xl" aria-hidden />
@@ -65,6 +67,7 @@ export function ProfileCreatedSheet({ done, onRedeem, onClose }: Props) {
           <Twinkle className="bottom-[22px] left-[12px]" size={12} delay="2.2s" />
         </span>
 
+        <div className="pm-noscrollbar min-h-0 flex-1 overflow-y-auto px-6 pt-2 pb-6">
         <div className="flex flex-col items-center gap-2">
           <span className="flex items-center gap-1.5 text-[15px] leading-[22px] font-semibold text-[#079455]">
             <Check size={16} color="#079455" width={2.6} />Profile created
@@ -78,12 +81,19 @@ export function ProfileCreatedSheet({ done, onRedeem, onClose }: Props) {
           </span>
         </div>
 
-        <div className="mt-7 flex flex-col gap-2">
+        {/* PowerMatch benefits: scroll down to see them all */}
+        <div className="mt-8 flex flex-col gap-3 text-left">
+          <span className="text-lg leading-7 font-semibold text-gray-900">Benefits you will get from PowerMatch</span>
+          <BenefitsList />
+        </div>
+        </div>
+
+        <div className="flex flex-none flex-col gap-1 border-t border-gray-200 px-6 pt-4 pb-6">
           <button onClick={onRedeem}
             className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">
             Redeem in the app
           </button>
-          <button onClick={onClose} className="mt-1 h-11 cursor-pointer border-0 bg-transparent text-[15px] font-medium text-gray-600 hover:text-gray-900">Not now</button>
+          <button onClick={onClose} className="h-11 cursor-pointer border-0 bg-transparent text-[15px] font-medium text-gray-600 hover:text-gray-900">Not now</button>
         </div>
       </div>
       {/* coins falling over the pop-over */}

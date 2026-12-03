@@ -185,7 +185,7 @@ export function StepBody({ view: vm, mobile, onHelp, onBenefit }: Props) {
 
       {vm.year && (
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-gray-700">Year</span>
+          <span className="text-sm font-medium text-gray-700">{vm.year.label ?? 'Year'}</span>
           <div className="relative">
             <select value={vm.year.value} onChange={(e) => vm.year?.onChange(e.target.value)}
               className="h-12 w-full cursor-pointer appearance-none rounded-lg border border-gray-300 bg-white pr-10 pl-3.5 text-base text-gray-900 outline-none focus:shadow-focus">

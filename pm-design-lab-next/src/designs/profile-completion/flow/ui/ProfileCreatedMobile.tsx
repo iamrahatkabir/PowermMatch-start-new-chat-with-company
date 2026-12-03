@@ -1,12 +1,13 @@
 'use client'
 // Mobile "Profile created" screen (last step, Profile Completion Mobile View only).
 // Yellow hero with the PowerPoints coin, a +1,000 PowerPoints card over its edge,
-// "What happens next" (created → matching → notification) and the app download button.
+// "What happens next" (created → matching → notification), the PowerMatch benefits (scroll), and the sticky buttons.
 import { cx } from '@/lib/cx'
 import { asset } from '../data'
 import type { StepView } from '../types'
 import { Handshake } from 'lucide-react'
 import { ArrowRight, Bell, Check } from './icons'
+import { BenefitsList } from './BenefitsList'
 
 type Props = {
   done: NonNullable<StepView['done']>
@@ -145,6 +146,12 @@ export function ProfileCreatedMobile({ done, logo, onRedeem, onViewMatches }: Pr
             </div>
           </div>
         )}
+
+        {/* PowerMatch benefits: scroll down to see them all (the buttons stay at the bottom) */}
+        <div className="mx-5 mt-8 flex flex-col gap-3">
+          <span className="text-xs font-semibold tracking-[0.06em] text-gray-500 uppercase">Benefits you will get from PowerMatch</span>
+          <BenefitsList />
+        </div>
       </div>
 
       <div className="flex flex-none flex-col gap-2 border-t border-gray-200 px-5 pt-4 pb-6">

@@ -5,8 +5,7 @@
 // and once on its own APP_PROMPT_SECONDS after landing, before the photo/video pop-up (see JobsForYou).
 import { Download, X } from 'lucide-react'
 import type { BenefitKey } from '../types'
-import { Shop, Subscriptions, Swipe, Wheel } from './BenefitAnimations'
-import { BenefitCard } from './StepBody'
+import { BenefitsList } from './BenefitsList'
 
 type Props = {
   onDownload: () => void
@@ -36,19 +35,8 @@ export function AppBenefitsSheet({ onDownload, onClose, onBenefit = noop }: Prop
         </div>
 
         {/* benefits: scroll to see them all */}
-        <div className="pm-noscrollbar flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 pb-6 [&>*]:flex-none">
-          <BenefitCard title="PowerShop (Gift Cards)" text="Turn PowerPoints into gift cards and win gifts." tint="#F3F8FF">
-            <Shop onBenefit={onBenefit} />
-          </BenefitCard>
-          <BenefitCard title="Free Subscriptions" text="Free subscriptions of Wolt+, TV2 Play, Wash World & More..." tint="#FFF5EE">
-            <Subscriptions playing onBenefit={onBenefit} />
-          </BenefitCard>
-          <BenefitCard title="Salary Swipe" text="Withdraw part of your earned salary early, whenever you need it." tint="#EEFBF3">
-            <Swipe playing onClick={() => onBenefit('swipe')} />
-          </BenefitCard>
-          <BenefitCard title="Spin Wheel" text="Spin weekly for a chance to win Vacation, PS5s, boots, Points etc...." tint="#FEFBE6">
-            <div className="h-full"><Wheel playing onClick={() => onBenefit('wheel')} /></div>
-          </BenefitCard>
+        <div className="pm-noscrollbar min-h-0 flex-1 overflow-y-auto px-5 pb-6">
+          <BenefitsList onBenefit={onBenefit} />
         </div>
 
         <div className="flex-none border-t border-gray-200 px-5 pt-4 pb-6">

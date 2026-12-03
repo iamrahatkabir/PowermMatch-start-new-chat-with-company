@@ -136,7 +136,7 @@ export type StepView = {
   multi?: Option[]
   groups?: { title: string; opts: Option[] }[]
   input?: InputView
-  year?: { list: string[]; value: string; onChange: (v: string) => void }
+  year?: { list: string[]; value: string; onChange: (v: string) => void; /** default "Year" */ label?: string }
   pay?: PayView
   photo?: { has: boolean; initials: string; camDenied: boolean; onTake: () => void; onUpload: () => void; onRemove: () => void }
   video?: VideoView
@@ -147,7 +147,7 @@ export type StepView = {
   reqDoneText?: string
   done?: { chip: string; title: string; text: string; phone: string; reward: Reward | null; firstName: string; points: number
     /** skipped during the flow → "Jobs for You" asks for them */
-    missing: { photo: boolean; video: boolean }
+    missing: { photo: boolean; video: boolean; experience: boolean; courses: boolean; tasks: boolean }
     /** for the photo / video pages opened from Jobs for You */
     initials: string; role: string
     /** city from the candidate's address ("Copenhagen"), '' if unknown → the matching map says "Live jobs in <city>" */

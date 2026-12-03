@@ -25,6 +25,7 @@ flow/
   ui/LiveJobsLoading.tsx ← "Matching jobs for you" loading screen: moving Denmark map (Google Maps with a key, else OpenStreetMap tiles) + dummy job pins
   ui/JobsForYou.tsx   ← "Jobs for You" list after matching: search, filter/sort buttons, match cards, See more matches
   ui/BenefitsCarousel.tsx ← "PowerMatch Benefits" swipe row (auto-scrolls, mouse drag); not used now, removed from Jobs for You
+  ui/BenefitsList.tsx ← the 4 benefit cards one under another (Profile created A + B, Download the app pop-up)
   ui/AppBenefitsSheet.tsx ← "Download the app" pop-up from the sticky button on Jobs for You (4 benefit cards, scroll)
   ui/UploadStep.tsx   ← photo / video page opened from the upload pop-up (same step UI as the flow + Save)
   ui/PrimaryButton.tsx ← big bottom button of the flow (shared)
