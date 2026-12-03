@@ -84,7 +84,7 @@ function MatchingThenJobs({ done, hold = false }: { done?: NonNullable<StepView[
     const t = setTimeout(() => setReady(true), MATCHING_SECONDS * 1000)
     return () => clearTimeout(t)
   }, [hold])
-  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" missing={done?.missing} initials={done?.initials} role={done?.role} stepLogo={LOGO} onDownloadApp={openStore} /> : <LiveJobsLoading area={done?.city} start={done?.start} />
+  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" missing={done?.missing} initials={done?.initials} role={done?.role} stepLogo={LOGO} onDownloadApp={openStore} /> : <LiveJobsLoading area={done?.city} start={done?.start} job={done?.job} />
 }
 
 /** How the last step ("Profile created") looks on the phone */

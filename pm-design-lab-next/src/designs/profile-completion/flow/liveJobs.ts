@@ -114,18 +114,35 @@ export function startPointOf(city: string, address: string): MapPoint | null {
   return POSTAL_AREAS.find(([a, b]) => zip >= a && zip <= b)?.[2] ?? null
 }
 
-const dist2 = (a: MapPoint, b: MapPoint) => (a.lat - b.lat) ** 2 + ((a.lon - b.lon) * Math.cos((a.lat * Math.PI) / 180)) ** 2
+/** Tour of Denmark (no city known): camera stops MAP_TOUR, city to city */
+export function tourPoints(jobs: LiveJob[]): MapPoint[] {
+  return MAP_TOUR.map((id) => jobs.find((j) => j.id === id)).filter((j): j is LiveJob => !!j).map((j) => ({ lat: j.lat, lon: j.lon }))
+}
 
-/**
- * Camera stops for the map: MAP_TOUR cities, but starting at `start` (the candidate's city) and going on
- * from the tour city nearest to it. Without `start`: the normal tour.
- */
-export function tourPoints(jobs: LiveJob[], start?: MapPoint | null): MapPoint[] {
-  const tour = MAP_TOUR.map((id) => jobs.find((j) => j.id === id)).filter((j): j is LiveJob => !!j).map((j) => ({ lat: j.lat, lon: j.lon }))
-  if (!start || !tour.length) return tour
-  let near = 0
-  tour.forEach((p, i) => { if (dist2(p, start) < dist2(tour[near], start)) near = i })
-  const rest = [...tour.slice(near), ...tour.slice(0, near)]
-  // the nearest tour city is the same place (within ~10 km): start there instead of adding a stop
-  return dist2(rest[0], start) < 0.01 ? [start, ...rest.slice(1)] : [start, ...rest]
+/** Zoom 13: one city fills the phone, streets and districts readable */
+export const CITY_ZOOM = 13
+
+/** km east / north of a point → lat/lon */
+const offset = (p: MapPoint, eastKm: number, northKm: number): MapPoint => ({
+  lat: p.lat + northKm / 111.32,
+  lon: p.lon + eastKm / (111.32 * Math.cos((p.lat * Math.PI) / 180)),
+})
+
+/** Dummy jobs spread around the candidate's city (km from its centre) */
+const CITY_JOBS: [number, number, string, string, number][] = [
+  [0, 0, 'Carpenter', 'carpenter', 275], [-1.6, 1.2, 'Electrician', 'electrician', 280], [1.2, 1.9, 'Plumber', 'plumber', 285],
+  [-2.4, -0.6, 'Bricklayer', 'bricklayer', 270], [0.9, -1.4, 'Painter', 'painter', 245], [-0.8, -2.6, 'Concrete worker', 'concrete', 260],
+  [2.0, -0.2, 'Welder', 'welder', 285], [-1.2, 3.0, 'Machine operator', 'machine', 255], [1.6, 3.6, 'Carpenter', 'carpenter', 270],
+  [-2.8, 2.2, 'Ventilation technician', 'venttech', 280], [0.4, -3.6, 'Warehouse & logistics', 'warehouse2', 215], [-0.3, 1.6, 'Sewer pipe layer', 'sewer', 270],
+]
+
+/** Camera loop inside the city (km from its centre) */
+const CITY_TOUR: [number, number][] = [[0, 0], [-1.6, 1.4], [0.8, 2.4], [1.4, -0.6], [-0.6, -2.2], [-2.2, -0.4]]
+
+/** Jobs and camera stops for the map when the candidate's city is known: the map stays inside that city */
+export function cityMap(start: MapPoint, area: string): { jobs: LiveJob[]; stops: MapPoint[] } {
+  return {
+    jobs: CITY_JOBS.map(([e, n, title, role, pay], i) => ({ id: `city-${i}`, title, area, pay, role, ...offset(start, e, n) })),
+    stops: CITY_TOUR.map(([e, n]) => offset(start, e, n)),
+  }
 }

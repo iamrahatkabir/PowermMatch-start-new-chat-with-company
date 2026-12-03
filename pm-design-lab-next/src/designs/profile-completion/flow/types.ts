@@ -153,7 +153,9 @@ export type StepView = {
     /** city from the candidate's address ("Copenhagen"), '' if unknown → the matching map says "Live jobs in <city>" */
     city: string
     /** where the matching map starts (city, else postal-code area), null → default tour */
-    start: { lat: number; lon: number } | null }
+    start: { lat: number; lon: number } | null
+    /** the role they look for ("Carpenter" + image key "carpenter"): the matching map only shows jobs for it; null → mixed trades */
+    job: { title: string; key: string } | null }
   alt?: { label: string; onClick: () => void; muted: boolean; loading: boolean; pin: boolean; found: boolean; denied: boolean }
 }
 

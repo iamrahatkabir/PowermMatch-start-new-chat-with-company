@@ -531,7 +531,8 @@ export function useProfileFlow(opts: FlowOptions = {}): ProfileFlow {
       break
     }
     case 'done':
-      view.done = { chip: 'Profile created', title: 'Companies can now find you', text: 'See who is interested and message them in the app.', phone: `+45 ${a.phone || '22 45 67 89'}`, reward: r, firstName: a.name.trim().split(/\s+/)[0] ?? '', points: 1000, missing: { photo: !a.photo, video: !a.video }, initials: initials(a.name) || 'LS', role: lc, city: cityOf(a.address), start: startPointOf(cityOf(a.address), a.address) }
+      view.done = { chip: 'Profile created', title: 'Companies can now find you', text: 'See who is interested and message them in the app.', phone: `+45 ${a.phone || '22 45 67 89'}`, reward: r, firstName: a.name.trim().split(/\s+/)[0] ?? '', points: 1000, missing: { photo: !a.photo, video: !a.video }, initials: initials(a.name) || 'LS', role: lc, city: cityOf(a.address), start: startPointOf(cityOf(a.address), a.address),
+        job: a.role ? { title: a.role, key: ROLES.find(([n]) => n === a.role)?.[1] ?? 'carpenter' } : null }
       primary = { show: true, label: 'Download the app', arrow: false, disabled: false, tone: 'brand', onClick: noop }
       break
   }

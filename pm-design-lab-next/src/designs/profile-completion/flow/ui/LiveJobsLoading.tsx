@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { asset } from '../data'
 import { GOOGLE_MAPS_KEY, loadGoogleMaps, MAP_STYLE } from '../googleMaps'
-import { LIVE_JOBS, MAP_ATTRIBUTION, MAP_ZOOM, project, tileGrid, tileUrl, tourPoints, unproject, type LiveJob, type MapPoint } from '../liveJobs'
+import { CITY_ZOOM, cityMap, LIVE_JOBS, MAP_ATTRIBUTION, MAP_ZOOM, project, tileGrid, tileUrl, tourPoints, unproject, type LiveJob, type MapPoint } from '../liveJobs'
 
 type Props = {
   /** Jobs shown as pins (default: dummy jobs across Denmark) */
@@ -17,8 +17,10 @@ type Props = {
   height?: number
   /** Place in the top badge: "Live jobs in <area>" (the city from the candidate's address). Default: Denmark */
   area?: string
-  /** Where the map starts (the candidate's city); then it glides on through Denmark. Default: Copenhagen tour */
+  /** The candidate's city: the map zooms in and moves around only there, with jobs in that city. Default: tour of Denmark */
   start?: MapPoint | null
+  /** The role they look for: every pin is a job for it (title + role image). Default: mixed trades */
+  job?: { title: string; key: string } | null
 }
 
 /** The city being visited sits this far down the screen (above the loading card) */
@@ -50,7 +52,9 @@ function JobPin({ job, delay }: { job: LiveJob; delay: number }) {
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
 
 /** Google Maps version: the map glides by moving its camera; pins sit in an overlay that follows the map */
-function GoogleLiveMap({ jobs, start, height, onFail }: { jobs: LiveJob[]; start?: MapPoint | null; height: number; onFail: () => void }) {
+type MapProps = { jobs: LiveJob[]; stops: MapPoint[]; zoom: number; width: number; height: number }
+
+function GoogleLiveMap({ jobs, stops: points, zoom, height, onFail }: MapProps & { onFail: () => void }) {
   const box = useRef<HTMLDivElement>(null)
   const [pinHost, setPinHost] = useState<HTMLDivElement | null>(null)
 
@@ -63,11 +67,11 @@ function GoogleLiveMap({ jobs, start, height, onFail }: { jobs: LiveJob[]; start
       if (cancelled || !box.current) return
       // camera targets: each city placed at FOCUS_Y on the screen
       const shift = (0.5 - FOCUS_Y) * height
-      const stops = tourPoints(jobs, start).map((j) => { const p = project(j.lat, j.lon, MAP_ZOOM); return { x: p.x, y: p.y + shift } })
+      const stops = points.map((j) => { const p = project(j.lat, j.lon, zoom); return { x: p.x, y: p.y + shift } })
       if (!stops.length) return
-      const first = unproject(stops[0].x, stops[0].y, MAP_ZOOM)
+      const first = unproject(stops[0].x, stops[0].y, zoom)
       const map = new g.Map(box.current, {
-        center: { lat: first.lat, lng: first.lon }, zoom: MAP_ZOOM, styles: MAP_STYLE, backgroundColor: '#F2EFE9',
+        center: { lat: first.lat, lng: first.lon }, zoom, styles: MAP_STYLE, backgroundColor: '#F2EFE9',
         disableDefaultUI: true, gestureHandling: 'none', keyboardShortcuts: false, clickableIcons: false,
       })
 
@@ -100,7 +104,7 @@ function GoogleLiveMap({ jobs, start, height, onFail }: { jobs: LiveJob[]; start
         const k = ease(pos - i)
         const a = stops[i]
         const b = stops[Math.min(stops.length - 1, i + 1)]
-        const c = unproject(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, MAP_ZOOM)
+        const c = unproject(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, zoom)
         map.moveCamera({ center: { lat: c.lat, lng: c.lon } })
         raf = requestAnimationFrame(tick)
       }
@@ -109,7 +113,7 @@ function GoogleLiveMap({ jobs, start, height, onFail }: { jobs: LiveJob[]; start
       check = setTimeout(() => { if (!cancelled && /can.t load Google Maps/i.test(box.current?.textContent ?? '')) onFail() }, 2000)
     }).catch(() => { if (!cancelled) onFail() })
     return () => { cancelled = true; cancelAnimationFrame(raf); clearTimeout(check); overlay?.setMap(null) }
-  }, [jobs, start, height, onFail])
+  }, [points, zoom, height, onFail])
 
   return (
     <>
@@ -122,19 +126,19 @@ function GoogleLiveMap({ jobs, start, height, onFail }: { jobs: LiveJob[]; start
 }
 
 /** OpenStreetMap version (no key): a block of map tiles that slides from city to city */
-function OsmLiveMap({ jobs, start, width, height }: { jobs: LiveJob[]; start?: MapPoint | null; width: number; height: number }) {
-  // tiles cover every job and the start point
-  const grid = useMemo(() => tileGrid(start ? [...jobs, start] : jobs), [jobs, start])
+function OsmLiveMap({ jobs, stops: points, zoom, width, height }: MapProps) {
+  // tiles cover every job and camera stop
+  const grid = useMemo(() => tileGrid([...jobs, ...points], zoom), [jobs, points, zoom])
   const map = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = map.current
     if (!el) return
-    const stops = tourPoints(jobs, start).map((j) => grid.local(j.lat, j.lon))
+    const stops = points.map((j) => grid.local(j.lat, j.lon))
       .map(({ left, top }) => ({ transform: `translate(${Math.round(width / 2 - left)}px, ${Math.round(height * FOCUS_Y - top)}px)` }))
     if (stops.length < 2) return
     const anim = el.animate(stops, { duration: stops.length * HOP * 1000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' })
     return () => anim.cancel()
-  }, [grid, jobs, start, width, height])
+  }, [grid, points, width, height])
   return (
     <>
       <div ref={map} className="absolute top-0 left-0" style={{ width: grid.width, height: grid.height }}>
@@ -152,13 +156,26 @@ function OsmLiveMap({ jobs, start, width, height }: { jobs: LiveJob[]; start?: M
   )
 }
 
-export function LiveJobsLoading({ jobs = LIVE_JOBS, width = 390, height = 844, area, start }: Props) {
+export function LiveJobsLoading({ jobs = LIVE_JOBS, width = 390, height = 844, area, start, job }: Props) {
   const [useGoogle, setUseGoogle] = useState(!!GOOGLE_MAPS_KEY)
   const [fail] = useState(() => () => setUseGoogle(false))
+  // city known: zoomed in, jobs and camera loop inside that city; otherwise the tour of Denmark
+  // (keyed on the numbers, so a new but equal `start` object does not restart the map)
+  const lat = start?.lat
+  const lon = start?.lon
+  const title = job?.title
+  const key = job?.key
+  const map = useMemo(() => {
+    const m = lat !== undefined && lon !== undefined
+      ? { ...cityMap({ lat, lon }, area?.trim() || ''), zoom: CITY_ZOOM }
+      : { jobs, stops: tourPoints(jobs), zoom: MAP_ZOOM }
+    // role known: every pin is a job for that role
+    return title && key ? { ...m, jobs: m.jobs.map((j) => ({ ...j, title, role: key })) } : m
+  }, [lat, lon, area, jobs, title, key])
 
   return (
     <div className="absolute inset-0 z-[6] overflow-hidden bg-[#F2EFE9]" style={{ animation: 'pmFade .35s ease-out both' }} role="status" aria-live="polite">
-      {useGoogle ? <GoogleLiveMap jobs={jobs} start={start} height={height} onFail={fail} /> : <OsmLiveMap jobs={jobs} start={start} width={width} height={height} />}
+      {useGoogle ? <GoogleLiveMap {...map} width={width} height={height} onFail={fail} /> : <OsmLiveMap {...map} width={width} height={height} />}
 
       {/* top: live label */}
       <div className="absolute top-4 left-1/2 flex max-w-[calc(100%-96px)] -translate-x-1/2 items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1.5 shadow-sm">
