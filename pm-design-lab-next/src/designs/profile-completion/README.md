@@ -23,7 +23,7 @@ flow/
   ui/ProfileCreatedMobile.tsx ← phone "Profile created" screen, only in the Mobile View design (`<MobileScreen createdScreen />`): +1,000 PowerPoints, what happens next, app download
   ui/ProfileCreatedSheet.tsx ← phone "Profile created" pop-over (Mobile View B): coin, +PowerPoints, Redeem in the app, close
   ui/LiveJobsLoading.tsx ← "Matching jobs for you" loading screen: moving Denmark map (Google Maps with a key, else OpenStreetMap tiles) + dummy job pins
-  ui/JobsForYou.tsx   ← "Jobs for You" list after matching: search, filter/sort buttons, match cards, See more matches
+  ui/JobsForYou.tsx   ← "Jobs for You" list after matching: search, filter/sort buttons, match cards, See more matches; `result` = matches · missing (checklist instead of jobs) · none (still matching, SMS + email)
   ui/BenefitsCarousel.tsx ← "PowerMatch Benefits" swipe row (auto-scrolls, mouse drag); not used now, removed from Jobs for You
   ui/BenefitsList.tsx ← the benefit cards one under another (PowerMatch Tiers + the 4 welcome cards) (Profile created A + B, Download the app pop-up)
   ui/AppBenefitsSheet.tsx ← "Download the app" pop-up from the sticky button on Jobs for You (4 benefit cards, scroll)

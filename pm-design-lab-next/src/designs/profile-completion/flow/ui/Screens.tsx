@@ -10,7 +10,7 @@ import { StepBody } from './StepBody'
 import { ProfileCreatedMobile } from './ProfileCreatedMobile'
 import { ProfileCreatedSheet } from './ProfileCreatedSheet'
 import { LiveJobsLoading } from './LiveJobsLoading'
-import { JobsForYou } from './JobsForYou'
+import { JobsForYou, type JobsResult } from './JobsForYou'
 import { PrimaryButton } from './PrimaryButton'
 import { openStore } from '../storeLink'
 import { ArrowLeft, ChatBubbles, Check, ChevronDown, ChevronRight, HelpCircle, Mic, Star, VideoCam } from './icons'
@@ -77,14 +77,14 @@ const MATCHING_SECONDS = 8
 
 /** "Matching jobs for you" live map, then the "Jobs for You" list.
  *  `hold`: keep showing the map (e.g. while the reward pop-over is open); the 8 seconds start when it ends. */
-function MatchingThenJobs({ done, hold = false }: { done?: NonNullable<StepView['done']>; hold?: boolean }) {
+function MatchingThenJobs({ done, hold = false, result = 'matches' }: { done?: NonNullable<StepView['done']>; hold?: boolean; result?: JobsResult }) {
   const [ready, setReady] = useState(false)
   useEffect(() => {
     if (hold) return
     const t = setTimeout(() => setReady(true), MATCHING_SECONDS * 1000)
     return () => clearTimeout(t)
   }, [hold])
-  return ready ? <JobsForYou logo="/brand/logo-symbol.svg" missing={done?.missing} initials={done?.initials} role={done?.role} stepLogo={LOGO} onDownloadApp={openStore} /> : <LiveJobsLoading area={done?.city} start={done?.start} job={done?.job} />
+  return ready ? <JobsForYou key={result} result={result} phone={done?.phone} logo="/brand/logo-symbol.svg" missing={done?.missing} initials={done?.initials} role={done?.role} stepLogo={LOGO} onDownloadApp={openStore} /> : <LiveJobsLoading area={done?.city} start={done?.start} job={done?.job} />
 }
 
 /** How the last step ("Profile created") looks on the phone */
@@ -94,7 +94,7 @@ export type CreatedScreen = 'original' | 'page' | 'sheet'
  * `createdScreen`: 'original' = the first done step; 'page' = full page (ProfileCreatedMobile);
  * 'sheet' = pop-over (ProfileCreatedSheet) over the last screen the candidate saw (Check your answers), dimmed.
  */
-export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow: ProfileFlow; createdScreen?: CreatedScreen }) {
+export function MobileScreen({ flow: live, createdScreen = 'original', jobsResult = 'matches' }: { flow: ProfileFlow; createdScreen?: CreatedScreen; jobsResult?: JobsResult }) {
   // keep the last screen before "done" so the pop-over can sit on top of it
   const before = useRef(live)
   if (!live.isDone) before.current = live
@@ -193,9 +193,9 @@ export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow:
         </>
       )}
       {/* B: the matching map is behind the pop-over right away; it stays 8 s after the pop-over closes, then Jobs for You */}
-      {sheet && live.view.done && <MatchingThenJobs done={live.view.done} hold={sheetOpen} />}
+      {sheet && live.view.done && <MatchingThenJobs done={live.view.done} hold={sheetOpen} result={jobsResult} />}
       {sheet && live.view.done && sheetOpen && <ProfileCreatedSheet done={live.view.done} onRedeem={openStore} onClose={() => setSheetOpen(false)} />}
-      {createdScreen === 'page' && live.isDone && matchesOpen && <MatchingThenJobs done={live.view.done} />}
+      {createdScreen === 'page' && live.isDone && matchesOpen && <MatchingThenJobs done={live.view.done} result={jobsResult} />}
     </div>
   )
 }

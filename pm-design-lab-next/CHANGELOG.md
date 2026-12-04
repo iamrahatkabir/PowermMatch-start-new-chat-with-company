@@ -2,6 +2,11 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-04
+
+- **New design: Profile Completion Mobile View V2** (`profile-completion-mobile-v2/`, A + B): copy of Profile Completion Mobile View with its own copy of the flow, so it can change without touching the original. Owner asked.
+- **Profile Completion Mobile View A/B:** Jobs for You now has 3 results, switched from the lab toolbar (Jobs: Matches / Missing info / No matches yet). Missing info = no jobs, the checklist of missing details on the page (jobs show once all are added). No matches yet = "We are still matching you" + we notify by SMS and email. Owner asked for the three use cases.
+
 ## 2026-12-03
 
 - **Profile Completion Mobile View A:** reward screen button "View matches" renamed "View job matches" (same as B). Owner asked.

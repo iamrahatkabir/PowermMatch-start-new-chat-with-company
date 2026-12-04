@@ -45,6 +45,36 @@ const RAYS = {
   maskImage: 'linear-gradient(to bottom, #000 30%, transparent 100%)',
 }
 
+/** The checklist rows (one per missing item): tap → the item's page; done → green check + points.
+ *  Used in this pop-up and on "Jobs for You" when there are no jobs because details are missing. */
+export function Checklist({ asked, added, onAdd, className }: Pick<Props, 'asked' | 'added' | 'onAdd'> & { className?: string }) {
+  return (
+    <div className={`flex w-full flex-col gap-3 text-left ${className ?? ''}`}>
+      {asked.map((k) => {
+        const done = added.includes(k)
+        const row = (
+          <>
+            {done
+              ? <span className="flex size-6 flex-none items-center justify-center rounded-full bg-[#17B26A] text-white" style={{ animation: 'pmPop .35s ease-out both' }}><Check size={15} strokeWidth={3} /></span>
+              : <span className="size-6 flex-none rounded-full border-2 border-gray-400" />}
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-base leading-6 font-medium text-gray-900">{ITEMS[k].title}</span>
+              <span className="truncate text-sm leading-5 text-gray-500">{ITEMS[k].text}</span>
+            </span>
+            {done
+              ? <span className="flex-none text-base font-medium whitespace-nowrap text-[#DC6803]">+{UPLOAD_POINTS} PP</span>
+              : <ChevronRight size={22} className="flex-none text-gray-600" />}
+          </>
+        )
+        const cls = 'flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-3'
+        return done
+          ? <div key={k} className={cls}>{row}</div>
+          : <button key={k} onClick={() => onAdd(k)} className={`${cls} cursor-pointer text-left hover:bg-gray-50`}>{row}</button>
+      })}
+    </div>
+  )
+}
+
 export function UploadPrompt({ asked, added, onAdd, onClose }: Props) {
   const left = asked.filter((k) => !added.includes(k))
   const allDone = !left.length
@@ -70,29 +100,7 @@ export function UploadPrompt({ asked, added, onAdd, onClose }: Props) {
           <h2 className="m-0 mt-3 text-[28px] leading-9 font-bold tracking-[-0.01em] text-gray-900">{title}</h2>
           <p className="m-0 mt-1.5 max-w-[320px] text-[15px] leading-[22px] text-gray-600">{text}</p>
 
-          <div className="mt-6 flex w-full flex-col gap-3 text-left">
-            {asked.map((k) => {
-              const done = added.includes(k)
-              const row = (
-                <>
-                  {done
-                    ? <span className="flex size-6 flex-none items-center justify-center rounded-full bg-[#17B26A] text-white" style={{ animation: 'pmPop .35s ease-out both' }}><Check size={15} strokeWidth={3} /></span>
-                    : <span className="size-6 flex-none rounded-full border-2 border-gray-400" />}
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-base leading-6 font-medium text-gray-900">{ITEMS[k].title}</span>
-                    <span className="truncate text-sm leading-5 text-gray-500">{ITEMS[k].text}</span>
-                  </span>
-                  {done
-                    ? <span className="flex-none text-base font-medium whitespace-nowrap text-[#DC6803]">+{UPLOAD_POINTS} PP</span>
-                    : <ChevronRight size={22} className="flex-none text-gray-600" />}
-                </>
-              )
-              const cls = 'flex min-h-[72px] w-full items-center gap-4 rounded-2xl border border-gray-200 bg-white px-4 py-3'
-              return done
-                ? <div key={k} className={cls}>{row}</div>
-                : <button key={k} onClick={() => onAdd(k)} className={`${cls} cursor-pointer text-left hover:bg-gray-50`}>{row}</button>
-            })}
-          </div>
+          <Checklist asked={asked} added={added} onAdd={onAdd} className="mt-6" />
         </div>
       </div>
     </div>
