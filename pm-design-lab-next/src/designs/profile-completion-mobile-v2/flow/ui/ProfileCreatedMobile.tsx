@@ -14,8 +14,6 @@ type Props = {
   logo: string
   /** "Redeem coins in the app": opens App Store / Google Play */
   onRedeem: () => void
-  /** "View job matches" (second bottom button, under Redeem) */
-  onViewMatches: () => void
 }
 
 type NextStep = { title: string; text: string; state: 'done' | 'now' | 'later' }
@@ -70,7 +68,7 @@ export function CoinRain() {
   )
 }
 
-export function ProfileCreatedMobile({ done, logo, onRedeem, onViewMatches }: Props) {
+export function ProfileCreatedMobile({ done, logo, onRedeem }: Props) {
   const extra = done.reward && done.reward.kind !== 'PowerPoints' ? done.reward : null
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
@@ -156,10 +154,6 @@ export function ProfileCreatedMobile({ done, logo, onRedeem, onViewMatches }: Pr
 
       <div className="flex flex-none flex-col gap-2 border-t border-gray-200 px-5 pt-4 pb-6">
         <button onClick={onRedeem} className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">Redeem coins in the app</button>
-        <button onClick={onViewMatches}
-          className="flex h-11 cursor-pointer items-center justify-center gap-2 rounded-[10px] border-0 bg-transparent text-base leading-5 font-semibold whitespace-nowrap text-gray-700 hover:bg-gray-50 hover:text-gray-900">
-          View job matches
-        </button>
       </div>
     </div>
   )

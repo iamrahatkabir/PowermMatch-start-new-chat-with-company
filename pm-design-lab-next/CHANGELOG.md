@@ -4,6 +4,8 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-04
 
+- **Profile Completion Mobile View V2** renamed **Profile Mobile View V2** (title only; link unchanged). Owner asked.
+- **Profile Completion Mobile View V2 A/B:** everything after the reward screen removed: matching map, Jobs for You, its pop-ups, the "View job matches" buttons and the Jobs toolbar switch. Original Mobile View unchanged. Owner asked.
 - **New design: Profile Completion Mobile View V2** (`profile-completion-mobile-v2/`, A + B): copy of Profile Completion Mobile View with its own copy of the flow, so it can change without touching the original. Owner asked.
 - **Profile Completion Mobile View A/B:** Jobs for You now has 3 results, switched from the lab toolbar (Jobs: Matches / Missing info / No matches yet). Missing info = no jobs, the checklist of missing details on the page (jobs show once all are added). No matches yet = "We are still matching you" + we notify by SMS and email. Owner asked for the three use cases.
 
