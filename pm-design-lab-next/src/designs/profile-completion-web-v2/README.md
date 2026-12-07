@@ -17,6 +17,6 @@ The last step uses `FullScreenPreview createdScreen` → `DesktopScreen createdS
 | A | `A.tsx` | `ProfileCreatedWebPage` (`done`): full page under the header. Left: coin, "You're all set, {name}", +1,000 PowerPoints, What happens next (`NextSteps` from `ProfileCreatedMobile.tsx`), gift card / subscription if any, QR code "Scan to redeem your PowerPoints" (stays at the bottom). Right: benefits (`BenefitsList columns={2}`), scrolls. Coins fall once. |
 | B | `B.tsx` (`createdScreen="sheet"`) | `ProfileCreatedWebModal` (`done`, `onClose`): pop-up over Check your answers, dimmed. Coin, "You earned 1,000 PowerPoints", What happens next, benefits; the QR code stays at the bottom; X or click outside closes. Coins fall once. |
 
-Desktop has no Redeem button: a QR code to scan with the phone (`flow/ui/QrCode.tsx`, a dummy, not scannable; swap in a real QR of the app download link, props `size`, `label`). "Get notified" step: in the PowerMatch mobile app.
+Desktop has no Redeem button: a QR code to scan with the phone (`flow/ui/QrCode.tsx`, real QR via `qrcode.react`; opens `APP_STORE_URL`, the PowerMatch app on the App Store; props `value`, `size`, `label`). "Get notified" step: in the PowerMatch mobile app.
 
 Look: yellow hero / header fade into white (`GLOW`), the page's yellow band fades out on the reward screens (`FADE_OUT` in `Screens.tsx`), QR footer on a warm gradient (`QR_BG`). Coins: `CoinRain wide` (3 waves of 1.5× coins, fall distance `--fall` 980px).

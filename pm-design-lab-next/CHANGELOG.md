@@ -4,6 +4,7 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-07
 
+- **Profile Web View V2 A + B:** QR code is now real and opens the PowerMatch app on the App Store (`APP_STORE_URL` in `flow/ui/QrCode.tsx`, uses the `qrcode.react` package). Owner asked.
 - **Profile Web View V2 A + B:** yellow areas now fade into white with gradients (reward hero, pop-up header, and the page's yellow band on the reward screens). QR section highlighted (warm gradient, yellow border, phone icon). Coin drop made for desktop: 3 waves of bigger coins over the whole page (`CoinRain wide`). Owner asked.
 - **Profile Web View V2 A + B:** Redeem button replaced with a QR code (dummy for now, `flow/ui/QrCode.tsx`) + "Scan to redeem your PowerPoints" / "Point your phone camera at the code to get the PowerMatch app." A's reward card spacing tightened so it fits without scrolling. Owner asked.
 - **Profile Web View V2 A + B:** the old "Profile created" end step replaced with the same reward screens as Profile Mobile View V2, built for desktop. A = full page (reward card with coin, +1,000 PowerPoints, What happens next, Redeem coins in the app; benefits on the right, two per row). B = pop-up over Check your answers (coin, points, What happens next, benefits, Redeem in the app, X). Both drop coins. Owner asked.
