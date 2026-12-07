@@ -21,8 +21,33 @@ type NextStep = { title: string; text: string; state: 'done' | 'now' | 'later' }
 const STEPS: NextStep[] = [
   { title: 'Profile created', text: 'Your profile is saved and ready.', state: 'done' },
   { title: 'Matching you with companies', text: 'PowerMatch matches you with companies that need your skills.', state: 'now' },
-  { title: 'Get notified', text: 'You get a notification when a new match is ready.', state: 'later' },
+  { title: 'Get notified', text: 'Get notified in the PowerMatch mobile app when new matches are ready.', state: 'later' },
 ]
+
+/** "What happens next": profile created → matching → get notified in the app (also used by the pop-over, ProfileCreatedSheet) */
+export function NextSteps() {
+  return (
+    <ol className="m-0 flex list-none flex-col p-0">
+      {STEPS.map((s, i) => (
+        <li key={s.title} className="flex gap-3.5">
+          <div className="flex flex-none flex-col items-center">
+            <span className={cx('relative flex size-9 items-center justify-center rounded-full',
+              s.state === 'done' && 'bg-[#DCFAE6]', s.state === 'now' && 'bg-brand', s.state === 'later' && 'border border-gray-200 bg-white')}>
+              {s.state === 'done' && <Check size={18} color="#079455" width={2.6} />}
+              {s.state === 'now' && <><span className="absolute inset-0 rounded-full bg-brand" style={{ animation: 'pmRing 1.8s ease-out infinite' }} /><Handshake size={18} color="#101828" strokeWidth={2} className="relative" /></>}
+              {s.state === 'later' && <Bell size={18} color="#667085" />}
+            </span>
+            {i < STEPS.length - 1 && <span className={cx('my-1 w-0.5 flex-1 rounded-full', s.state === 'done' ? 'bg-[#75E0A7]' : 'bg-gray-200')} />}
+          </div>
+          <div className={cx('flex min-w-0 flex-col gap-0.5 pt-1.5', i < STEPS.length - 1 && 'pb-5')}>
+            <span className="text-base font-semibold">{s.title}</span>
+            <span className="text-sm text-gray-600 text-pretty">{s.text}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 /** Small four-point sparkle */
 function Sparkle({ className, size = 14 }: { className: string; size?: number }) {
@@ -111,25 +136,7 @@ export function ProfileCreatedMobile({ done, logo, onRedeem }: Props) {
         {/* What happens next */}
         <div className="flex flex-col gap-4 px-5 pt-7">
           <span className="text-xs font-semibold tracking-[0.06em] text-gray-500 uppercase">What happens next</span>
-          <ol className="m-0 flex list-none flex-col p-0">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="flex gap-3.5">
-                <div className="flex flex-none flex-col items-center">
-                  <span className={cx('relative flex size-9 items-center justify-center rounded-full',
-                    s.state === 'done' && 'bg-[#DCFAE6]', s.state === 'now' && 'bg-brand', s.state === 'later' && 'border border-gray-200 bg-white')}>
-                    {s.state === 'done' && <Check size={18} color="#079455" width={2.6} />}
-                    {s.state === 'now' && <><span className="absolute inset-0 rounded-full bg-brand" style={{ animation: 'pmRing 1.8s ease-out infinite' }} /><Handshake size={18} color="#101828" strokeWidth={2} className="relative" /></>}
-                    {s.state === 'later' && <Bell size={18} color="#667085" />}
-                  </span>
-                  {i < STEPS.length - 1 && <span className={cx('my-1 w-0.5 flex-1 rounded-full', s.state === 'done' ? 'bg-[#75E0A7]' : 'bg-gray-200')} />}
-                </div>
-                <div className={cx('flex min-w-0 flex-col gap-0.5 pt-1.5', i < STEPS.length - 1 && 'pb-5')}>
-                  <span className="text-base font-semibold">{s.title}</span>
-                  <span className="text-sm text-gray-600 text-pretty">{s.text}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <NextSteps />
         </div>
 
         {/* Reward from where the candidate came from (gift card / subscription) */}

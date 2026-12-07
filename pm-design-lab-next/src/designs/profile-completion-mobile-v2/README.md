@@ -7,6 +7,6 @@ Profile creation on the phone (390), full screen, opened as if the candidate cam
 | Version | File | What it is |
 |---|---|---|
 | A | `A.tsx` | `<FullScreenPreview device="mobile" source="direct" background="dots" />` from `parts/FullScreenPreview.tsx`; last step = full "Profile created" page (`flow/ui/ProfileCreatedMobile.tsx`: `done`, `logo`, `onRedeem` → "Redeem coins in the app" opens the app store). Below the details: "Benefits you will get from PowerMatch" (`flow/ui/BenefitsList.tsx`), scrolls; the button stays at the bottom. |
-| B | `B.tsx` | Same, with `createdScreen="sheet"`: last step = pop-over over the last screen (Check your answers), with falling coins (`flow/ui/ProfileCreatedSheet.tsx`: `done`, `onRedeem`, `onClose` = X / tap outside). "Redeem in the app" → `openStore()` in `flow/storeLink.ts` (App Store on Apple devices, Google Play otherwise). Benefits list below the text, scrolls. |
+| B | `B.tsx` | Same, with `createdScreen="sheet"`: last step = pop-over over the last screen (Check your answers), with falling coins (`flow/ui/ProfileCreatedSheet.tsx`: `done`, `onRedeem`, `onClose` = X / tap outside). "Redeem in the app" → `openStore()` in `flow/storeLink.ts` (App Store on Apple devices, Google Play otherwise). Below the text: "What happens next" (`NextSteps`, exported from `ProfileCreatedMobile.tsx`, same as A), then the benefits list; scrolls. |
 
 The flow ends at the reward screen. V2 has no matching map, Jobs for You or its pop-ups (removed 04.12.2026; they are still in the original Mobile View).

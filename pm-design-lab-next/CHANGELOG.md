@@ -2,6 +2,10 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-07
+
+- **Profile Mobile View V2 B:** "What happens next" steps added to the pop-over (above the benefits), same as A. **V2 A + B:** "Get notified" text now "Get notified in the PowerMatch mobile app when new matches are ready." Owner asked.
+
 ## 2026-12-04
 
 - **Profile Completion Mobile View V2** renamed **Profile Mobile View V2** (title only; link unchanged). Owner asked.

@@ -2,11 +2,11 @@
 // Mobile "Profile created" pop-over (Profile Completion Mobile View B).
 // A bottom sheet with a curved top slides up over the dimmed screen; the PowerPoints coin sits on the curve.
 // Tells the candidate they earned the points, "Redeem in the app" opens App Store / Google Play,
-// X (top right corner of the phone, on the dimmed area) or "Not now" closes it.
+// "What happens next" steps and the benefits scroll below. X (top right corner of the phone, on the dimmed area) closes it.
 import { asset } from '../data'
 import type { StepView } from '../types'
 import { Check, Close } from './icons'
-import { CoinRain } from './ProfileCreatedMobile'
+import { CoinRain, NextSteps } from './ProfileCreatedMobile'
 import { BenefitsList } from './BenefitsList'
 
 type Props = {
@@ -79,6 +79,12 @@ export function ProfileCreatedSheet({ done, onRedeem, onClose }: Props) {
             Redeem them in the PowerMatch app for gift cards, subscriptions and more.
             {extra && <> Your <span className="font-semibold text-gray-900">{extra.title}</span> is waiting there too.</>}
           </span>
+        </div>
+
+        {/* What happens next (same steps as version A) */}
+        <div className="mt-8 flex flex-col gap-4 text-left">
+          <span className="text-lg leading-7 font-semibold text-gray-900">What happens next</span>
+          <NextSteps />
         </div>
 
         {/* PowerMatch benefits: scroll down to see them all */}
