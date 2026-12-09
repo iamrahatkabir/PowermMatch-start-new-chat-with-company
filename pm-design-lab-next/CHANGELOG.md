@@ -2,6 +2,10 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-09
+
+- **New design: Profile Completion** (`profile-completion-v2/`): Profile Mobile View V2 and Profile Web View V2 merged into one design, phone and desktop side by side. A = reward page, B = reward pop-up, on both screens; "Skip to end" works for both. The two V2 designs were removed (code moved to `mobile/` and `web/`). Owner asked.
+
 ## 2026-12-07
 
 - **Profile Web View V2 A + B:** QR code is now real and opens the PowerMatch app on the App Store (`APP_STORE_URL` in `flow/ui/QrCode.tsx`, uses the `qrcode.react` package). Owner asked.
