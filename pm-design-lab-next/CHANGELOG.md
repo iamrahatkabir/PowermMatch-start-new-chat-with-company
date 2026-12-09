@@ -4,6 +4,7 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-09
 
+- **Profile Completion A + B (phone):** "Redeem coins in the app" / "Redeem in the app" now open the hosted PowerMatch mobile app prototype (`APP_PROTOTYPE_URL` in `mobile/flow/storeLink.ts`) in a new tab, for stakeholder demos. Desktop QR still points to the App Store. Owner asked.
 - **New design: Profile Completion** (`profile-completion-v2/`): Profile Mobile View V2 and Profile Web View V2 merged into one design, phone and desktop side by side. A = reward page, B = reward pop-up, on both screens; "Skip to end" works for both. The two V2 designs were removed (code moved to `mobile/` and `web/`). Owner asked.
 
 ## 2026-12-07

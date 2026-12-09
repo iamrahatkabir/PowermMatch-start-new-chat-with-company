@@ -12,3 +12,10 @@ export const storeLink = (userAgent: string) => (isAppleDevice(userAgent) ? STOR
 export function openStore() {
   window.open(storeLink(navigator.userAgent), '_blank', 'noopener')
 }
+
+/** Stakeholder demo: the PowerMatch mobile app prototype, hosted on the web. "Redeem" on the phone reward screens opens it. */
+export const APP_PROTOTYPE_URL = 'https://powermatch-prototype-mu.vercel.app/?v=3#/login'
+
+export function openAppPrototype() {
+  window.open(APP_PROTOTYPE_URL, '_blank', 'noopener')
+}

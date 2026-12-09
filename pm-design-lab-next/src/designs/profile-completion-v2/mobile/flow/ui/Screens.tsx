@@ -10,7 +10,7 @@ import { StepBody } from './StepBody'
 import { ProfileCreatedMobile } from './ProfileCreatedMobile'
 import { ProfileCreatedSheet } from './ProfileCreatedSheet'
 import { PrimaryButton } from './PrimaryButton'
-import { openStore } from '../storeLink'
+import { openAppPrototype } from '../storeLink'
 import { ArrowLeft, ChatBubbles, Check, ChevronDown, ChevronRight, HelpCircle, Mic, Star, VideoCam } from './icons'
 
 const LOGO = '/brand/logo-mark.svg'
@@ -88,7 +88,7 @@ export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow:
   const { view, primary } = flow
   return (
     <div className="relative flex h-[844px] w-[390px] flex-col overflow-hidden rounded-[28px] border border-gray-300 bg-white text-gray-900 shadow-xl">
-      {createdScreen === 'page' && flow.isDone && view.done ? <ProfileCreatedMobile done={view.done} logo={LOGO} onRedeem={openStore} /> : <>
+      {createdScreen === 'page' && flow.isDone && view.done ? <ProfileCreatedMobile done={view.done} logo={LOGO} onRedeem={openAppPrototype} /> : <>
       <div className="flex h-[60px] flex-none items-center justify-between px-5">
         <img src={LOGO} alt="PowerMatch" className="h-6" />
         {flow.showProgress && <span className="text-[13px] leading-[18px] font-medium tracking-[0.02em] text-gray-400">{flow.stepLabel}</span>}
@@ -173,7 +173,7 @@ export function MobileScreen({ flow: live, createdScreen = 'original' }: { flow:
           </div>
         </>
       )}
-      {sheet && live.view.done && sheetOpen && <ProfileCreatedSheet done={live.view.done} onRedeem={openStore} onClose={() => setSheetOpen(false)} />}
+      {sheet && live.view.done && sheetOpen && <ProfileCreatedSheet done={live.view.done} onRedeem={openAppPrototype} onClose={() => setSheetOpen(false)} />}
     </div>
   )
 }

@@ -11,3 +11,4 @@ Profile creation from the **Create profile button**, with the phone (390) and th
 - `mobile/` = phone flow (was Profile Mobile View V2). See `mobile/README.md`. Screen: `MobileScreen` in `mobile/flow/ui/Screens.tsx`.
 - `web/` = desktop flow (was Profile Web View V2). See `web/README.md`. Screen: `DesktopScreen` in `web/flow/ui/Screens.tsx`.
 - The two flows are separate copies: a change to one screen doesn't change the other. Images come from `public/profile-completion/`.
+- Phone "Redeem" buttons open the hosted app prototype (`APP_PROTOTYPE_URL`, `openAppPrototype()` in `mobile/flow/storeLink.ts`) for stakeholder demos; switch back to `openStore()` for the real store links.
