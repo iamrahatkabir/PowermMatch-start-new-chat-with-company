@@ -146,14 +146,14 @@ export function PlatformPreview({ agencyName, workers, jobs, model, tab, onTab, 
 
           {tab === 'payroll' && (
             <div>
-              <p className="text-base font-semibold">Payroll, Week 50</p>
-              <p className="text-xs text-gray-500">Runs automatically every Friday</p>
+              <p className="text-base font-semibold">Payroll, December</p>
+              <p className="text-xs text-gray-500">Runs automatically every month</p>
               <ul className="mt-4 flex flex-col gap-2 text-sm">
                 {[
                   ['Timesheets approved', `${formatNumber(baseHours)} h`],
                   ['Workers paid', `${active} of ${active}`],
                   ['Clients invoiced', `${new Set(workers.filter((w) => w.status === 'working').map((w) => w.client)).size} invoices`],
-                  ['Your share this week', formatDkk(baseHours * model.previewSharePerHour)],
+                  ['Your share this month', formatDkk(baseHours * model.previewSharePerHour)],
                 ].map(([k, v]) => (
                   <li key={k} className="flex items-center gap-3 rounded-xl border border-gray-200 px-3 py-2.5">
                     <CheckCircle2 size={16} className="shrink-0 text-success-500" />

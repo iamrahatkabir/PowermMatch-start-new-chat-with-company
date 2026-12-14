@@ -6,28 +6,37 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { cx } from '@/lib/cx'
-import type { BusinessModel, PreviewJob, PreviewWorker } from './types'
-import { PlatformPreview, PREVIEW_TABS, type PreviewTab } from './PlatformPreview'
+import type { BusinessModel, PreviewConversation, PreviewJob, PreviewWorker } from './types'
+import { AgencyPreview, AGENCY_TABS, type AgencyTab } from './AgencyPreview'
 import { SiteButton } from './SiteButton'
+import { BrowserFrame } from './BrowserFrame'
 import { FRAME_WIDTH } from './frame'
 
-const TOUR: Record<PreviewTab, { label: string; title: string; text: string; point: { title: string; text: string } }> = {
-  dashboard: {
-    label: 'Dashboard', title: 'See your agency at a glance', text: 'Active workers, hours and your share, live. Know how your business is doing every day.',
-    point: { title: 'Live Numbers', text: 'Hours and your share update as your workers clock in, so you always know where you stand.' },
+const TOUR: Record<AgencyTab, { label: string; title: string; text: string }> = {
+  sales: {
+    label: 'Sales', title: 'Leads ready for you',
+    text: 'Companies that need workers come to you through PowerMatch, with the jobs they want filled. No cold calling: you only talk to people who already need workers.',
   },
-  jobs: {
-    label: 'Jobs', title: 'Manage jobs for your clients', text: 'Create jobs, track open positions and fill them from the PowerMatch talent pool or your own network.',
-    point: { title: 'Leads From Us', text: 'PowerMatch finds the clients and brings you the leads. You focus on filling the jobs.' },
+  inbox: {
+    label: 'Inbox', title: 'Close deals in one place',
+    text: 'PowerMatch brings the lead, you close the deal. Chat with companies and your employees from one inbox, send the right people and keep everyone updated.',
   },
-  workers: {
-    label: 'Workers', title: 'Your workers, employed for you', text: 'Contracts, insurance and onboarding are done on the platform. You focus on the match.',
-    point: { title: 'No Paperwork', text: 'Every worker is employed through PowerMatch, so contracts and insurance are handled for you.' },
+  employees: {
+    label: 'Employees', title: 'Your workers, employed for you',
+    text: 'Applicants, employees and contracts in one place. Every worker is employed through PowerMatch, so contracts and insurance are handled and you can focus on the right match.',
   },
-  payroll: {
-    label: 'Payroll', title: 'Payroll and invoicing on autopilot', text: 'Timesheets, weekly pay and client invoices run automatically. Your share lands every week.',
-    point: { title: 'Paid Every Week', text: 'Your share of every hour worked is paid out weekly. No invoices to chase.' },
+  commissions: {
+    label: 'Commissions', title: 'Your commission, every month',
+    text: 'See the hours your workers worked, what was invoiced and what you earn in Commissions and Reports. Your share of every hour is paid out monthly, with no invoices to chase.',
   },
+}
+
+/** Owner's screenshots so far (14.12.2026) */
+const DEFAULT_SCREENS: Partial<Record<AgencyTab, string>> = {
+  sales: '/recruiters-website/screens/sales.webp',
+  inbox: '/recruiters-website/screens/inbox.webp',
+  employees: '/recruiters-website/screens/employees.webp',
+  commissions: '/recruiters-website/screens/commissions.webp',
 }
 
 /** Sticky site header height (px); the pinned panel sits right under it */
@@ -45,13 +54,16 @@ const PANEL_BG = [
 type Props = {
   workers: PreviewWorker[]
   jobs: PreviewJob[]
+  conversations: PreviewConversation[]
   model: BusinessModel
   agencyName?: string
+  /** Real product screenshots per tab (2000 × 1239); a tab without one shows the mini platform */
+  screens?: Partial<Record<AgencyTab, string>>
   onStart?: () => void
 }
 
-export function PlatformTour({ workers, jobs, model, agencyName = 'Nordic Trade Staffing', onStart }: Props) {
-  const steps = PREVIEW_TABS
+export function PlatformTour({ workers, jobs, conversations, model, agencyName = 'Nordic Trade Staffing', screens = DEFAULT_SCREENS, onStart }: Props) {
+  const steps = AGENCY_TABS
   const [index, setIndex] = useState(0)
   /** 0–1 progress through the current tab, for the line on the active tab */
   const [stepProgress, setStepProgress] = useState(0)
@@ -104,7 +116,7 @@ export function PlatformTour({ workers, jobs, model, agencyName = 'Nordic Trade 
       {/* one screen per tab on desktop; normal height below lg */}
       <div ref={trackRef} className="relative lg:h-[400vh]">
         <div className="lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)]">
-          <div className={cx(frame, 'grid h-full grid-cols-1 lg:grid-cols-[10rem_minmax(0,0.95fr)_minmax(0,1.15fr)]')}>
+          <div className={cx(frame, 'grid h-full grid-cols-1 lg:grid-cols-[7rem_minmax(0,0.95fr)_minmax(0,1.15fr)]')}>
 
             {/* tab rail: vertical column with lines on desktop, scrollable row below */}
             <div className="border-gray-200 px-4 pt-8 sm:px-8 lg:flex lg:flex-col lg:justify-center lg:border-r lg:p-0">
@@ -113,9 +125,9 @@ export function PlatformTour({ workers, jobs, model, agencyName = 'Nordic Trade 
                   const active = i === index
                   return (
                     <button key={key} type="button" role="tab" aria-selected={active} onClick={() => select(i)}
-                      className={cx('relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm transition-colors lg:flex-col lg:gap-2.5 lg:rounded-none lg:border-0 lg:border-b lg:border-gray-200 lg:px-3 lg:py-7',
+                      className={cx('relative flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm transition-colors lg:flex-col lg:gap-1.5 lg:rounded-none lg:border-0 lg:border-b lg:border-gray-200 lg:px-2 lg:py-5 lg:text-xs',
                         active ? 'border-gray-300 bg-gray-50 font-semibold text-gray-900' : 'border-gray-200 text-gray-500 hover:bg-gray-25 hover:text-gray-900')}>
-                      <span className={cx('flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors', active ? 'bg-brand text-gray-900' : 'bg-gray-100 text-gray-600')}><Icon size={18} /></span>
+                      <span className={cx('flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors lg:size-auto lg:bg-transparent', active ? 'bg-brand text-gray-900 lg:text-brand-text' : 'bg-gray-100 text-gray-600 lg:text-gray-500')}><Icon size={16} /></span>
                       {TOUR[key].label}
                       {/* progress through this tab while scrolling (desktop) */}
                       {active && <span aria-hidden="true" className="absolute inset-y-0 right-[-1px] hidden w-0.5 bg-brand-deep lg:block" style={{ transform: `scaleY(${Math.max(stepProgress, 0.04)})`, transformOrigin: 'top' }} />}
@@ -134,19 +146,17 @@ export function PlatformTour({ workers, jobs, model, agencyName = 'Nordic Trade 
                 </span>
                 <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-gray-900 xl:text-[40px]">{info.title}</h2>
                 <p className="mt-3 text-base text-gray-600">{info.text}</p>
-                <SiteButton onClick={onStart} size="lg" className="mt-6">Start Your Agency <ArrowRight size={18} /></SiteButton>
-                <div className="mt-7 rounded-xl border border-brand-deep/60 bg-linear-to-r from-brand-bg to-white p-5">
-                  <p className="text-base font-semibold text-gray-900">{info.point.title}</p>
-                  <p className="mt-1.5 text-sm text-gray-600">{info.point.text}</p>
-                </div>
+                <SiteButton onClick={onStart} className="mt-6">Start Your Agency <ArrowRight size={16} /></SiteButton>
               </div>
               </div>
             </div>
 
             {/* full-height brand panel with the live mini platform */}
             <div className="flex min-w-0 items-center justify-center px-4 py-10 sm:px-8 lg:px-10 lg:py-12" style={{ background: PANEL_BG }}>
-              <div className="w-full max-w-[640px] rounded-2xl border border-white/80 bg-white/40 p-1.5 shadow-xl backdrop-blur-sm sm:p-2">
-                <PlatformPreview agencyName={agencyName} workers={workers} jobs={jobs} model={model} tab={tab} onTab={(t) => select(steps.findIndex((s) => s.key === t))} />
+              <div className={cx('w-full rounded-2xl border border-white/80 bg-white/40 p-1.5 shadow-xl backdrop-blur-sm sm:p-2', screens[tab] ? 'max-w-[760px]' : 'max-w-[640px]')}>
+                {screens[tab]
+                  ? <BrowserFrame key={tab} src={screens[tab]} alt={`PowerMatch ${info.label}`} url={`app.powermatch.io/${tab}`} tabs={[info.label]} compact className="pm-tour-in shadow-sm" />
+                  : <AgencyPreview agencyName={agencyName} jobs={jobs} workers={workers} conversations={conversations} model={model} tab={tab} onTab={(t) => select(steps.findIndex((s) => s.key === t))} />}
               </div>
             </div>
           </div>

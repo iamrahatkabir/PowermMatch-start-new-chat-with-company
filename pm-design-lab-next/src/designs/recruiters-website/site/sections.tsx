@@ -5,7 +5,7 @@ import { ArrowRight, Building2, Check, ChevronDown, Quote, UserRound, Server, Us
 import { PmButton } from '@/ds'
 import { cx } from '@/lib/cx'
 import type { BusinessModel, Faq, Founder, JourneyStep, PreviewJob, PreviewWorker, ProofMilestone, SiteStat } from './types'
-import { dkkRange, estimateRange, formatNumber, shortK } from './logic'
+import { estimateMonthly, formatDkk, formatNumber, shortK } from './logic'
 import { PlatformPreview, PREVIEW_TABS, type PreviewTab } from './PlatformPreview'
 
 const container = 'mx-auto w-full max-w-6xl px-4 sm:px-8'
@@ -42,7 +42,7 @@ const TOUR: Record<PreviewTab, { title: string; text: string }> = {
   dashboard: { title: 'See your agency at a glance', text: 'Active workers, hours and your margin, live. Know how your business is doing every day.' },
   jobs: { title: 'Manage jobs for your clients', text: 'Create jobs, track open positions and fill them from the PowerMatch talent pool or your own network.' },
   workers: { title: 'Your workers, employed for you', text: 'Contracts, insurance and onboarding are done on the platform. You focus on the match.' },
-  payroll: { title: 'Payroll and invoicing on autopilot', text: 'Timesheets, weekly pay and client invoices run automatically. Your margin lands every week.' },
+  payroll: { title: 'Payroll and invoicing on autopilot', text: 'Timesheets, pay and client invoices run automatically. Your share is paid out every month.' },
 }
 
 export function PlatformTabs({ workers, jobs, model, onStart }: { workers: PreviewWorker[]; jobs: PreviewJob[]; model: BusinessModel; onStart?: () => void }) {
@@ -86,7 +86,7 @@ export function BusinessModelSection({ model, onStart }: { model: BusinessModel;
   return (
     <section id="model" className="bg-brand-bg py-20 sm:py-28">
       <div className={container}>
-        <SectionTitle eyebrow="The Business Model" title="How your agency makes money" text="Companies pay PowerMatch a fee for every hour a worker works. You keep a share of that fee for every worker you placed, every hour, every week." />
+        <SectionTitle eyebrow="The Business Model" title="How your agency makes money" text="Companies pay PowerMatch a fee for every hour a worker works. You keep a share of that fee for every hour your workers work, paid out monthly." />
 
         {/* flow */}
         <div className="grid grid-cols-1 items-stretch gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
@@ -172,11 +172,11 @@ function FlowArrow() {
 /* ---------- Earnings estimate ---------- */
 
 export function Calculator({ model, onStart }: { model: BusinessModel; onStart?: () => void }) {
-  const [workers, setWorkers] = useState(30)
-  const { low, high } = estimateRange(workers, model.perWorkerLow, model.perWorkerHigh)
-  const presets = [10, 20, 30, 40]
-  // Where the estimate sits against our own team's range, on a 0–150k scale
-  const scaleMax = 150000
+  const [workers, setWorkers] = useState(10)
+  const monthly = estimateMonthly(workers, model.calc)
+  const presets = [5, 10, 20, 30]
+  // Where the estimate sits against our own team's range; the scale grows with the estimate
+  const scaleMax = Math.max(150000, monthly * 1.1)
   const pct = (n: number) => `${Math.min(100, (n / scaleMax) * 100)}%`
 
   return (
@@ -200,16 +200,16 @@ export function Calculator({ model, onStart }: { model: BusinessModel; onStart?:
               ))}
             </div>
           </div>
-          <input type="range" min={1} max={60} value={workers} onChange={(e) => setWorkers(Number(e.target.value))} aria-label="Active workers" className="mt-4 w-full accent-brand" />
+          <input type="range" min={1} max={30} value={workers} onChange={(e) => setWorkers(Number(e.target.value))} aria-label="Active workers" className="mt-4 w-full accent-brand" />
 
           <div className="mt-6 grid grid-cols-1 gap-3">
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-white p-4 text-gray-900">
               <p className="shrink-0 text-sm text-gray-500">Estimated per month</p>
-              <p className="min-w-0 font-display text-xl font-semibold text-marketing-deep sm:text-2xl">{dkkRange(low, high)}</p>
+              <p className="min-w-0 font-display text-xl font-semibold text-marketing-deep sm:text-2xl">{formatDkk(monthly)}</p>
             </div>
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-brand p-4 text-gray-900">
               <p className="shrink-0 text-sm text-gray-700">Estimated per year</p>
-              <p className="min-w-0 font-display text-xl font-semibold sm:text-2xl">{dkkRange(low * 12, high * 12)}</p>
+              <p className="min-w-0 font-display text-xl font-semibold sm:text-2xl">{formatDkk(monthly * 12)}</p>
             </div>
           </div>
 
@@ -218,7 +218,7 @@ export function Calculator({ model, onStart }: { model: BusinessModel; onStart?:
             <p className="mb-2 text-xs font-medium text-white/70">Your estimate compared to our own recruiters (per month)</p>
             <div className="relative h-3 rounded-full bg-white/10">
               <span className="absolute inset-y-0 rounded-full bg-white/30" style={{ left: pct(model.teamEarningsMin), width: `calc(${pct(model.teamEarningsMax)} - ${pct(model.teamEarningsMin)})` }} />
-              <span className="absolute inset-y-0 rounded-full bg-brand" style={{ left: pct(low), width: `max(6px, calc(${pct(high)} - ${pct(low)}))` }} />
+              <span className="absolute inset-y-0 rounded-full bg-brand" style={{ left: 0, width: `max(6px, ${pct(monthly)})` }} />
             </div>
             <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-white/60">
               <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-brand" />Your estimate</span>

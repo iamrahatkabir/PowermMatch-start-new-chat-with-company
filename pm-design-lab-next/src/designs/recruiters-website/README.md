@@ -12,7 +12,8 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/SiteButton.tsx` | Version C button: brand-yellow primary with a soft top highlight, white bordered secondary, 12px corners |
 | `site/RecruitersSite.tsx` | The page: sticky header, sections, footer, sticky mobile CTA bar |
 | `site/Hero.tsx` | Hero: light brand-yellow → white gradient, yellow `PmButton` CTAs, dotted lines + outline clouds, big centered headline, pill CTAs, product image in a browser frame (dummy `public/recruiters-website/hero-placeholder.svg`), scrolling client logo strip |
-| `site/PlatformTour.tsx` | Version A only (`platformStyle="scroll"`; B and C use click tabs `PlatformTabs` in sections.tsx). Platform section in Mixpanel's layout (white, lined frame, tab rail, text + note card, yellow gradient panel), scroll-driven on desktop (pins, 1 screen per tab, `lg:h-[400vh]` track + sticky panel); clickable tabs below lg |
+| `site/AgencyPreview.tsx` | Version A's mini platform: Sales, Inbox, Employees, Commissions (`AGENCY_TABS`). Commissions never shows the platform fee |
+| `site/PlatformTour.tsx` | Version A only (`platformStyle="scroll"`; B and C use click tabs `PlatformTabs` in sections.tsx). `screens` prop: real screenshot per tab (all four: Sales, Inbox, Employees, Commissions, `public/recruiters-website/screens/`), others use the mini platform. Platform section in Mixpanel's layout (white, lined frame, tab rail, title + text + button, yellow gradient panel), scroll-driven on desktop (pins, 1 screen per tab, `lg:h-[400vh]` track + sticky panel); clickable tabs below lg |
 | `site/frame.ts` | `FRAME_WIDTH`: version A's lined frame width, shared by header, client band and Platform section |
 | `site/TrustpilotBadge.tsx` | Trustpilot rating under the hero buttons (all versions); data `trustRating` {score, reviews, url} |
 | `site/BrowserFrame.tsx` | Screenshot in a macOS-style browser window; used by all three heroes |
@@ -26,7 +27,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 ## Props
 `RecruitersSite({ content, onStartAgency?, onLogin?, founderPhotoSrc?, founderVideoSrc?, heroImageSrc?, heroStyle? })`
 - `content: RecruitersSiteContent` — `model`, `clientLogos` + `clientsLine` (hero strip), `journey`, `proofStats`, `proofMilestones`, `founder` (+ optional `linkedinUrl`), `workers`, `jobs`, `faqs`, `markets`
-- `model: BusinessModel` — `shareMin`/`shareMax` (20–30% of the hourly fee, by industry), `teamEarningsMin`/`Max` (60.000–110.000 DKK a month, our own full-time recruiters), `perWorkerLow`/`High` (hidden estimate basis per active worker per month), `previewSharePerHour` (mock dashboard only)
+- `model: BusinessModel` — `shareMin`/`shareMax` (20–30% of the hourly fee, by industry), `teamEarningsMin`/`Max` (60,000–110,000 DKK a month, our own full-time recruiters), `calc` {hourlyFee 200, hoursPerDay 8, daysPerMonth 25, recruiterShare 30} (calculator formula, not shown on the site), `previewSharePerHour` (mock dashboard only)
 - `onStartAgency()` — every "Start Your Agency" button. Will open the qualification form on the platform (built later; not everyone qualifies)
 - `onLogin()` — Log In
 - `heroStyle` — `'gradient'` (A, default), `'soft'` (B) or `'spotlight'` (C)
@@ -34,7 +35,9 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 - `founderPhotoSrc` / `founderVideoSrc` — Las's photo (also the video poster) and video; placeholder until set
 
 ## Rules from Las (14.12.2026)
-- Recruiter keeps 20–30% of the fee per worked hour, depending on the industry. Don't show the exact logic: calculator shows estimates only (rounded ranges).
+
+- Commission is paid out **monthly**; recruiters see their earnings in Reports and Commissions (owner, 14.12.2026). Never say weekly.
+- Recruiter keeps 20–30% of the fee per worked hour, depending on the industry. Las: don't show the exact logic. Owner set the calculator formula on 14.12.2026: workers × 200 DKK/h × 8 h × 25 days × 30%; the formula itself is not shown on the site.
 - Full time, not a side hustle. Our recruiters earn 60.000–110.000 DKK a month.
 - There is a platform fee, but don't show it on the site (it comes in the onboarding form). Never say "free".
 - No financial risk for the recruiter: PowerMatch carries it, finds the clients and brings the leads.
@@ -44,7 +47,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 
 ## Behaviour
 - Hero inspired by the owner's reference (light, airy, centered). Header is see-through over the hero and turns white on scroll. Marquee and float animations stop with reduced motion.
-- Calculator: active workers 1–60 (presets 10–40) → estimated month and year range, rounded to 1.000, plus a bar comparing it with our team's 60k–110k.
+- Calculator: active workers 1–30 (default 10, presets 5/10/20/30) → estimated month and year (`estimateMonthly`), plus a bar comparing it with our team's 60k–110k.
 - Business model: flow (client → PowerMatch → your agency), 20–30% share bar, active-workers growth chart (illustration, no DKK).
 - Journey: 5 steps, click or Previous/Next; "What you do" vs "What PowerMatch does" (incl. leads).
 - Founder: "Watch Las's Story" plays `founderVideoSrc`; LinkedIn link if set.
@@ -52,4 +55,4 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 - CTA after every section, in the header and as a sticky bar on mobile.
 
 ## Placeholders to confirm
-Hero product image, client logos (dummy company names), agency stats (`proofStats`), the per-worker estimate basis, quote wording, Las's photo, video, role and LinkedIn link.
+Hero product image, client logos (dummy company names), agency stats (`proofStats`), quote wording, Las's photo, video, role and LinkedIn link.

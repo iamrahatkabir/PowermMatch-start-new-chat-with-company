@@ -103,7 +103,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
           ? <HeroSoft trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
           : <Hero trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />}
         {platformStyle === 'scroll'
-          ? <PlatformTour workers={workers} jobs={jobs} model={model} onStart={start} />
+          ? <PlatformTour workers={workers} jobs={jobs} conversations={content.conversations} model={model} onStart={start} />
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
         <BusinessModelSection model={model} onStart={start} />
         <Calculator model={model} onStart={start} />

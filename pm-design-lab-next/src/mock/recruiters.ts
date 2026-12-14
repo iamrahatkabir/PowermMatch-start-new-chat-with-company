@@ -3,8 +3,8 @@
 import type { RecruitersSiteContent } from '@/designs/recruiters-website/site/types'
 
 export const recruitersSite: RecruitersSiteContent = {
-  // 20–30% share and 60–110k team earnings are from Las (14.12.2026). perWorker* is our own estimate basis, not shown on the site.
-  model: { shareMin: 20, shareMax: 30, teamEarningsMin: 60000, teamEarningsMax: 110000, perWorkerLow: 2400, perWorkerHigh: 3700, previewSharePerHour: 40 },
+  // 20–30% share and 60–110k team earnings are from Las (14.12.2026). calc = owner's calculator formula (200 DKK/h × 8 h × 25 days × 30%), not shown on the site.
+  model: { shareMin: 20, shareMax: 30, teamEarningsMin: 60000, teamEarningsMax: 110000, calc: { hourlyFee: 200, hoursPerDay: 8, daysPerMonth: 25, recruiterShare: 30 }, previewSharePerHour: 40 },
 
   trustRating: { score: '4.5', reviews: '700+', url: 'https://www.trustpilot.com/review/powermatch.dk' },
   clientsLine: 'Our own agency works with 850+ companies across Denmark.',
@@ -83,6 +83,21 @@ export const recruitersSite: RecruitersSiteContent = {
     { title: 'Electrician, Industrial Installations', trade: 'electrician', client: 'Østjysk El- og Installationsteknik ApS', city: 'Hedensted', positions: 3, filled: 1 },
     { title: 'Plumber', trade: 'plumber', client: 'VVS Partner Sjælland', city: 'Køge', positions: 2, filled: 2 },
     { title: 'Bricklayer', trade: 'bricklayer', client: 'Murerfirmaet Holm', city: 'København SV', positions: 5, filled: 0 },
+  ],
+
+  conversations: [
+    {
+      name: 'Lars Kjær', company: 'Nordbyg A/S', kind: 'company', preview: 'Great, let us go with both of them.', time: '09:42', unread: 1,
+      messages: [
+        { from: 'them', text: 'Hi, we need 2 more carpenters in Aarhus from Monday. Can you help?', time: '09:12' },
+        { from: 'you', text: 'Yes. I have 2 qualified carpenters ready to start. Sending you their profiles now.', time: '09:20' },
+        { from: 'them', text: 'Great, let us go with both of them.', time: '09:42' },
+        { from: 'system', text: 'Deal closed · 2 carpenters start Monday', time: '09:43' },
+      ],
+    },
+    { name: 'Mads Holm', kind: 'employee', preview: 'Thanks, see you Monday at 07:00.', time: '08:55' },
+    { name: 'Anne Mølgaard', company: 'VVS Partner Sjælland', kind: 'company', preview: 'Can we extend the plumber contract by a month?', time: 'Yesterday', unread: 2 },
+    { name: 'Emil Nielsen', kind: 'employee', preview: 'Timesheet for week 50 is sent.', time: 'Yesterday' },
   ],
 
   faqs: [

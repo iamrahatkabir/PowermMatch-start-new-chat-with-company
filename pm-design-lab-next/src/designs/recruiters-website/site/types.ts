@@ -27,9 +27,16 @@ export type BusinessModel = {
   /** Monthly earnings of full-time recruiters in our own agency, DKK */
   teamEarningsMin: number
   teamEarningsMax: number
-  /** Hidden estimate basis for the calculator: recruiter earnings per active worker per month, DKK (low / high) */
-  perWorkerLow: number
-  perWorkerHigh: number
+  /** Calculator basis (owner, 14.12.2026): fee per hour × hours a day × days a month × the recruiter's share.
+   *  Not shown on the site as a formula. */
+  calc: {
+    /** DKK per hour worked */
+    hourlyFee: number
+    hoursPerDay: number
+    daysPerMonth: number
+    /** % of the hourly fee the recruiter gets (PowerMatch keeps the rest) */
+    recruiterShare: number
+  }
   /** Illustrative DKK per hour, only used in the mock platform dashboard */
   previewSharePerHour: number
 }
@@ -39,6 +46,12 @@ export type PreviewWorker = { name: string; trade: Trade; client: string; hoursT
 
 /** A job in the platform preview */
 export type PreviewJob = { title: string; trade: Trade; client: string; city: string; positions: number; filled: number }
+
+/** One message in the inbox preview (version A platform section) */
+export type PreviewMessage = { from: 'them' | 'you' | 'system'; text: string; time: string }
+
+/** A conversation in the inbox preview */
+export type PreviewConversation = { name: string; company?: string; kind: 'company' | 'employee'; preview: string; time: string; unread?: number; messages?: PreviewMessage[] }
 
 export type Founder = { name: string; role: string; quote: string; story: string[]; linkedinUrl?: string }
 
@@ -64,6 +77,8 @@ export type RecruitersSiteContent = {
   founder: Founder
   workers: PreviewWorker[]
   jobs: PreviewJob[]
+  /** Inbox preview in version A's platform section; the first conversation with messages is shown open */
+  conversations: PreviewConversation[]
   faqs: Faq[]
   /** Countries recruiters can build an agency in */
   markets: string[]

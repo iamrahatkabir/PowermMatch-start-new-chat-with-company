@@ -4,6 +4,18 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-14
 
+- **PowerMatch.io Website A:** Commissions tab shows the owner's Commission screenshot with demo data (`public/recruiters-website/screens/commissions.webp`). All four Platform tabs now use real screenshots. Owner asked.
+- **PowerMatch.io Website A + B + C:** commission is paid **monthly** (owner, confirmed). Removed the made-up weekly payout copy everywhere: A Commissions tab ("Your commission, every month", earnings visible in Commissions and Reports), mini platform ("Paid out monthly", per month), B/C Payroll tab and the business model intro. Owner asked.
+- **PowerMatch.io Website A:** Employees tab of the Platform section shows the owner's Employees screenshot (`public/recruiters-website/screens/employees.webp`). Owner asked.
+- **PowerMatch.io Website A:** Sales tab of the Platform section shows the owner's Companies screenshot (`public/recruiters-website/screens/sales.webp`), same frame as Inbox. Owner asked.
+- **PowerMatch.io Website A:** slimmer browser bar on the Platform section screenshot (`BrowserFrame compact`: smaller dots, tab and address bar, 32px tall). Hero frames unchanged. Owner asked.
+- **PowerMatch.io Website A:** Inbox tab of the Platform section shows the owner's real inbox screenshot (`public/recruiters-website/screens/inbox.webp`) in the macOS browser frame. `PlatformTour` takes `screens` per tab; tabs without one keep the mini platform. Owner asked.
+- **PowerMatch.io Website A:** removed the note boxes under the Platform tab buttons; their message is now part of each tab's text (e.g. Sales ends with "No cold calling…"). Owner asked.
+- **PowerMatch.io Website A:** Platform section "Start Your Agency" button has its arrow back (16px, header size kept). Owner asked.
+- **PowerMatch.io Website A:** Platform section "Start Your Agency" button is now the same size as the header one (md, no arrow). Owner asked.
+- **PowerMatch.io Website A:** Platform tabs are now the real features: Sales (leads from PowerMatch, no cold calling), Inbox (close deals with companies and employees), Employees (contracts handled), Commissions (hours, total invoiced, your commission at 30%; no platform fee). New mini platform `site/AgencyPreview.tsx`, inbox data `conversations` in the mock. B and C keep the old preview. Owner asked.
+- **PowerMatch.io Website A:** Platform tab rail made smaller like Mixpanel's: 7rem wide (was 10rem), plain 16px icons (no tile on desktop), small labels, less padding. Owner asked.
+- **PowerMatch.io Website A + B + C:** calculator uses the owner's formula: workers × 200 DKK/h × 8 h × 25 days × 30% (= 12,000 DKK per worker a month; PowerMatch keeps 70%). Shows one figure per month and year instead of a range; slider 1–30, default 10, presets 5/10/20/30. Data `model.calc`, logic `estimateMonthly` in `site/logic.ts`. Owner asked.
 - **PowerMatch.io Website A:** one line (not two) between the client band and the Platform section. Owner asked.
 - **PowerMatch.io Website A:** removed the "The Platform" label and "Everything an agency needs, already built" title from the Platform section; tab titles are the main heading again and the note card shows on every screen height. Owner asked.
 - **PowerMatch.io Website A:** "Everything an agency needs, already built" title moved into the pinned Platform panel (fixed above the changing tab content, divider between); separate title block now only on phones/tablets. On short screens (under 820px high) the feature note card hides so everything fits. Owner asked.
