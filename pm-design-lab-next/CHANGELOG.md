@@ -4,6 +4,8 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-14
 
+- **PowerMatch.io Website A + B + C:** Business Model section redesigned as a bento grid (new `site/BusinessModelBento.tsx`): 6 coloured cards with visuals: Keep 20–30% of every hour, Leads come to you, Paid out monthly, We carry the risk, Clients pay per hour, Income that builds month by month. Start Your Agency button moved next to the title. Old flow cards removed. Owner asked (reference: bento grid screenshot).
+- **PowerMatch.io Website A + B + C:** Business Model section background white (was light yellow), thin top border to separate it from the section above. Owner asked.
 - **PowerMatch.io Website A:** Commissions tab shows the owner's Commission screenshot with demo data (`public/recruiters-website/screens/commissions.webp`). All four Platform tabs now use real screenshots. Owner asked.
 - **PowerMatch.io Website A + B + C:** commission is paid **monthly** (owner, confirmed). Removed the made-up weekly payout copy everywhere: A Commissions tab ("Your commission, every month", earnings visible in Commissions and Reports), mini platform ("Paid out monthly", per month), B/C Payroll tab and the business model intro. Owner asked.
 - **PowerMatch.io Website A:** Employees tab of the Platform section shows the owner's Employees screenshot (`public/recruiters-website/screens/employees.webp`). Owner asked.

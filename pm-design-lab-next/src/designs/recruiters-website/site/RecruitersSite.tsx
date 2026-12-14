@@ -105,7 +105,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
         {platformStyle === 'scroll'
           ? <PlatformTour workers={workers} jobs={jobs} conversations={content.conversations} model={model} onStart={start} />
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
-        <BusinessModelSection model={model} onStart={start} />
+        <BusinessModelSection model={model} workers={workers} jobs={jobs} onStart={start} />
         <Calculator model={model} onStart={start} />
         <Journey steps={content.journey} onStart={start} />
         <Proof stats={content.proofStats} milestones={content.proofMilestones} markets={content.markets} onStart={start} />
