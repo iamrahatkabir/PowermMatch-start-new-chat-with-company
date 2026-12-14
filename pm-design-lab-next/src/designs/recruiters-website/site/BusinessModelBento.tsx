@@ -4,7 +4,7 @@
 // pays, invoices and carries the risk, commission paid out monthly. No platform fee, no DKK per hour.
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowRight, Banknote, Building2, Check, Clock, FileCheck2, MapPin, MousePointer2 } from 'lucide-react'
-import { PmButton } from '@/ds'
+import { SiteButton } from './SiteButton'
 import { cx } from '@/lib/cx'
 import type { BusinessModel, PreviewJob, PreviewWorker } from './types'
 import { TRADE_ICON } from './PlatformPreview'
@@ -53,13 +53,10 @@ export function BusinessModelSection({ model, workers, jobs, onStart }: Props) {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <div className="mb-10 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-semibold text-marketing-accent">The Business Model</p>
             <h2 className="font-display text-3xl font-semibold text-marketing-deep sm:text-[40px] sm:leading-tight">How your agency makes money</h2>
             <p className="mt-4 text-base text-gray-600 sm:text-lg">Companies pay PowerMatch a fee for every hour a worker works. You keep a share of that fee for every hour your workers work, paid out monthly.</p>
           </div>
-          <PmButton variant="primary" size="lg" onClick={onStart} className="shrink-0 self-start whitespace-nowrap lg:self-auto">
-            Start Your Agency <ArrowRight size={18} />
-          </PmButton>
+          <SiteButton onClick={onStart} className="self-start lg:self-auto">Start Your Agency</SiteButton>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">

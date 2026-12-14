@@ -2,16 +2,17 @@
 // powermatch.io website (version A): the external recruiter platform landing page.
 // Data in through `content`; every "Start Your Agency" button calls `onStartAgency` (the qualification form is built later on the platform).
 import { useEffect, useState } from 'react'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { PmButton } from '@/ds'
 import type { RecruitersSiteContent } from './types'
-import { BusinessModelSection, Calculator, FaqSection, FinalCta, FounderSection, Journey, Proof , PlatformTabs } from './sections'
+import { BusinessModelSection, FaqSection, FinalCta, FounderSection, Journey, Proof , PlatformTabs } from './sections'
 import { PlatformTour } from './PlatformTour'
 import { FRAME_WIDTH } from './frame'
 import { Hero } from './Hero'
 import { HeroSoft } from './HeroSoft'
 import { HeroSpotlight } from './HeroSpotlight'
 import { SiteButton } from './SiteButton'
+import { CalculatorBrand } from './CalculatorBrand'
 
 type Props = {
   content: RecruitersSiteContent
@@ -76,7 +77,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
           ) : (
             <div className="ml-auto hidden items-center gap-2 lg:flex">
               <PmButton variant="ghost" onClick={onLogin}>Log In</PmButton>
-              <PmButton onClick={start}>Start Your Agency <ArrowRight size={16} /></PmButton>
+              <SiteButton onClick={start}>Start Your Agency</SiteButton>
             </div>
           )}
           <button type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((v) => !v)} className="ml-auto flex size-10 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-700 lg:hidden">
@@ -90,7 +91,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
             ))}
             <div className="mt-4 grid grid-cols-2 gap-2">
               <PmButton variant="secondary" onClick={onLogin}>Log In</PmButton>
-              <PmButton onClick={start}>Start Your Agency</PmButton>
+              <SiteButton onClick={start}>Start Your Agency</SiteButton>
             </div>
           </div>
         )}
@@ -106,7 +107,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
           ? <PlatformTour workers={workers} jobs={jobs} conversations={content.conversations} model={model} onStart={start} />
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
         <BusinessModelSection model={model} workers={workers} jobs={jobs} onStart={start} />
-        <Calculator model={model} onStart={start} />
+        <CalculatorBrand model={model} onStart={start} />
         <Journey steps={content.journey} onStart={start} />
         <Proof stats={content.proofStats} milestones={content.proofMilestones} markets={content.markets} onStart={start} />
         <FounderSection founder={content.founder} photoSrc={founderPhotoSrc} videoSrc={founderVideoSrc} onStart={start} />
@@ -124,7 +125,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
 
       {/* mobile: the CTA is always one tap away */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white p-3 sm:hidden">
-        <PmButton block size="lg" onClick={start}>Start Your Agency <ArrowRight size={18} /></PmButton>
+        <SiteButton onClick={start} className="w-full">Start Your Agency</SiteButton>
       </div>
     </div>
   )

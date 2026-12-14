@@ -146,7 +146,7 @@ export function PlatformTour({ workers, jobs, conversations, model, agencyName =
                 </span>
                 <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-gray-900 xl:text-[40px]">{info.title}</h2>
                 <p className="mt-3 text-base text-gray-600">{info.text}</p>
-                <SiteButton onClick={onStart} className="mt-6">Start Your Agency <ArrowRight size={16} /></SiteButton>
+                <SiteButton onClick={onStart} className="mt-6">Start Your Agency</SiteButton>
               </div>
               </div>
             </div>

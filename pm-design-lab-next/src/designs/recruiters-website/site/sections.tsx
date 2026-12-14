@@ -1,11 +1,11 @@
 'use client'
 // Sections of the powermatch.io website. Each takes its data as props; no mock imports.
 import { useState, type ReactNode } from 'react'
-import { ArrowRight, Building2, Check, ChevronDown, Quote, UserRound, Server, Users, FileCheck2, BarChart3, Handshake, Search, ShieldCheck, Megaphone, Play, Globe2, ExternalLink, Briefcase } from 'lucide-react'
+import { Check, ChevronDown, Quote, Server, Users, FileCheck2, BarChart3, Handshake, Search, ShieldCheck, Megaphone, Play, Globe2, ExternalLink } from 'lucide-react'
 import { PmButton } from '@/ds'
+import { SiteButton } from './SiteButton'
 import { cx } from '@/lib/cx'
 import type { BusinessModel, Faq, Founder, JourneyStep, PreviewJob, PreviewWorker, ProofMilestone, SiteStat } from './types'
-import { estimateMonthly, formatDkk, formatNumber, shortK } from './logic'
 import { PlatformPreview, PREVIEW_TABS, type PreviewTab } from './PlatformPreview'
 
 const container = 'mx-auto w-full max-w-6xl px-4 sm:px-8'
@@ -23,8 +23,10 @@ function SectionTitle({ eyebrow, title, text, tone = 'light', center }: { eyebro
 }
 
 /** The main call to action, used all through the page */
-export function StartButton({ onClick, children = 'Start Your Agency', variant = 'primary', size = 'lg' }: { onClick?: () => void; children?: ReactNode; variant?: 'primary' | 'dark'; size?: 'md' | 'lg' }) {
-  return <PmButton size={size} variant={variant} onClick={onClick}>{children} <ArrowRight size={18} /></PmButton>
+export function StartButton({ onClick, children = 'Start Your Agency', variant = 'primary' }: { onClick?: () => void; children?: ReactNode; variant?: 'primary' | 'dark' }) {
+  // dark only on the yellow Final CTA band, where a yellow button would disappear; same size as the nav button
+  if (variant === 'dark') return <PmButton variant="dark" className="h-10! rounded-[10px]! px-4! text-sm!" onClick={onClick}>{children}</PmButton>
+  return <SiteButton onClick={onClick}>{children}</SiteButton>
 }
 
 function CtaRow({ onStart, tone, note = 'Short application · Takes 3 minutes' }: { onStart?: () => void; tone: Tone; note?: string }) {
@@ -78,71 +80,6 @@ export function PlatformTabs({ workers, jobs, model, onStart }: { workers: Previ
 /* ---------- Business model: bento grid, see BusinessModelBento.tsx ---------- */
 
 export { BusinessModelSection } from './BusinessModelBento'
-
-/* ---------- Earnings estimate ---------- */
-
-export function Calculator({ model, onStart }: { model: BusinessModel; onStart?: () => void }) {
-  const [workers, setWorkers] = useState(10)
-  const monthly = estimateMonthly(workers, model.calc)
-  const presets = [5, 10, 20, 30]
-  // Where the estimate sits against our own team's range; the scale grows with the estimate
-  const scaleMax = Math.max(150000, monthly * 1.1)
-  const pct = (n: number) => `${Math.min(100, (n / scaleMax) * 100)}%`
-
-  return (
-    <section id="calculator" className="bg-marketing-deep py-20 text-white sm:py-28">
-      <div className={cx(container, 'grid grid-cols-1 items-center gap-12 lg:grid-cols-2')}>
-        <div>
-          <SectionTitle tone="dark" eyebrow="Earnings Estimate" title="What could your agency earn?" text="Move the slider to see an estimate for a number of active workers. Full-time recruiters on our own team earn between 60,000 and 110,000 DKK a month." />
-          <div className="flex max-w-md items-start gap-3 rounded-xl border border-white/15 p-4">
-            <Briefcase size={20} className="mt-0.5 shrink-0 text-brand" />
-            <p className="text-sm text-white/75"><span className="font-semibold text-white">A full-time business, not a side hustle.</span> Estimates are based on full-time work. Your share depends on the industry, and real earnings depend on your workers and their hours.</p>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-8">
-          <p className="mb-3 text-sm font-medium text-white/80">Active workers</p>
-          <div className="flex items-end gap-4">
-            <span className="font-display text-6xl font-semibold leading-none text-brand">{workers}</span>
-            <div className="mb-1 flex flex-wrap gap-1.5">
-              {presets.map((p) => (
-                <button key={p} type="button" onClick={() => setWorkers(p)} className={cx('rounded-full border px-3 py-1 text-xs font-semibold transition-colors', workers === p ? 'border-brand bg-brand text-gray-900' : 'border-white/20 text-white/80 hover:bg-white/10')}>{p}</button>
-              ))}
-            </div>
-          </div>
-          <input type="range" min={1} max={30} value={workers} onChange={(e) => setWorkers(Number(e.target.value))} aria-label="Active workers" className="mt-4 w-full accent-brand" />
-
-          <div className="mt-6 grid grid-cols-1 gap-3">
-            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-white p-4 text-gray-900">
-              <p className="shrink-0 text-sm text-gray-500">Estimated per month</p>
-              <p className="min-w-0 font-display text-xl font-semibold text-marketing-deep sm:text-2xl">{formatDkk(monthly)}</p>
-            </div>
-            <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-brand p-4 text-gray-900">
-              <p className="shrink-0 text-sm text-gray-700">Estimated per year</p>
-              <p className="min-w-0 font-display text-xl font-semibold sm:text-2xl">{formatDkk(monthly * 12)}</p>
-            </div>
-          </div>
-
-          {/* estimate vs our team */}
-          <div className="mt-6">
-            <p className="mb-2 text-xs font-medium text-white/70">Your estimate compared to our own recruiters (per month)</p>
-            <div className="relative h-3 rounded-full bg-white/10">
-              <span className="absolute inset-y-0 rounded-full bg-white/30" style={{ left: pct(model.teamEarningsMin), width: `calc(${pct(model.teamEarningsMax)} - ${pct(model.teamEarningsMin)})` }} />
-              <span className="absolute inset-y-0 rounded-full bg-brand" style={{ left: 0, width: `max(6px, ${pct(monthly)})` }} />
-            </div>
-            <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-white/60">
-              <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-brand" />Your estimate</span>
-              <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-white/40" />Our team: {shortK(model.teamEarningsMin)}–{shortK(model.teamEarningsMax)} DKK</span>
-            </div>
-          </div>
-
-          <div className="mt-6"><PmButton size="lg" block onClick={onStart}>Start Building Your Agency <ArrowRight size={18} /></PmButton></div>
-          <p className="mt-3 text-center text-xs text-white/50">Estimate only, not a promise of earnings.</p>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 /* ---------- Journey ---------- */
 
