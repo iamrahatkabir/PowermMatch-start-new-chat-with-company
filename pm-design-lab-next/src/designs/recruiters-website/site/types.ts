@@ -45,7 +45,15 @@ export type Founder = { name: string; role: string; quote: string; story: string
 /** `label` is a short tag above the title, e.g. The Problem or a year */
 export type ProofMilestone = { label: string; title: string; text: string }
 
+/** Public review rating shown in the hero */
+export type TrustRating = {
+  score: string
+  reviews: string
+  url: string
+}
+
 export type RecruitersSiteContent = {
+  trustRating: TrustRating
   model: BusinessModel
   /** Companies our own agency works with (hero logo strip) */
   clientLogos: string[]

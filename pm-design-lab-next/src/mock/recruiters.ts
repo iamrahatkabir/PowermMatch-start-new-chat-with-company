@@ -6,6 +6,7 @@ export const recruitersSite: RecruitersSiteContent = {
   // 20–30% share and 60–110k team earnings are from Las (14.12.2026). perWorker* is our own estimate basis, not shown on the site.
   model: { shareMin: 20, shareMax: 30, teamEarningsMin: 60000, teamEarningsMax: 110000, perWorkerLow: 2400, perWorkerHigh: 3700, previewSharePerHour: 40 },
 
+  trustRating: { score: '4.5', reviews: '700+', url: 'https://www.trustpilot.com/review/powermatch.dk' },
   clientsLine: 'Our own agency works with 850+ companies across Denmark.',
   clientLogos: ['Nordbyg A/S', 'VVS Partner Sjælland', 'Murerfirmaet Holm', 'Elteknik Fyn', 'Malerfirmaet Lund & Søn', 'Stilladsgruppen Nord', 'Reno Power ApS', 'Østjysk El- og Installationsteknik ApS'],  journey: [
     {
@@ -46,9 +47,9 @@ export const recruitersSite: RecruitersSiteContent = {
   ],
 
   proofStats: [
-    { value: '1.200+', label: 'Workers placed' },
+    { value: '1,200+', label: 'Workers placed' },
     { value: '850', label: 'Client companies' },
-    { value: '2,1M', label: 'Hours worked' },
+    { value: '2.1M', label: 'Hours worked' },
     { value: '6 years', label: 'Running the agency' },
   ],
 
@@ -89,7 +90,7 @@ export const recruitersSite: RecruitersSiteContent = {
     { topic: 'Getting Started', question: 'Can I do this next to my job?', answer: 'No. Building an agency is a full-time business, not a side hustle. The recruiters on our own team work full time, and that is what the numbers on this page are based on.' },
     { topic: 'Risk & Cost', question: 'Do I carry any financial risk?', answer: 'No. PowerMatch carries all the financial risk. We employ and pay the workers, insure them, invoice the clients and cover it if a client does not pay.' },
     { topic: 'Risk & Cost', question: 'What does it take to get started?', answer: 'Your time and full commitment. Everything about getting started, including the terms, is covered openly in the application and onboarding once you qualify.' },
-    { topic: 'Earnings', question: 'How much can I earn?', answer: 'You keep 20–30% of the fee for every hour your workers work, depending on the industry. Full-time recruiters on our own team earn between 60.000 and 110.000 DKK a month. These are examples, not promises.' },
+    { topic: 'Earnings', question: 'How much can I earn?', answer: 'You keep 20–30% of the fee for every hour your workers work, depending on the industry. Full-time recruiters on our own team earn between 60,000 and 110,000 DKK a month. These are examples, not promises.' },
     { topic: 'Earnings', question: 'Are there success stories from other recruiters?', answer: 'Not yet. The platform is new to independent recruiters, so our proof is our own agency, and we share its numbers openly.' },
     { topic: 'Operations', question: 'Where do the clients come from?', answer: 'From us. We find the clients and bring you the leads, so you can focus on recruiting the right people and looking after your clients.' },
     { topic: 'Operations', question: 'Who employs the workers and runs payroll?', answer: 'The platform does. Employment contracts, insurance, time tracking, payroll, invoicing and collecting payment are all handled for you.' },

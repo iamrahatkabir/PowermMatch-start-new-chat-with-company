@@ -94,10 +94,10 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
 
       <main>
         {heroStyle === 'spotlight'
-          ? <HeroSpotlight imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onHowItWorks={() => go('model')} />
+          ? <HeroSpotlight trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
           : heroStyle === 'soft'
-          ? <HeroSoft imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onHowItWorks={() => go('model')} />
-          : <Hero imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onHowItWorks={() => go('model')} />}
+          ? <HeroSoft trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
+          : <Hero trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />}
         <PlatformTour workers={workers} jobs={jobs} model={model} onStart={start} />
         <BusinessModelSection model={model} onStart={start} />
         <Calculator model={model} onStart={start} />

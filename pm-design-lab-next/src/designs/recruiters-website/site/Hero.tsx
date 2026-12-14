@@ -1,11 +1,14 @@
 'use client'
 // powermatch.io hero: light sky-to-warm brand gradient, centered message, product image in a browser frame,
 // and a scrolling strip of client companies.
+import { TrustpilotBadge } from './TrustpilotBadge'
+import type { TrustRating } from './types'
 import { Building2 } from 'lucide-react'
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
 
 type Props = {
+  trustRating: TrustRating
   /** Product screenshot; a dummy image shows until there is one */
   imageSrc?: string
   /** Companies our agency works with, shown in the scrolling strip */
@@ -13,7 +16,8 @@ type Props = {
   /** Line next to the strip */
   clientsLine: string
   onStart?: () => void
-  onHowItWorks?: () => void
+  /** Scrolls to the earnings calculator */
+  onSeeEarnings?: () => void
 }
 
 const DUMMY_IMAGE = '/recruiters-website/hero-placeholder.svg'
@@ -23,7 +27,7 @@ const HERO_BG = 'linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 4
 
 
 
-export function Hero({ imageSrc, clientLogos, clientsLine, onStart, onHowItWorks }: Props) {
+export function Hero({ trustRating, imageSrc, clientLogos, clientsLine, onStart, onSeeEarnings }: Props) {
   return (
     <section className="relative -mt-16 overflow-hidden pt-16" style={{ background: HERO_BG }}>
       <style>{`@keyframes pm-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
@@ -42,8 +46,9 @@ export function Hero({ imageSrc, clientLogos, clientsLine, onStart, onHowItWorks
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <SiteButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
-          <SiteButton size="lg" variant="secondary" onClick={onHowItWorks} className="w-full sm:w-auto">See How It Works</SiteButton>
+          <SiteButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto">See What You Can Earn</SiteButton>
         </div>
+        <TrustpilotBadge rating={trustRating} className="mt-6" />
 
         {/* product image */}
         <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">

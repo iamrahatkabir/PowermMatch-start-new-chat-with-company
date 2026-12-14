@@ -183,7 +183,7 @@ export function Calculator({ model, onStart }: { model: BusinessModel; onStart?:
     <section id="calculator" className="bg-marketing-deep py-20 text-white sm:py-28">
       <div className={cx(container, 'grid grid-cols-1 items-center gap-12 lg:grid-cols-2')}>
         <div>
-          <SectionTitle tone="dark" eyebrow="Earnings Estimate" title="What could your agency earn?" text="Move the slider to see an estimate for a number of active workers. Full-time recruiters on our own team earn between 60.000 and 110.000 DKK a month." />
+          <SectionTitle tone="dark" eyebrow="Earnings Estimate" title="What could your agency earn?" text="Move the slider to see an estimate for a number of active workers. Full-time recruiters on our own team earn between 60,000 and 110,000 DKK a month." />
           <div className="flex max-w-md items-start gap-3 rounded-xl border border-white/15 p-4">
             <Briefcase size={20} className="mt-0.5 shrink-0 text-brand" />
             <p className="text-sm text-white/75"><span className="font-semibold text-white">A full-time business, not a side hustle.</span> Estimates are based on full-time work. Your share depends on the industry, and real earnings depend on your workers and their hours.</p>

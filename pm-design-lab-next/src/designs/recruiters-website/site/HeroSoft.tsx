@@ -1,17 +1,21 @@
 'use client'
 // powermatch.io hero, version B: mostly white with soft brand-yellow glows, centered message,
 // and a client logo strip framed by thin guide lines with dot corners.
-import { ArrowRight, BookOpen, Building2 } from 'lucide-react'
+import { TrustpilotBadge } from './TrustpilotBadge'
+import type { TrustRating } from './types'
+import { ArrowRight, Building2, Calculator } from 'lucide-react'
 import { PmButton } from '@/ds'
 import { BrowserFrame } from './BrowserFrame'
 
 type Props = {
+  trustRating: TrustRating
   /** Product screenshot between the text and the logo strip */
   imageSrc?: string
   clientLogos: string[]
   clientsLine: string
   onStart?: () => void
-  onHowItWorks?: () => void
+  /** Scrolls to the earnings calculator */
+  onSeeEarnings?: () => void
 }
 
 // Soft yellow glows on white: strongest top right and bottom left, like the reference
@@ -22,7 +26,7 @@ const HERO_BG = [
   'white',
 ].join(', ')
 
-export function HeroSoft({ imageSrc, clientLogos, clientsLine, onStart, onHowItWorks }: Props) {
+export function HeroSoft({ trustRating, imageSrc, clientLogos, clientsLine, onStart, onSeeEarnings }: Props) {
   return (
     <section className="relative -mt-16 overflow-hidden pt-16" style={{ background: HERO_BG }}>
       <style>{`@keyframes pm-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
@@ -37,8 +41,9 @@ export function HeroSoft({ imageSrc, clientLogos, clientsLine, onStart, onHowItW
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <PmButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency <ArrowRight size={18} /></PmButton>
-          <PmButton size="lg" variant="secondary" onClick={onHowItWorks} className="w-full sm:w-auto"><BookOpen size={18} /> See How It Works</PmButton>
+          <PmButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto"><Calculator size={18} /> See What You Can Earn</PmButton>
         </div>
+        <TrustpilotBadge rating={trustRating} className="mt-6" />
       </div>
 
       {/* product image */}

@@ -4,6 +4,9 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-14
 
+- **PowerMatch.io Website A + B + C:** numbers use commas for thousands (72,000–111,000 DKK) instead of dots, in the calculator and the rest of the site (`formatNumber` now en-US; stats 1,200+ and 2.1M). Owner asked.
+- **PowerMatch.io Website A + B + C:** hero secondary button is now "See What You Can Earn" (calculator icon in B and C) and scrolls to the earnings calculator; hero callback renamed `onHowItWorks` → `onSeeEarnings`. Owner asked.
+- **PowerMatch.io Website A + B + C:** Trustpilot rating under the hero buttons (Trustpilot star, owner's 4.5 stars image, "4.5 from 700+ reviews", links to the Trustpilot page). `site/TrustpilotBadge.tsx`, data `trustRating` in the mock. Owner asked.
 - **PowerMatch.io Website A + B + C:** browser window dots in the hero are now macOS red, yellow and green. Owner asked.
 - **PowerMatch.io Website B + C:** hero screenshot now sits in A's macOS-style browser window (dots, tabs, address bar); shared as `site/BrowserFrame.tsx`. Owner asked.
 - **PowerMatch.io Website A + B + C:** removed the small line under the hero buttons ("Full-time business. No recruitment experience needed…"). Owner asked. Also fixed C's headline getting cut off at 1024px (first line only kept on one line from 1280px).

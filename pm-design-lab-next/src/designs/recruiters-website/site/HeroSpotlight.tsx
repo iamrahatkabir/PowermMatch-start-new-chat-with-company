@@ -2,17 +2,21 @@
 // powermatch.io hero, version C (owner's third reference): light brand-yellow glow on white, two-line centered
 // headline with a gradient at the end of the first line, reference-style buttons, a full-width product image,
 // and a "trusted by" logo strip.
-import { Building2, Play } from 'lucide-react'
+import { TrustpilotBadge } from './TrustpilotBadge'
+import type { TrustRating } from './types'
+import { Building2, Calculator } from 'lucide-react'
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
 
 type Props = {
+  trustRating: TrustRating
   /** Product screenshot; a dummy image shows until there is one */
   imageSrc?: string
   clientLogos: string[]
   clientsLine: string
   onStart?: () => void
-  onHowItWorks?: () => void
+  /** Scrolls to the earnings calculator */
+  onSeeEarnings?: () => void
 }
 
 const DUMMY_IMAGE = '/recruiters-website/hero-placeholder.svg'
@@ -32,7 +36,7 @@ const HEADLINE_GRADIENT = {
   color: 'transparent',
 } as const
 
-export function HeroSpotlight({ imageSrc, clientLogos, clientsLine, onStart, onHowItWorks }: Props) {
+export function HeroSpotlight({ trustRating, imageSrc, clientLogos, clientsLine, onStart, onSeeEarnings }: Props) {
   return (
     <section className="relative -mt-16 overflow-hidden pt-16" style={{ background: HERO_BG }}>
       <style>{`@keyframes pm-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
@@ -49,8 +53,9 @@ export function HeroSpotlight({ imageSrc, clientLogos, clientsLine, onStart, onH
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <SiteButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
-          <SiteButton size="lg" variant="secondary" onClick={onHowItWorks} className="w-full sm:w-auto"><Play size={18} /> How It Works</SiteButton>
+          <SiteButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto"><Calculator size={18} /> See What You Can Earn</SiteButton>
         </div>
+        <TrustpilotBadge rating={trustRating} className="mt-6" />
       </div>
 
       {/* product image */}
