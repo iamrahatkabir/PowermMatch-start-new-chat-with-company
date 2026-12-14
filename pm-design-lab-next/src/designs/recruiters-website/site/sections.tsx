@@ -36,7 +36,7 @@ function CtaRow({ onStart, tone, note = 'Short application · Takes 3 minutes' }
   )
 }
 
-/* ---------- Platform tour ---------- */
+/* ---------- Platform tour (click tabs; versions B and C) ---------- */
 
 const TOUR: Record<PreviewTab, { title: string; text: string }> = {
   dashboard: { title: 'See your agency at a glance', text: 'Active workers, hours and your margin, live. Know how your business is doing every day.' },
@@ -45,7 +45,7 @@ const TOUR: Record<PreviewTab, { title: string; text: string }> = {
   payroll: { title: 'Payroll and invoicing on autopilot', text: 'Timesheets, weekly pay and client invoices run automatically. Your margin lands every week.' },
 }
 
-export function PlatformTour({ workers, jobs, model, onStart }: { workers: PreviewWorker[]; jobs: PreviewJob[]; model: BusinessModel; onStart?: () => void }) {
+export function PlatformTabs({ workers, jobs, model, onStart }: { workers: PreviewWorker[]; jobs: PreviewJob[]; model: BusinessModel; onStart?: () => void }) {
   const [tab, setTab] = useState<PreviewTab>('jobs')
   return (
     <section id="platform" className="bg-marketing py-20 text-white sm:py-28">

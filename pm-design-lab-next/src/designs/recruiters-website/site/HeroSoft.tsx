@@ -3,7 +3,7 @@
 // and a client logo strip framed by thin guide lines with dot corners.
 import { TrustpilotBadge } from './TrustpilotBadge'
 import type { TrustRating } from './types'
-import { ArrowRight, Building2, Calculator } from 'lucide-react'
+import { ArrowRight, Building2 } from 'lucide-react'
 import { PmButton } from '@/ds'
 import { BrowserFrame } from './BrowserFrame'
 
@@ -41,7 +41,7 @@ export function HeroSoft({ trustRating, imageSrc, clientLogos, clientsLine, onSt
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <PmButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency <ArrowRight size={18} /></PmButton>
-          <PmButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto"><Calculator size={18} /> See What You Can Earn</PmButton>
+          <PmButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto">See Earnings</PmButton>
         </div>
         <TrustpilotBadge rating={trustRating} className="mt-6" />
       </div>

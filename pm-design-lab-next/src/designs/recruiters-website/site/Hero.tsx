@@ -1,7 +1,8 @@
 'use client'
 // powermatch.io hero: light sky-to-warm brand gradient, centered message, product image in a browser frame,
 // and a scrolling strip of client companies.
-import { TrustpilotBadge } from './TrustpilotBadge'
+import { TrustpilotBadge, TrustpilotStar } from './TrustpilotBadge'
+import { FRAME_WIDTH } from './frame'
 import type { TrustRating } from './types'
 import { Building2 } from 'lucide-react'
 import { SiteButton } from './SiteButton'
@@ -46,29 +47,35 @@ export function Hero({ trustRating, imageSrc, clientLogos, clientsLine, onStart,
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <SiteButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
-          <SiteButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto">See What You Can Earn</SiteButton>
+          <SiteButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto">See Earnings</SiteButton>
         </div>
         <TrustpilotBadge rating={trustRating} className="mt-6" />
 
         {/* product image */}
-        <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
+        <div className="relative mx-auto mb-6 mt-14 max-w-5xl sm:mb-10 sm:mt-20">
           <div className="overflow-hidden rounded-2xl border border-white bg-white/60 p-1.5 shadow-xl sm:p-2">
             <BrowserFrame src={imageSrc ?? DUMMY_IMAGE} />
           </div>
         </div>
       </div>
 
-      {/* client strip */}
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 pb-16 pt-10 sm:flex-row sm:items-center sm:gap-10 sm:px-8">
-        <p className="shrink-0 text-sm text-gray-600 sm:max-w-56">{clientsLine}</p>
-        <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-          <ul className="pm-anim flex w-max gap-12" style={{ animation: 'pm-marquee 40s linear infinite' }}>
-            {[...clientLogos, ...clientLogos].map((name, i) => (
-              <li key={i} aria-hidden={i >= clientLogos.length} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-xl font-semibold text-gray-400 sm:text-2xl">
-                <Building2 size={22} className="shrink-0" />{name}
-              </li>
-            ))}
-          </ul>
+      {/* client band (Mixpanel style): Trustpilot score + moving client logos, on the frame lines */}
+      <div className="relative border-y border-gray-200 bg-white">
+        <div className={`${FRAME_WIDTH} flex flex-col border-gray-200 sm:flex-row sm:border-x`}>
+          <a href={trustRating.url} target="_blank" rel="noopener noreferrer"
+            className="flex shrink-0 items-center gap-3 border-b border-gray-200 px-4 py-6 hover:bg-gray-25 sm:border-b-0 sm:border-r sm:px-6 lg:px-8 lg:py-8">
+            <TrustpilotStar size={32} />
+            <span className="whitespace-nowrap text-base font-semibold text-gray-900 lg:text-lg">{trustRating.score} / 5 score with {trustRating.reviews} reviews</span>
+          </a>
+          <div className="relative flex min-w-0 flex-1 items-center overflow-hidden py-6 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] lg:py-8">
+            <ul className="pm-anim flex w-max items-center gap-14 pl-10" style={{ animation: 'pm-marquee 40s linear infinite' }}>
+              {[...clientLogos, ...clientLogos].map((name, i) => (
+                <li key={i} aria-hidden={i >= clientLogos.length} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-xl font-semibold text-gray-400 sm:text-2xl">
+                  <Building2 size={22} className="shrink-0" />{name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

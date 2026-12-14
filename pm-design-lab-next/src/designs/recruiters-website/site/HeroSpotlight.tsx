@@ -4,7 +4,7 @@
 // and a "trusted by" logo strip.
 import { TrustpilotBadge } from './TrustpilotBadge'
 import type { TrustRating } from './types'
-import { Building2, Calculator } from 'lucide-react'
+import { Building2 } from 'lucide-react'
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
 
@@ -53,7 +53,7 @@ export function HeroSpotlight({ trustRating, imageSrc, clientLogos, clientsLine,
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <SiteButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
-          <SiteButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto"><Calculator size={18} /> See What You Can Earn</SiteButton>
+          <SiteButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto">See Earnings</SiteButton>
         </div>
         <TrustpilotBadge rating={trustRating} className="mt-6" />
       </div>

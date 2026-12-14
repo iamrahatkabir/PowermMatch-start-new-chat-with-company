@@ -5,7 +5,9 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Menu, X } from 'lucide-react'
 import { PmButton } from '@/ds'
 import type { RecruitersSiteContent } from './types'
-import { BusinessModelSection, Calculator, FaqSection, FinalCta, FounderSection, Journey, PlatformTour, Proof } from './sections'
+import { BusinessModelSection, Calculator, FaqSection, FinalCta, FounderSection, Journey, Proof , PlatformTabs } from './sections'
+import { PlatformTour } from './PlatformTour'
+import { FRAME_WIDTH } from './frame'
 import { Hero } from './Hero'
 import { HeroSoft } from './HeroSoft'
 import { HeroSpotlight } from './HeroSpotlight'
@@ -26,6 +28,8 @@ type Props = {
   /** gradient = version A (yellow to white, product image), soft = version B (white with soft yellow glows, framed logo strip),
    *  spotlight = version C (yellow glow, gradient headline, full-width product image, reference-style buttons) */
   heroStyle?: 'gradient' | 'soft' | 'spotlight'
+  /** Platform section: 'scroll' pins and switches tabs on scroll (version A), 'tabs' = click tabs */
+  platformStyle?: 'scroll' | 'tabs'
 }
 
 const NAV = [
@@ -38,7 +42,7 @@ const NAV = [
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroImageSrc = '/recruiters-website/hero-product.webp', heroStyle = 'gradient' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroImageSrc = '/recruiters-website/hero-product.webp', heroStyle = 'gradient', platformStyle = 'tabs' }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
   const [scrolled, setScrolled] = useState(false)
@@ -55,7 +59,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900">
       <header className={`sticky top-0 z-30 border-b transition-colors ${scrolled || menuOpen ? 'border-gray-200 bg-white' : 'border-transparent bg-transparent'}`}>
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-8">
+        <div className={platformStyle === 'scroll' ? `${FRAME_WIDTH} flex h-16 items-center gap-6 px-4 sm:px-0` : 'mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-8'}>
           <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="flex shrink-0 items-center gap-2" aria-label="powermatch.io home">
             <img src="/brand/logo-mark.svg" alt="powermatch" className="h-7 w-auto" />
           </a>
@@ -98,7 +102,9 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
           : heroStyle === 'soft'
           ? <HeroSoft trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
           : <Hero trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />}
-        <PlatformTour workers={workers} jobs={jobs} model={model} onStart={start} />
+        {platformStyle === 'scroll'
+          ? <PlatformTour workers={workers} jobs={jobs} model={model} onStart={start} />
+          : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
         <BusinessModelSection model={model} onStart={start} />
         <Calculator model={model} onStart={start} />
         <Journey steps={content.journey} onStart={start} />

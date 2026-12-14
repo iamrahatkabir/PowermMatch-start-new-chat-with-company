@@ -12,6 +12,8 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/SiteButton.tsx` | Version C button: brand-yellow primary with a soft top highlight, white bordered secondary, 12px corners |
 | `site/RecruitersSite.tsx` | The page: sticky header, sections, footer, sticky mobile CTA bar |
 | `site/Hero.tsx` | Hero: light brand-yellow → white gradient, yellow `PmButton` CTAs, dotted lines + outline clouds, big centered headline, pill CTAs, product image in a browser frame (dummy `public/recruiters-website/hero-placeholder.svg`), scrolling client logo strip |
+| `site/PlatformTour.tsx` | Version A only (`platformStyle="scroll"`; B and C use click tabs `PlatformTabs` in sections.tsx). Platform section in Mixpanel's layout (white, lined frame, tab rail, text + note card, yellow gradient panel), scroll-driven on desktop (pins, 1 screen per tab, `lg:h-[400vh]` track + sticky panel); clickable tabs below lg |
+| `site/frame.ts` | `FRAME_WIDTH`: version A's lined frame width, shared by header, client band and Platform section |
 | `site/TrustpilotBadge.tsx` | Trustpilot rating under the hero buttons (all versions); data `trustRating` {score, reviews, url} |
 | `site/BrowserFrame.tsx` | Screenshot in a macOS-style browser window; used by all three heroes |
 | `site/HeroSoft.tsx` | Version B hero: white with soft brand-yellow glows (top right, bottom left), centered headline, dark + outline buttons, product screenshot, then the client logo strip framed by thin guide lines with dot corners |

@@ -4,6 +4,16 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-14
 
+- **PowerMatch.io Website A:** one line (not two) between the client band and the Platform section. Owner asked.
+- **PowerMatch.io Website A:** removed the "The Platform" label and "Everything an agency needs, already built" title from the Platform section; tab titles are the main heading again and the note card shows on every screen height. Owner asked.
+- **PowerMatch.io Website A:** "Everything an agency needs, already built" title moved into the pinned Platform panel (fixed above the changing tab content, divider between); separate title block now only on phones/tablets. On short screens (under 820px high) the feature note card hides so everything fits. Owner asked.
+- **PowerMatch.io Website A:** client strip under the hero is now a Mixpanel-style lined band on the same frame lines as the Platform section: Trustpilot cell ("4.5 / 5 score with 700+ reviews", links to Trustpilot) and the moving client logos. Shared frame width moved to `site/frame.ts`. Owner asked.
+- **PowerMatch.io Website A:** top navigation is now as wide as the Platform section frame; logo lines up with the left frame line and "Start Your Agency" with the right one (`FRAME_WIDTH` in `site/PlatformTour.tsx`). Owner asked.
+- **PowerMatch.io Website A:** Platform section restyled like mixpanel.com: white background, wide frame with thin vertical lines (less side white space), bigger tab rail on the left, text in the middle with a feature note card per tab, full-height brand-yellow gradient panel on the right holding the mini platform. Scroll behaviour unchanged. Owner asked.
+- **PowerMatch.io Website B + C:** removed the calculator icon from the "See Earnings" hero button. Owner asked.
+- **PowerMatch.io Website:** scroll-driven platform section is now version A only (`platformStyle="scroll"`); B and C are back to the click tabs (`PlatformTabs` in `site/sections.tsx`). Owner asked.
+- **PowerMatch.io Website A + B + C:** Platform section ("Everything an agency needs") is now scroll-driven like mixpanel.com: on desktop it pins under the header and scrolling moves through Dashboard → Jobs → Workers → Payroll (one screen per tab, progress line on the active tab, clicking a tab scrolls to it). Below 1024px it stays a normal section with clickable tabs. Moved to `site/PlatformTour.tsx`. Owner asked.
+- **PowerMatch.io Website A + B + C:** hero button copy shortened to "See Earnings". Owner asked.
 - **PowerMatch.io Website A + B + C:** numbers use commas for thousands (72,000–111,000 DKK) instead of dots, in the calculator and the rest of the site (`formatNumber` now en-US; stats 1,200+ and 2.1M). Owner asked.
 - **PowerMatch.io Website A + B + C:** hero secondary button is now "See What You Can Earn" (calculator icon in B and C) and scrolls to the earnings calculator; hero callback renamed `onHowItWorks` → `onSeeEarnings`. Owner asked.
 - **PowerMatch.io Website A + B + C:** Trustpilot rating under the hero buttons (Trustpilot star, owner's 4.5 stars image, "4.5 from 700+ reviews", links to the Trustpilot page). `site/TrustpilotBadge.tsx`, data `trustRating` in the mock. Owner asked.

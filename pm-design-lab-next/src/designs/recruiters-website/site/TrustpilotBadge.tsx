@@ -7,7 +7,7 @@ type Props = {
 }
 
 /** Trustpilot's green star mark */
-function TrustpilotStar({ size = 18 }: { size?: number }) {
+export function TrustpilotStar({ size = 18 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
       <path fill="#00B67A" d="M12 1.5l2.6 8h8.4l-6.8 4.9 2.6 8-6.8-4.9-6.8 4.9 2.6-8L1 9.5h8.4z" />
