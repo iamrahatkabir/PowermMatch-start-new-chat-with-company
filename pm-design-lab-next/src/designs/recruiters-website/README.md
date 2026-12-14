@@ -1,0 +1,51 @@
+# PowerMatch.io Website
+
+Website for the external recruiter platform (powermatch.io). Audience: aspiring entrepreneurs with no recruitment experience. Message: build your own independent recruitment agency on PowerMatch; the platform runs tech, contracts, payroll and operations. PowerMatch is shown as a platform, not an agency; our own agency is the proof of concept. Founder-led (Las). Public, so responsive (checked at 375px and desktop). Gallery category: PowerMatch External Recruiters Website.
+
+## Files
+| File | What |
+|---|---|
+| `A.tsx` | Version A preview wrapper (yellow gradient hero): mock content + opens the placeholder form |
+| `B.tsx` | Version B preview wrapper: same page with `heroStyle="soft"` |
+| `C.tsx` | Version C preview wrapper: same page with `heroStyle="spotlight"` |
+| `site/HeroSpotlight.tsx` | Version C hero (owner's third reference): light brand-yellow glow, two-line headline with a dark-to-gold gradient at the end of line 1, reference-style buttons, full-width product image (dummy), "trusted by" gray logo strip. Header uses the same buttons |
+| `site/SiteButton.tsx` | Version C button: brand-yellow primary with a soft top highlight, white bordered secondary, 12px corners |
+| `site/RecruitersSite.tsx` | The page: sticky header, sections, footer, sticky mobile CTA bar |
+| `site/Hero.tsx` | Hero: light brand-yellow → white gradient, yellow `PmButton` CTAs, dotted lines + outline clouds, big centered headline, pill CTAs, product image in a browser frame (dummy `public/recruiters-website/hero-placeholder.svg`), scrolling client logo strip |
+| `site/HeroSoft.tsx` | Version B hero: white with soft brand-yellow glows (top right, bottom left), centered headline, dark + outline buttons, product screenshot, then the client logo strip framed by thin guide lines with dot corners |
+| `site/sections.tsx` | Platform tour, Business model, Earnings calculator, Journey, Proof (our agency), Founder, FAQ, Final CTA, `StartButton` |
+| `site/PlatformPreview.tsx` | Clickable mini platform (Dashboard / Jobs / Workers / Payroll), used in the hero (live hours counter) and the platform tour |
+| `site/logic.ts` | DKK formatting, `monthlyEarnings`, `monthlyHours`, `growthCurve` |
+| `site/types.ts` | Data shapes |
+| `parts/StartFormPlaceholder.tsx` | Prototype only: modal standing in for the qualification form |
+
+## Props
+`RecruitersSite({ content, onStartAgency?, onLogin?, founderPhotoSrc?, founderVideoSrc?, heroImageSrc?, heroStyle? })`
+- `content: RecruitersSiteContent` — `model`, `clientLogos` + `clientsLine` (hero strip), `journey`, `proofStats`, `proofMilestones`, `founder` (+ optional `linkedinUrl`), `workers`, `jobs`, `faqs`, `markets`
+- `model: BusinessModel` — `shareMin`/`shareMax` (20–30% of the hourly fee, by industry), `teamEarningsMin`/`Max` (60.000–110.000 DKK a month, our own full-time recruiters), `perWorkerLow`/`High` (hidden estimate basis per active worker per month), `previewSharePerHour` (mock dashboard only)
+- `onStartAgency()` — every "Start Your Agency" button. Will open the qualification form on the platform (built later; not everyone qualifies)
+- `onLogin()` — Log In
+- `heroStyle` — `'gradient'` (A, default), `'soft'` (B) or `'spotlight'` (C)
+- `heroImageSrc` — product screenshot used by every hero; defaults to `public/recruiters-website/hero-product.webp` (owner's Companies screen). The old dummy `hero-placeholder.svg` is still there
+- `founderPhotoSrc` / `founderVideoSrc` — Las's photo (also the video poster) and video; placeholder until set
+
+## Rules from Las (14.12.2026)
+- Recruiter keeps 20–30% of the fee per worked hour, depending on the industry. Don't show the exact logic: calculator shows estimates only (rounded ranges).
+- Full time, not a side hustle. Our recruiters earn 60.000–110.000 DKK a month.
+- There is a platform fee, but don't show it on the site (it comes in the onboarding form). Never say "free".
+- No financial risk for the recruiter: PowerMatch carries it, finds the clients and brings the leads.
+- Proof = our own agency only (no external recruiter success stories yet). Numbers can be public.
+- Founder story: recruitment was broken, so we built PowerMatch to make it efficient; that is how our agency grew. Founder-led brand, PowerMatch name stays.
+- Markets: Denmark, Sweden, Germany, UK, US and more.
+
+## Behaviour
+- Hero inspired by the owner's reference (light, airy, centered). Header is see-through over the hero and turns white on scroll. Marquee and float animations stop with reduced motion.
+- Calculator: active workers 1–60 (presets 10–40) → estimated month and year range, rounded to 1.000, plus a bar comparing it with our team's 60k–110k.
+- Business model: flow (client → PowerMatch → your agency), 20–30% share bar, active-workers growth chart (illustration, no DKK).
+- Journey: 5 steps, click or Previous/Next; "What you do" vs "What PowerMatch does" (incl. leads).
+- Founder: "Watch Las's Story" plays `founderVideoSrc`; LinkedIn link if set.
+- FAQ by topic (Experience, Risk & Cost, Earnings, Operations, Getting Started).
+- CTA after every section, in the header and as a sticky bar on mobile.
+
+## Placeholders to confirm
+Hero product image, client logos (dummy company names), agency stats (`proofStats`), the per-worker estimate basis, quote wording, Las's photo, video, role and LinkedIn link.

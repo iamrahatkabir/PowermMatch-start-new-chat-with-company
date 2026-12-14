@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" fill="none">
+  <!-- Dummy product image for the powermatch.io hero. Replace with the real screenshot. -->
+  <rect width="1200" height="680" fill="#FFFFFF"/>
+  <rect width="240" height="680" fill="#F9FAFB"/>
+  <rect x="239" width="1" height="680" fill="#EAECF0"/>
+  <rect x="24" y="28" width="28" height="28" rx="8" fill="#001A4B"/>
+  <rect x="64" y="36" width="110" height="12" rx="6" fill="#D0D5DD"/>
+  <rect x="16" y="88" width="208" height="36" rx="8" fill="#F2F4F7"/>
+  <rect x="28" y="100" width="12" height="12" rx="3" fill="#475467"/>
+  <rect x="52" y="101" width="90" height="10" rx="5" fill="#475467"/>
+  <rect x="28" y="144" width="12" height="12" rx="3" fill="#D0D5DD"/><rect x="52" y="145" width="70" height="10" rx="5" fill="#D0D5DD"/>
+  <rect x="28" y="180" width="12" height="12" rx="3" fill="#D0D5DD"/><rect x="52" y="181" width="80" height="10" rx="5" fill="#D0D5DD"/>
+  <rect x="28" y="216" width="12" height="12" rx="3" fill="#D0D5DD"/><rect x="52" y="217" width="60" height="10" rx="5" fill="#D0D5DD"/>
+  <rect x="28" y="252" width="12" height="12" rx="3" fill="#D0D5DD"/><rect x="52" y="253" width="76" height="10" rx="5" fill="#D0D5DD"/>
+  <rect x="280" y="36" width="220" height="20" rx="6" fill="#101828"/>
+  <rect x="280" y="66" width="160" height="10" rx="5" fill="#D0D5DD"/>
+  <g>
+    <rect x="280" y="104" width="280" height="110" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="2"/>
+    <rect x="300" y="126" width="90" height="10" rx="5" fill="#98A2B3"/><rect x="300" y="152" width="80" height="26" rx="6" fill="#101828"/>
+    <rect x="580" y="104" width="280" height="110" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="2"/>
+    <rect x="600" y="126" width="90" height="10" rx="5" fill="#98A2B3"/><rect x="600" y="152" width="110" height="26" rx="6" fill="#101828"/>
+    <rect x="880" y="104" width="280" height="110" rx="12" fill="#FEFCE9" stroke="#F8E965" stroke-width="2"/>
+    <rect x="900" y="126" width="90" height="10" rx="5" fill="#98A2B3"/><rect x="900" y="152" width="130" height="26" rx="6" fill="#101828"/>
+  </g>
+  <rect x="280" y="238" width="580" height="400" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="2"/>
+  <rect x="304" y="262" width="150" height="12" rx="6" fill="#344054"/>
+  <g fill="#082A69" fill-opacity="0.18">
+    <rect x="320" y="520" width="28" height="90" rx="4"/><rect x="364" y="500" width="28" height="110" rx="4"/><rect x="408" y="480" width="28" height="130" rx="4"/>
+    <rect x="452" y="452" width="28" height="158" rx="4"/><rect x="496" y="430" width="28" height="180" rx="4"/><rect x="540" y="400" width="28" height="210" rx="4"/>
+    <rect x="584" y="380" width="28" height="230" rx="4"/><rect x="628" y="350" width="28" height="260" rx="4"/><rect x="672" y="330" width="28" height="280" rx="4"/>
+    <rect x="716" y="306" width="28" height="304" rx="4"/>
+  </g>
+  <rect x="760" y="290" width="28" height="320" rx="4" fill="#F8E965"/>
+  <rect x="880" y="238" width="280" height="400" rx="12" fill="#FFFFFF" stroke="#EAECF0" stroke-width="2"/>
+  <rect x="904" y="262" width="110" height="12" rx="6" fill="#344054"/>
+  <g>
+    <circle cx="920" cy="318" r="16" fill="#F2F4F7"/><rect x="946" y="306" width="120" height="10" rx="5" fill="#475467"/><rect x="946" y="322" width="80" height="8" rx="4" fill="#D0D5DD"/>
+    <circle cx="920" cy="378" r="16" fill="#F2F4F7"/><rect x="946" y="366" width="100" height="10" rx="5" fill="#475467"/><rect x="946" y="382" width="90" height="8" rx="4" fill="#D0D5DD"/>
+    <circle cx="920" cy="438" r="16" fill="#F2F4F7"/><rect x="946" y="426" width="130" height="10" rx="5" fill="#475467"/><rect x="946" y="442" width="70" height="8" rx="4" fill="#D0D5DD"/>
+    <circle cx="920" cy="498" r="16" fill="#F2F4F7"/><rect x="946" y="486" width="110" height="10" rx="5" fill="#475467"/><rect x="946" y="502" width="84" height="8" rx="4" fill="#D0D5DD"/>
+    <circle cx="920" cy="558" r="16" fill="#F2F4F7"/><rect x="946" y="546" width="90" height="10" rx="5" fill="#475467"/><rect x="946" y="562" width="96" height="8" rx="4" fill="#D0D5DD"/>
+  </g>
+</svg>

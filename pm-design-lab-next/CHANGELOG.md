@@ -2,6 +2,31 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-14
+
+- **PowerMatch.io Website A:** removed the icon dock under the hero image. Owner asked.
+- **PowerMatch.io Website A:** removed the floating "New Lead" and "Your share" cards from the hero image. Owner asked.
+- **PowerMatch.io Website C:** removed the testimonial card (and its mock data); the product image is now full width. Owner asked.
+
+- **PowerMatch.io Website A + B + C:** hero image is now the owner's platform screenshot (Companies screen, `public/recruiters-website/hero-product.webp`, default of `heroImageSrc`). B now has the image too, between the hero text and the logo strip. Owner asked.
+- **PowerMatch.io Website A:** hero and header buttons now use version C's `SiteButton` (soft rounded corners, top highlight, yellow glow); the gradient-border button is gone. Owner asked: "use the same buttons as version 3".
+- **PowerMatch.io Website C (new version):** same page, hero from the owner's third reference: light yellow glow, two-line headline with a gold gradient at the end of the first line, reference-style buttons in brand yellow (hero + header), dummy product image next to a testimonial card with arrows, "trusted by" logo strip (`site/HeroSpotlight.tsx`, `site/SiteButton.tsx`). Testimonials are placeholders from our own agency's recruiters. Owner asked for v3.
+
+- **PowerMatch.io Website A:** hero "Start Your Agency" button has a 1px white gradient border, bright top left fading to faint white at the bottom right; hover still darkens it. Owner asked.
+- **PowerMatch.io Website A:** removed the white pill behind the header logo (both versions), the floating navy logo by the product image, and the "New: PowerMatch is open to independent recruiters" badge. Owner asked.
+- **PowerMatch.io Website A:** lighter yellow → white hero gradient; header and hero buttons now the yellow brand button with square corners (`PmButton`), same as B; bigger header logo in both versions. Owner asked.
+- **PowerMatch.io Website B:** bigger header logo; header and hero buttons now the yellow brand button (`PmButton` primary / secondary), same shape as the rest of the page. Owner asked.
+- **PowerMatch.io Website B (new version):** same page, hero based on the owner's second reference: white with soft brand-yellow glows, two-line centered headline, dark + outline buttons, client logo strip framed by thin lines with dot corners (`site/HeroSoft.tsx`, `heroStyle="soft"`). A renamed "Yellow gradient hero". Owner asked for a version 2.
+- **PowerMatch.io Website A hero:** background is now a brand-yellow → white gradient (no blue). Hero main CTA made dark so it stands out on yellow; header logo sits on a white pill over the hero. Owner asked.
+- **PowerMatch.io Website A:** new hero (`site/Hero.tsx`) based on the owner's reference: light sky-blue → brand-yellow gradient, dotted lines and outline clouds, announcement pill, big centered headline, pill CTAs, dummy product image in a browser frame, floating New Lead / Your Share cards and brand mark, platform dock, scrolling client logo strip. Header now floats over the hero (white on scroll, dark pill CTA). Real product image comes later (`heroImageSrc`). Owner asked.
+- **PowerMatch.io Website A:** updated with Las's answers. Recruiter keeps 20–30% of the hourly fee (by industry), shown as a range, no exact logic. Calculator now gives rounded estimates per number of active workers and compares with our team's 60.000–110.000 DKK a month. Full-time message (not a side hustle), no financial risk, PowerMatch brings clients and leads (journey, flow, FAQ). No platform fee shown. Proof story: recruitment was broken, we built PowerMatch, our agency grew. Markets strip (DK, SE, DE, UK, US). Founder video button + optional LinkedIn link. Owner passed on the founder's voice note.
+- **PowerMatch.io Website A** (was External Recruiters Website): rebuilt from the owner's brief. Platform-first story for aspiring agency owners, darker and more visual, clickable mini platform (hero + tour), business model visuals with recurring revenue chart, earnings calculator (active workers → month/year), 5-step journey, our own agency as proof, founder section with Las, FAQ by topic, Start Your Agency CTAs everywhere (placeholder until the qualification form exists). Numbers and founder copy are placeholders. Owner gave the brief.
+- **New design: External Recruiters Website** (`recruiters-website/`, A, in the PowerMatch External Recruiters Website category): landing page for the recruiter partner program. Hero with live jobs, How It Works, earnings calculator, open jobs by trade, Why PowerMatch, testimonials, FAQ, apply form. Desktop + mobile. Fee model and copy are placeholders. Owner asked: "build me the website for external recruiters".
+
+## 2026-12-11
+
+- **Gallery:** designs now grouped in categories (`src/lab/categories.ts`). New category **PowerMatch External Recruiters Website** (empty for now); all existing designs are under **PowerMatch Platform**. Owner asked.
+
 ## 2026-12-09
 
 - **Profile Completion A + B (phone):** Redeem link updated to the app prototype's `?v=5` version. Owner asked.

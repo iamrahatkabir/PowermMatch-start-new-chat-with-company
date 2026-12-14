@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import type { Category } from './categories'
 
 /** A design's meta.ts: gallery title, the question it explores, and a label per version letter. */
 export type DesignMeta = {
@@ -7,6 +8,8 @@ export type DesignMeta = {
   variants: Record<string, string>
   /** Gallery position: lower comes first. Designs without it follow, A–Z by slug. */
   order?: number
+  /** Gallery category (src/lab/categories.ts). Missing = the first category. */
+  category?: Category
   /** false = no version toolbar on the design page (single-version designs like Settings). */
   toolbar?: boolean
 }
