@@ -13,6 +13,7 @@ import { HeroSoft } from './HeroSoft'
 import { HeroSpotlight } from './HeroSpotlight'
 import { SiteButton } from './SiteButton'
 import { CalculatorBrand } from './CalculatorBrand'
+import { JourneyScroll } from './JourneyScroll'
 
 type Props = {
   content: RecruitersSiteContent
@@ -31,6 +32,8 @@ type Props = {
   heroStyle?: 'gradient' | 'soft' | 'spotlight'
   /** Platform section: 'scroll' pins and switches tabs on scroll (version A), 'tabs' = click tabs */
   platformStyle?: 'scroll' | 'tabs'
+  /** Your Journey: 'steps' = click through steps (sections.tsx Journey), 'scroll' = pinned scroll walkthrough (JourneyScroll.tsx) */
+  journeyStyle?: 'steps' | 'scroll'
 }
 
 const NAV = [
@@ -43,7 +46,7 @@ const NAV = [
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroImageSrc = '/recruiters-website/hero-product.webp', heroStyle = 'gradient', platformStyle = 'tabs' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroImageSrc = '/recruiters-website/hero-product.webp', heroStyle = 'gradient', platformStyle = 'tabs', journeyStyle = 'steps' }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
   const [scrolled, setScrolled] = useState(false)
@@ -108,7 +111,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
         <BusinessModelSection model={model} workers={workers} jobs={jobs} onStart={start} />
         <CalculatorBrand model={model} onStart={start} />
-        <Journey steps={content.journey} onStart={start} />
+        {journeyStyle === 'scroll' ? <JourneyScroll steps={content.journey} onStart={start} /> : <Journey steps={content.journey} onStart={start} />}
         <Proof stats={content.proofStats} milestones={content.proofMilestones} markets={content.markets} onStart={start} />
         <FounderSection founder={content.founder} photoSrc={founderPhotoSrc} videoSrc={founderVideoSrc} onStart={start} />
         <FaqSection faqs={content.faqs} onStart={start} />

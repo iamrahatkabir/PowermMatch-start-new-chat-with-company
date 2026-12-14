@@ -20,6 +20,8 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/HeroSoft.tsx` | Version B hero: white with soft brand-yellow glows (top right, bottom left), centered headline, dark + outline buttons, product screenshot, then the client logo strip framed by thin guide lines with dot corners |
 | `site/sections.tsx` | Platform tour, Business model, Journey, Proof (our agency), Founder, FAQ, Final CTA, `StartButton` |
 | `site/CalculatorBrand.tsx` | Earnings Estimate (white, yellow accents). Props: `model`, `onStart` |
+| `site/JourneyScroll.tsx` | Your Journey as a scroll walkthrough (`journeyStyle="scroll"`; `steps` uses `Journey` in sections.tsx). Desktop pins, 1 screen per step; below lg a stacked timeline. Props: `steps`, `onStart` |
+| `parts/JourneySwitch.tsx` | Lab toolbar buttons "Journey: Steps" / "Journey: Scroll" (prototype only, used in A/B/C) |
 | `site/PlatformPreview.tsx` | Clickable mini platform (Dashboard / Jobs / Workers / Payroll), used in the hero (live hours counter) and the platform tour |
 | `site/BusinessModelBento.tsx` | Business Model section as a bento grid (all versions); props `model`, `workers`, `jobs`, `onStart` |
 | `site/logic.ts` | DKK formatting, `monthlyEarnings`, `monthlyHours`, `growthCurve` |
