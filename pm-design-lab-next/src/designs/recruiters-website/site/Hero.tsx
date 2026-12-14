@@ -2,8 +2,8 @@
 // powermatch.io hero: light sky-to-warm brand gradient, centered message, product image in a browser frame,
 // and a scrolling strip of client companies.
 import { Building2 } from 'lucide-react'
-import { cx } from '@/lib/cx'
 import { SiteButton } from './SiteButton'
+import { BrowserFrame } from './BrowserFrame'
 
 type Props = {
   /** Product screenshot; a dummy image shows until there is one */
@@ -44,24 +44,11 @@ export function Hero({ imageSrc, clientLogos, clientsLine, onStart, onHowItWorks
           <SiteButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
           <SiteButton size="lg" variant="secondary" onClick={onHowItWorks} className="w-full sm:w-auto">See How It Works</SiteButton>
         </div>
-        <p className="mt-4 text-sm text-gray-600">Full-time business. No recruitment experience needed. Not everyone qualifies.</p>
 
         {/* product image */}
         <div className="relative mx-auto mt-14 max-w-5xl sm:mt-20">
           <div className="overflow-hidden rounded-2xl border border-white bg-white/60 p-1.5 shadow-xl sm:p-2">
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-              {/* browser chrome */}
-              <div className="flex items-center gap-3 border-b border-gray-200 bg-gray-50 px-3 py-2 sm:px-4">
-                <div className="flex shrink-0 gap-1.5"><span className="size-2.5 rounded-full bg-gray-300" /><span className="size-2.5 rounded-full bg-gray-300" /><span className="size-2.5 rounded-full bg-gray-300" /></div>
-                <div className="hidden items-center gap-1 sm:flex">
-                  {['Dashboard', 'Jobs', 'Payroll'].map((t, i) => (
-                    <span key={t} className={cx('whitespace-nowrap rounded-md px-3 py-1 text-xs', i === 0 ? 'border border-gray-200 bg-white font-medium text-gray-900' : 'text-gray-500')}>{t}</span>
-                  ))}
-                </div>
-                <div className="min-w-0 flex-1 truncate rounded-md border border-gray-200 bg-white px-3 py-1 text-left text-xs text-gray-500">app.powermatch.io/dashboard</div>
-              </div>
-              <img src={imageSrc ?? DUMMY_IMAGE} alt="The PowerMatch platform" width={2000} height={1239} className="block h-auto w-full" />
-            </div>
+            <BrowserFrame src={imageSrc ?? DUMMY_IMAGE} />
           </div>
         </div>
       </div>

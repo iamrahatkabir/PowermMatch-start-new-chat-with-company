@@ -4,6 +4,7 @@
 // and a "trusted by" logo strip.
 import { Building2, Play } from 'lucide-react'
 import { SiteButton } from './SiteButton'
+import { BrowserFrame } from './BrowserFrame'
 
 type Props = {
   /** Product screenshot; a dummy image shows until there is one */
@@ -39,7 +40,7 @@ export function HeroSpotlight({ imageSrc, clientLogos, clientsLine, onStart, onH
 
       <div className="mx-auto w-full max-w-6xl px-4 pt-16 text-center sm:px-8 sm:pt-24">
         <h1 className="mx-auto font-display text-[40px] font-semibold leading-[1.1] tracking-tight text-gray-900 sm:text-[52px] lg:text-[60px]">
-          <span className="inline-block pb-1 lg:whitespace-nowrap" style={HEADLINE_GRADIENT}>Build your own recruitment agency.</span>
+          <span className="inline-block pb-1 xl:whitespace-nowrap" style={HEADLINE_GRADIENT}>Build your own recruitment agency.</span>
           <br />
           We handle the rest.
         </h1>
@@ -50,13 +51,12 @@ export function HeroSpotlight({ imageSrc, clientLogos, clientsLine, onStart, onH
           <SiteButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
           <SiteButton size="lg" variant="secondary" onClick={onHowItWorks} className="w-full sm:w-auto"><Play size={18} /> How It Works</SiteButton>
         </div>
-        <p className="mt-5 text-sm font-medium text-gray-700">Full-time business. No recruitment experience needed.</p>
       </div>
 
       {/* product image */}
       <div className="mx-auto mt-14 w-full max-w-6xl px-4 sm:mt-20 sm:px-8">
-        <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 shadow-sm">
-          <img src={imageSrc ?? DUMMY_IMAGE} alt="The PowerMatch platform" className="block aspect-[1200/680] w-full object-cover object-top" />
+        <div className="rounded-2xl border border-gray-200 bg-white/70 p-1.5 shadow-sm sm:p-2">
+          <BrowserFrame src={imageSrc ?? DUMMY_IMAGE} />
         </div>
       </div>
 

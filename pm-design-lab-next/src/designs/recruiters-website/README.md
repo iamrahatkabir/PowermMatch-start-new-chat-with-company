@@ -12,6 +12,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/SiteButton.tsx` | Version C button: brand-yellow primary with a soft top highlight, white bordered secondary, 12px corners |
 | `site/RecruitersSite.tsx` | The page: sticky header, sections, footer, sticky mobile CTA bar |
 | `site/Hero.tsx` | Hero: light brand-yellow → white gradient, yellow `PmButton` CTAs, dotted lines + outline clouds, big centered headline, pill CTAs, product image in a browser frame (dummy `public/recruiters-website/hero-placeholder.svg`), scrolling client logo strip |
+| `site/BrowserFrame.tsx` | Screenshot in a macOS-style browser window; used by all three heroes |
 | `site/HeroSoft.tsx` | Version B hero: white with soft brand-yellow glows (top right, bottom left), centered headline, dark + outline buttons, product screenshot, then the client logo strip framed by thin guide lines with dot corners |
 | `site/sections.tsx` | Platform tour, Business model, Earnings calculator, Journey, Proof (our agency), Founder, FAQ, Final CTA, `StartButton` |
 | `site/PlatformPreview.tsx` | Clickable mini platform (Dashboard / Jobs / Workers / Payroll), used in the hero (live hours counter) and the platform tour |

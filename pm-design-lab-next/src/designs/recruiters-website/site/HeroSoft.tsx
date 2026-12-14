@@ -3,6 +3,7 @@
 // and a client logo strip framed by thin guide lines with dot corners.
 import { ArrowRight, BookOpen, Building2 } from 'lucide-react'
 import { PmButton } from '@/ds'
+import { BrowserFrame } from './BrowserFrame'
 
 type Props = {
   /** Product screenshot between the text and the logo strip */
@@ -38,14 +39,13 @@ export function HeroSoft({ imageSrc, clientLogos, clientsLine, onStart, onHowItW
           <PmButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency <ArrowRight size={18} /></PmButton>
           <PmButton size="lg" variant="secondary" onClick={onHowItWorks} className="w-full sm:w-auto"><BookOpen size={18} /> See How It Works</PmButton>
         </div>
-        <p className="mt-4 text-sm text-gray-500">Full-time business. No recruitment experience needed.</p>
       </div>
 
       {/* product image */}
       {imageSrc && (
         <div className="mx-auto mt-14 w-full max-w-6xl px-4 sm:mt-20 sm:px-8">
           <div className="rounded-2xl border border-gray-200 bg-white/70 p-1.5 shadow-xl sm:p-2">
-            <img src={imageSrc} alt="The PowerMatch platform" width={2000} height={1239} className="block h-auto w-full rounded-xl border border-gray-200" />
+            <BrowserFrame src={imageSrc} />
           </div>
         </div>
       )}

@@ -4,6 +4,9 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-14
 
+- **PowerMatch.io Website A + B + C:** browser window dots in the hero are now macOS red, yellow and green. Owner asked.
+- **PowerMatch.io Website B + C:** hero screenshot now sits in A's macOS-style browser window (dots, tabs, address bar); shared as `site/BrowserFrame.tsx`. Owner asked.
+- **PowerMatch.io Website A + B + C:** removed the small line under the hero buttons ("Full-time business. No recruitment experience needed…"). Owner asked. Also fixed C's headline getting cut off at 1024px (first line only kept on one line from 1280px).
 - **PowerMatch.io Website A:** removed the icon dock under the hero image. Owner asked.
 - **PowerMatch.io Website A:** removed the floating "New Lead" and "Your share" cards from the hero image. Owner asked.
 - **PowerMatch.io Website C:** removed the testimonial card (and its mock data); the product image is now full width. Owner asked.
