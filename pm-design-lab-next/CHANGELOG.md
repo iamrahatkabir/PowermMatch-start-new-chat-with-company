@@ -4,6 +4,8 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-14
 
+- **PowerMatch.io Website A + B + C:** Business Model bento, "Keep 20–30%" card: the worker list window now has all four corners rounded (was top only and cut off at the bottom), and the extra space at its bottom is removed. The PowerMatch part of the share bar is gray (`bg-gray-200`) instead of dark blue. Same fix on the "Income that builds" chart window: four rounded corners, no extra bottom space. Owner asked.
+- **PowerMatch.io Website A + B + C:** Business Model bento, "Paid out monthly" card: the dark "Monthly" tile is replaced by a payout timeline (September, October paid; November highlighted in yellow; December dashed as Next payout). No amounts. Owner asked for a different visual.
 - **PowerMatch.io Website A + B + C:** Business Model section redesigned as a bento grid (new `site/BusinessModelBento.tsx`): 6 coloured cards with visuals: Keep 20–30% of every hour, Leads come to you, Paid out monthly, We carry the risk, Clients pay per hour, Income that builds month by month. Start Your Agency button moved next to the title. Old flow cards removed. Owner asked (reference: bento grid screenshot).
 - **PowerMatch.io Website A + B + C:** Business Model section background white (was light yellow), thin top border to separate it from the section above. Owner asked.
 - **PowerMatch.io Website A:** Commissions tab shows the owner's Commission screenshot with demo data (`public/recruiters-website/screens/commissions.webp`). All four Platform tabs now use real screenshots. Owner asked.

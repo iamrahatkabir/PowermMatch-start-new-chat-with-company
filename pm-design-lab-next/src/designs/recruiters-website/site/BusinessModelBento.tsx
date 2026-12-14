@@ -66,8 +66,8 @@ export function BusinessModelSection({ model, workers, jobs, onStart }: Props) {
           {/* 1. Your share of every hour */}
           <Card style={BG.share} className="md:col-span-2" title={`Keep ${model.shareMin}–${model.shareMax}% of every hour`}
             text="Every hour your workers work earns your agency a share of the hourly fee. The share depends on the industry.">
-            <div className="relative ml-auto mr-auto w-full max-w-[520px] translate-y-6">
-              <div className="overflow-hidden rounded-t-xl border border-b-0 border-gray-200 bg-white shadow-xl">
+            <div className="relative ml-auto mr-auto w-full max-w-[520px]">
+              <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl">
                 <WindowDots />
                 <ul className="divide-y divide-gray-100 px-4">
                   {workers.slice(0, 3).map((w) => {
@@ -85,11 +85,11 @@ export function BusinessModelSection({ model, workers, jobs, onStart }: Props) {
                     )
                   })}
                 </ul>
-                <div className="border-t border-gray-100 px-4 pb-8 pt-3">
-                  <div className="flex h-8 overflow-hidden rounded-lg bg-marketing-deep text-xs font-semibold">
+                <div className="border-t border-gray-100 px-4 py-3">
+                  <div className="flex h-8 overflow-hidden rounded-lg bg-gray-200 text-xs font-semibold">
                     <span className="flex items-center bg-brand px-2 text-gray-900" style={{ width: `${model.shareMin}%` }}>{model.shareMin}%</span>
                     <span className="flex items-center border-l border-gray-900/20 px-1.5 text-gray-900 [background:repeating-linear-gradient(135deg,var(--color-brand)_0_6px,var(--color-brand-light)_6px_12px)]" style={{ width: `${model.shareMax - model.shareMin}%` }}>{model.shareMax}%</span>
-                    <span className="ml-auto flex min-w-0 items-center truncate px-3 font-medium text-white/70">PowerMatch</span>
+                    <span className="ml-auto flex min-w-0 items-center truncate px-3 font-medium text-gray-600">PowerMatch</span>
                   </div>
                 </div>
               </div>
@@ -117,12 +117,7 @@ export function BusinessModelSection({ model, workers, jobs, onStart }: Props) {
 
           {/* 3. Paid monthly */}
           <Card style={BG.monthly} title="Paid out monthly" text="Your commission lands every month. Follow your earnings in Commissions and Reports.">
-            <div className="flex justify-center pb-6">
-              <div className="flex flex-col items-center gap-2 rounded-2xl bg-marketing-deep px-7 py-5 text-white shadow-xl">
-                <Banknote size={32} className="text-brand" />
-                <span className="whitespace-nowrap font-display text-2xl font-semibold">Monthly</span>
-              </div>
-            </div>
+            <PayoutTimeline />
           </Card>
 
           {/* 4. PowerMatch carries the risk */}
@@ -184,15 +179,44 @@ function InvoiceRow({ icon, label, last }: { icon: ReactNode; label: string; las
   )
 }
 
+/** Monthly payouts as a timeline: past months paid, next one coming (no amounts shown) */
+function PayoutTimeline() {
+  const rows: { month: string; state: 'paid' | 'latest' | 'next' }[] = [
+    { month: 'September', state: 'paid' },
+    { month: 'October', state: 'paid' },
+    { month: 'November', state: 'latest' },
+    { month: 'December', state: 'next' },
+  ]
+  return (
+    <ol className="relative flex flex-col gap-2 pb-2">
+      <span aria-hidden className="absolute bottom-6 left-[27px] top-6 w-px bg-marketing-accent/25" />
+      {rows.map((r) => (
+        <li key={r.month}
+          className={cx('relative flex items-center gap-3 rounded-xl px-3 py-2.5',
+            r.state === 'latest' ? 'border border-gray-200 bg-white shadow-xl' : r.state === 'next' ? 'border border-dashed border-marketing-accent/40 bg-white/40' : 'border border-white/70 bg-white/60')}>
+          <span className={cx('flex size-8 shrink-0 items-center justify-center rounded-full',
+            r.state === 'latest' ? 'bg-brand text-gray-900' : r.state === 'next' ? 'border border-dashed border-marketing-accent/50 bg-white text-marketing-accent' : 'bg-success-50 text-success-700')}>
+            {r.state === 'next' ? <Clock size={15} /> : r.state === 'latest' ? <Banknote size={16} /> : <Check size={15} strokeWidth={3} />}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className={cx('truncate text-sm font-semibold', r.state === 'next' ? 'text-gray-600' : 'text-gray-900')}>{r.month}</p>
+            <p className="truncate text-xs text-gray-500">{r.state === 'next' ? 'Next payout' : 'Commission paid'}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 /** Illustration only (no DKK): active workers grow over the first year */
 function GrowthChart() {
   const curve = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
   const [hover, setHover] = useState<number | null>(null)
   const shown = hover ?? curve.length - 1
   return (
-    <div className="mx-auto w-full max-w-[520px] translate-y-6 overflow-hidden rounded-t-xl border border-b-0 border-white/40 bg-white shadow-xl">
+    <div className="mx-auto w-full max-w-[520px] overflow-hidden rounded-xl border border-white/40 bg-white shadow-xl">
       <WindowDots />
-      <div className="px-4 pb-10 pt-3">
+      <div className="px-4 pb-4 pt-3">
         <div className="mb-3 flex items-baseline justify-between gap-3">
           <p className="truncate text-sm font-semibold text-gray-700">Active workers</p>
           <p className="whitespace-nowrap text-sm font-semibold text-marketing-deep">Month {shown + 1}: {curve[shown]}</p>
