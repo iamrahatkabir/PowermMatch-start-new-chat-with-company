@@ -4,6 +4,18 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-15
 
+- **PowerMatch.io Website:** application note now says "Takes 1 minute" (was 3 minutes) everywhere. Owner asked.
+- **PowerMatch.io Website, Founder:** Watch Las's Story opens a pop-up that plays the owner's YouTube video (`founder.videoUrl` in the mock, embed link, autoplay); Esc, the X or the backdrop closes it.
+- **PowerMatch.io Website, Founder:** card background is a soft white gradient instead of yellow. Owner asked.
+- **PowerMatch.io Website, Founder:** Watch Las's Story button centered in the right half of the card (desktop). Owner asked.
+- **PowerMatch.io Website, Founder:** Watch Las's Story button placed at face height, just left of and over his face, like the owner's reference.
+- **PowerMatch.io Website, Founder:** Watch Las's Story button moved to the bottom right of the photo on desktop (was over the fade, next to his face). Owner asked.
+- **PowerMatch.io Website (all versions), Founder:** redesigned after the owner's reference in brand colors (`site/FounderSpotlight.tsx`): one card with a soft yellow glow, Meet Las, "Why Las built PowerMatch" and the quote; the owner's photo of Las fades in on the right with a Watch Las's Story button; bottom strip with Start Your Agency. Story paragraphs, LinkedIn link and navy photo frame removed.
+- **PowerMatch.io Website, Proven first:** Side by side version and its toolbar switch removed; the Stats row version is the only one. Owner asked.
+- **PowerMatch.io Website:** Proven first Stats row is the default (`RecruitersSite proofStyle` now defaults to `row`; toolbar already opened on it). Owner asked.
+- **PowerMatch.io Website (all versions):** divider lines between sections removed (after Platform, How your agency makes money, Calculator, Journey, Proven first). Owner asked.
+- **PowerMatch.io Website, Proven first (Stats row):** yellow gradient removed from the revenue column; it is a plain column like the others. Owner asked.
+- **PowerMatch.io Website (A/B/C), Proven first:** second version `ProofStacked` (owner's reference, less text): big title with the end in gray and the button on the right, revenue + 4 numbers in one row of columns with small uppercase labels (revenue column in the yellow gradient), globe and flag chips below under "Where we operate". Toolbar Proof: Side by side / Stats row (default Stats row).
 - **PowerMatch.io Website, Companies screen:** factors written with a dot (× 1.75 … × 2.10). Owner asked.
 - **PowerMatch.io Website, Companies screen:** factors now vary between × 1,75 and × 2,10 (owner: minimum 1,75, maximum 2,10); Vestkyst was 1,72.
 - **PowerMatch.io Website, Companies screen (hero + Platform):** Bagger Byg ApS (Jens Ravn) now shows factor × 1,75 instead of –. Owner asked.

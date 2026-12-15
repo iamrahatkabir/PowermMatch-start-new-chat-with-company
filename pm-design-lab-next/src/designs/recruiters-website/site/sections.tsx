@@ -1,7 +1,7 @@
 'use client'
 // Sections of the powermatch.io website. Each takes its data as props; no mock imports.
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, Quote, Server, Users, FileCheck2, BarChart3, Search, ShieldCheck, Megaphone, Play, ExternalLink } from 'lucide-react'
+import { ChevronDown, Server, Users, FileCheck2, BarChart3, Search, ShieldCheck, Megaphone } from 'lucide-react'
 import { PmButton } from '@/ds'
 import { SiteButton } from './SiteButton'
 import { cx } from '@/lib/cx'
@@ -29,7 +29,7 @@ export function StartButton({ onClick, children = 'Start Your Agency', variant =
   return <SiteButton onClick={onClick}>{children}</SiteButton>
 }
 
-function CtaRow({ onStart, tone, note = 'Short application · Takes 3 minutes' }: { onStart?: () => void; tone: Tone; note?: string }) {
+function CtaRow({ onStart, tone, note = 'Short application · Takes 1 minute' }: { onStart?: () => void; tone: Tone; note?: string }) {
   return (
     <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
       <StartButton onClick={onStart} />
@@ -82,50 +82,9 @@ export function PlatformTabs({ workers, jobs, model, onStart }: { workers: Previ
 // Proven first: see ProofGlobe.tsx
 export { Proof } from './ProofGlobe'
 
-/* ---------- Founder ---------- */
+/* ---------- Founder: see FounderSpotlight.tsx ---------- */
 
-export function FounderSection({ founder, photoSrc, videoSrc, onStart }: { founder: Founder; photoSrc?: string; videoSrc?: string; onStart?: () => void }) {
-  const [playing, setPlaying] = useState(false)
-  return (
-    <section id="founder" className="bg-brand-bg py-20 sm:py-28">
-      <div className={cx(container, 'grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]')}>
-        <div className="relative mx-auto w-full max-w-sm">
-          <div className="aspect-[4/5] overflow-hidden rounded-2xl border border-gray-200 bg-marketing-deep">
-            {playing && videoSrc ? <video src={videoSrc} poster={photoSrc} controls autoPlay className="size-full object-cover" /> : (
-              <button type="button" onClick={() => setPlaying(true)} aria-label={`Watch ${founder.name}'s story`} className="group relative block size-full text-left">
-                {photoSrc ? <img src={photoSrc} alt={founder.name} className="size-full object-cover" /> : (
-                  <span className="flex size-full flex-col items-center justify-center gap-3 text-white/60">
-                    <span className="flex size-24 items-center justify-center rounded-full bg-white/10 font-display text-4xl font-semibold text-white">{founder.name[0]}</span>
-                    <span className="text-sm">Photo or video of {founder.name}</span>
-                  </span>
-                )}
-                <span className="absolute left-4 top-4 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-brand px-3 py-1.5 text-sm font-semibold text-gray-900 group-hover:bg-brand-dark">
-                  <Play size={14} className="fill-current" />Watch {founder.name}&apos;s Story
-                </span>
-              </button>
-            )}
-          </div>
-          <div className="absolute -bottom-4 left-4 right-4 rounded-xl border border-gray-200 bg-white p-4">
-            <p className="truncate text-base font-semibold text-gray-900">{founder.name}</p>
-            <p className="truncate text-sm text-gray-500">{founder.role}</p>
-          </div>
-        </div>
-        <div>
-          <p className="mb-3 text-sm font-semibold text-marketing-accent">From the Founder</p>
-          <Quote size={36} className="text-marketing-deep/20" />
-          <blockquote className="mt-3 font-display text-2xl font-semibold leading-snug text-marketing-deep sm:text-3xl">{founder.quote}</blockquote>
-          <div className="mt-6 flex flex-col gap-3 text-base text-gray-700">{founder.story.map((p) => <p key={p}>{p}</p>)}</div>
-          {founder.linkedinUrl && (
-            <a href={founder.linkedinUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-marketing-accent hover:text-marketing-deep">
-              Follow {founder.name} on LinkedIn <ExternalLink size={14} />
-            </a>
-          )}
-          <CtaRow tone="light" onStart={onStart} note={`Build your agency with ${founder.name}'s team`} />
-        </div>
-      </div>
-    </section>
-  )
-}
+export { FounderSection } from './FounderSpotlight'
 
 /* ---------- FAQ ---------- */
 

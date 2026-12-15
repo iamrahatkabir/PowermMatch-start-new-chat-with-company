@@ -31,7 +31,7 @@ export function CalculatorBrand({ model, onStart }: Props) {
   const sliderFill = `${((workers - 1) / (MAX_WORKERS - 1)) * 100}%`
 
   return (
-    <section id="calculator" className="relative overflow-hidden border-t border-gray-200 bg-white py-20 sm:py-28">
+    <section id="calculator" className="relative overflow-hidden bg-white py-20 sm:py-28">
       <div aria-hidden className="pointer-events-none absolute inset-0 [background:radial-gradient(60%_70%_at_85%_40%,var(--color-brand-light)_0%,transparent_70%)]" />
       <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-2">
         <div>

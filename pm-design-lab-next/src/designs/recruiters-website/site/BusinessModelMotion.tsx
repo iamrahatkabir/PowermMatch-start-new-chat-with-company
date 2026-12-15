@@ -41,7 +41,7 @@ const prog = (t: number, a: number, b: number) => 1 - Math.pow(1 - clamp((t - a)
 
 export function BusinessModelMotion({ model, workers, jobs, onStart }: Props) {
   return (
-    <section id="model" className="border-t border-gray-200 bg-white py-20 sm:py-28">
+    <section id="model" className="bg-white py-20 sm:py-28">
       <style>{KEYFRAMES}</style>
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <div className="mb-10 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">

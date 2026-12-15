@@ -152,7 +152,6 @@ export function PlatformTour({ onStart }: Props) {
           </div>
         </div>
       </div>
-      <div className="border-t border-gray-200" />
     </section>
   )
 }

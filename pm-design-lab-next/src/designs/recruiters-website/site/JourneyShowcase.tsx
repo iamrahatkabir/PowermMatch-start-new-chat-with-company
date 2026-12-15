@@ -112,7 +112,7 @@ export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
   }
 
   return (
-    <section id="journey" ref={ref} className="border-t border-gray-200 bg-white">
+    <section id="journey" ref={ref} className="bg-white">
       <style>{KEYFRAMES}</style>
       <div ref={trackRef} className="relative" style={pinned ? { height: `${steps.length * 100}vh` } : undefined}>
         <div className="py-20 sm:py-28 lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:items-center lg:py-0">

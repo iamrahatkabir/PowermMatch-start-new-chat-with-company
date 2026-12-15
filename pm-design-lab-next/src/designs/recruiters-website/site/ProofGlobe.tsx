@@ -1,5 +1,5 @@
 'use client'
-// "Proven first" section (all versions): short title, the key numbers, and a globe showing where PowerMatch operates.
+// "Proven first" section (all versions): big title and button, revenue and the key numbers in one row, and below them a globe of where PowerMatch operates.
 // The globe turns slowly on its own once on screen; drag it left or right to spin it. Countries we operate in are yellow,
 // and their flags pop up on the globe while they face the viewer. Below it the same countries as flag chips.
 // Map: d3-geo orthographic + world-atlas 110m. Reduced motion: no auto-turn (dragging still works).
@@ -36,51 +36,54 @@ const COUNTRIES = (feature(topo, topo.objects.countries) as FeatureCollection<Ge
 const SPHERE = { type: 'Sphere' } as const
 const GRATICULE = geoGraticule10()
 
-/** Brand-yellow glow for the big revenue number */
-const HEADLINE_BG = [
-  'radial-gradient(70% 120% at 100% 0%, var(--color-brand) 0%, transparent 70%)',
-  'radial-gradient(60% 120% at 0% 100%, color-mix(in srgb, var(--color-brand) 55%, white) 0%, transparent 75%)',
-  'linear-gradient(120deg, var(--color-brand-bg) 0%, color-mix(in srgb, var(--color-brand) 35%, white) 100%)',
-].join(', ')
-
 type Props = { stats: SiteStat[]; markets: string[]; /** Big headline number above the stats, e.g. total revenue */ headline?: SiteStat; onStart?: () => void }
 
+/** Title and button on one line, the numbers in one row of columns, the globe underneath. */
 export function Proof({ stats, markets, headline, onStart }: Props) {
+  const all = headline ? [headline, ...stats] : stats
   return (
-    <section id="proof" className="overflow-hidden border-t border-gray-200 bg-white py-20 sm:py-28">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-        <div>
-          <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">We built it for our own agency first</h2>
-          <p className="mt-4 max-w-md text-lg text-gray-600">Proven on our own agency, now open to yours.</p>
-          {headline && (
-            <div className="relative mt-10 overflow-hidden rounded-2xl border border-brand px-5 py-4" style={{ background: HEADLINE_BG }}>
-              <p className="relative truncate font-display text-4xl font-semibold tabular-nums text-gray-900 sm:text-5xl">{headline.value}</p>
-              <p className="relative mt-1 truncate text-sm text-gray-700">{headline.label}</p>
-            </div>
-          )}
-          <dl className={cx('grid grid-cols-2 gap-x-6 gap-y-8', headline ? 'mt-8' : 'mt-10')}>
-            {stats.map((s) => (
-              <div key={s.label} className="min-w-0 border-l-2 border-brand pl-4">
-                <dd className="truncate font-display text-3xl font-semibold tabular-nums text-gray-900 sm:text-4xl">{s.value}</dd>
-                <dt className="mt-1 truncate text-sm text-gray-600">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-          <SiteButton onClick={onStart} className="mt-10">Start Your Agency</SiteButton>
+    <section id="proof" className="overflow-hidden bg-white py-20 sm:py-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl xl:text-[56px]">We built it for our <span className="text-gray-400">own agency first</span></h2>
+            <p className="mt-4 text-lg text-gray-600">Proven on our own agency, now open to yours.</p>
+          </div>
+          <SiteButton onClick={onStart} className="w-full shrink-0 sm:w-auto">Start Your Agency</SiteButton>
         </div>
 
-        <div className="min-w-0">
-          <Globe markets={markets} />
-          <ul className="mt-6 flex flex-wrap justify-center gap-2">
-            {markets.map((m) => (
-              <li key={m} className="flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1 pl-1 pr-3 text-sm text-gray-700">
-                {MARKETS[m] ? <FlagDot>{MARKETS[m].flag}</FlagDot> : <span className="size-5 rounded-full bg-gray-100" />}{m}
-              </li>
-            ))}
-          </ul>
+        <dl className={cx('mt-14 grid grid-cols-2 border-t border-gray-200', all.length === 5 ? 'lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]' : 'lg:grid-cols-4')}>
+          {all.map((s, i) => {
+            const lead = !!headline && i === 0
+            return (
+              <div key={s.label}
+                className={cx('flex min-w-0 flex-col px-4 pb-6 pt-5 sm:px-5 lg:min-h-[176px]', i > 0 && 'lg:border-l lg:border-gray-200', lead && 'col-span-2 lg:col-span-1', 'border-b border-gray-100 lg:border-b-0')}>
+                <dt className="text-xs font-semibold uppercase leading-4 tracking-[0.08em] text-gray-500">{s.label}</dt>
+                <dd className="mt-3 truncate font-display text-3xl font-semibold tabular-nums text-gray-900 sm:text-4xl xl:text-5xl">{s.value}</dd>
+              </div>
+            )
+          })}
+        </dl>
+
+        <div className="mt-16 sm:mt-20">
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.08em] text-gray-500">Where we operate</p>
+          <div className="mx-auto mt-6 max-w-[560px]"><Globe markets={markets} /></div>
+          <MarketChips markets={markets} />
         </div>
       </div>
     </section>
+  )
+}
+
+function MarketChips({ markets }: { markets: string[] }) {
+  return (
+    <ul className="mt-6 flex flex-wrap justify-center gap-2">
+      {markets.map((m) => (
+        <li key={m} className="flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-white py-1 pl-1 pr-3 text-sm text-gray-700">
+          {MARKETS[m] ? <FlagDot>{MARKETS[m].flag}</FlagDot> : <span className="size-5 rounded-full bg-gray-100" />}{m}
+        </li>
+      ))}
+    </ul>
   )
 }
 
