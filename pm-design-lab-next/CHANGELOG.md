@@ -4,6 +4,12 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-15
 
+- **PowerMatch.io Website, Proven first:** Canada added to the markets (globe, flag, chips); US flag moved below its dot so it doesn't overlap Canada. Owner asked.
+- **PowerMatch.io Website (A), Platform section:** scroll progress line on the active tab is the default brand yellow (was the darker brand-deep). Owner asked.
+- **PowerMatch.io Website, Proven first:** Ireland and Australia added to the markets (globe, flags, chips). Owner asked.
+- **PowerMatch.io Website, Proven first:** revenue card now has a brand-yellow gradient background and yellow border so it stands out. Owner asked.
+- **PowerMatch.io Website, Proven first:** revenue added as a big number above the stats: "650M+ DKK Revenue" (owner checked with Las: USD 100 million, converted at about 6.5 DKK per USD; mock `proofRevenue`). Norway added to the markets (globe, flag, chips). Owner asked.
+- **PowerMatch.io Website (all versions), Proven first:** redesigned on white, less text: title, one line, the 4 numbers, button; the milestone timeline and the navy background are gone. New globe on the right (`site/ProofGlobe.tsx`, packages d3-geo, topojson-client, world-atlas): turns slowly once on screen, drag left/right to spin, Denmark, Sweden, Germany, UK and US in brand yellow with flags that pop up as they come into view, plus flag chips below. Owner asked.
 - **PowerMatch.io Website, journey Grow and Scale:** chart line is the default brand yellow (was dark). Owner asked.
 - **PowerMatch.io Website, journey section:** blue tint behind the visuals brought back (owner asked); yellows stay the default brand yellow. Money section cards unchanged.
 - **PowerMatch.io Website, journey section:** all yellows are the default brand yellow (no darker brand-deep): progress line, active icon border, chart, ring, highlights. Blue tint removed from the visual's background (now white to soft yellow). Owner asked.

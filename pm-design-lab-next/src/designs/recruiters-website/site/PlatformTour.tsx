@@ -141,7 +141,7 @@ export function PlatformTour({ workers, jobs, conversations, model, agencyName =
                       <span className={cx('flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors lg:size-auto lg:bg-transparent', active ? 'bg-brand text-gray-900 lg:text-brand-text' : 'bg-gray-100 text-gray-600 lg:text-gray-500')}><Icon size={16} /></span>
                       {TOUR[key].label}
                       {/* progress through this tab while scrolling (desktop) */}
-                      {active && <span aria-hidden="true" className="absolute inset-y-0 right-[-1px] hidden w-0.5 bg-brand-deep lg:block" style={{ transform: `scaleY(${Math.max(stepProgress, 0.04)})`, transformOrigin: 'top' }} />}
+                      {active && <span aria-hidden="true" className="absolute inset-y-0 right-[-1px] hidden w-0.5 bg-brand lg:block" style={{ transform: `scaleY(${Math.max(stepProgress, 0.04)})`, transformOrigin: 'top' }} />}
                     </button>
                   )
                 })}

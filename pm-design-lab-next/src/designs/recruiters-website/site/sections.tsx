@@ -1,11 +1,11 @@
 'use client'
 // Sections of the powermatch.io website. Each takes its data as props; no mock imports.
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, Quote, Server, Users, FileCheck2, BarChart3, Search, ShieldCheck, Megaphone, Play, Globe2, ExternalLink } from 'lucide-react'
+import { ChevronDown, Quote, Server, Users, FileCheck2, BarChart3, Search, ShieldCheck, Megaphone, Play, ExternalLink } from 'lucide-react'
 import { PmButton } from '@/ds'
 import { SiteButton } from './SiteButton'
 import { cx } from '@/lib/cx'
-import type { BusinessModel, Faq, Founder, PreviewJob, PreviewWorker, ProofMilestone, SiteStat } from './types'
+import type { BusinessModel, Faq, Founder, PreviewJob, PreviewWorker, SiteStat } from './types'
 import { PlatformPreview, PREVIEW_TABS, type PreviewTab } from './PlatformPreview'
 
 const container = 'mx-auto w-full max-w-6xl px-4 sm:px-8'
@@ -79,38 +79,8 @@ export function PlatformTabs({ workers, jobs, model, onStart }: { workers: Previ
 
 /* ---------- Proof: the PowerMatch agency ---------- */
 
-export function Proof({ stats, milestones, markets, onStart }: { stats: SiteStat[]; milestones: ProofMilestone[]; markets: string[]; onStart?: () => void }) {
-  return (
-    <section id="proof" className="bg-marketing py-20 text-white sm:py-28">
-      <div className={container}>
-        <SectionTitle tone="dark" eyebrow="Proven First" title="We built it for our own agency first" text="PowerMatch is not a theory. Before opening the platform, we used it to grow our own agency, and we share its numbers openly." />
-        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.label} className="min-w-0 rounded-2xl border border-white/10 bg-white/5 p-5">
-              <dd className="truncate font-display text-3xl font-semibold text-brand sm:text-4xl">{s.value}</dd>
-              <dt className="mt-2 text-sm text-white/70">{s.label}</dt>
-            </div>
-          ))}
-        </dl>
-        <ol className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-4">
-          {milestones.map((m, i) => (
-            <li key={m.label} className="relative border-t-2 border-white/15 pt-5">
-              <span className={cx('absolute -top-[7px] left-0 size-3 rounded-full', i === milestones.length - 1 ? 'bg-brand' : 'bg-white/60')} />
-              <p className="text-sm font-semibold text-brand">{m.label}</p>
-              <p className="mt-1 text-base font-semibold">{m.title}</p>
-              <p className="mt-1 text-sm text-white/70">{m.text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-12 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-5">
-          <span className="flex items-center gap-2 text-sm font-semibold text-white"><Globe2 size={18} className="shrink-0 text-brand" />Build your agency in</span>
-          {markets.map((m) => <span key={m} className="whitespace-nowrap rounded-full border border-white/15 px-3 py-1 text-sm text-white/85">{m}</span>)}
-        </div>
-        <CtaRow tone="dark" onStart={onStart} />
-      </div>
-    </section>
-  )
-}
+// Proven first: see ProofGlobe.tsx
+export { Proof } from './ProofGlobe'
 
 /* ---------- Founder ---------- */
 

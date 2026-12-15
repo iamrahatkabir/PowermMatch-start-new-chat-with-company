@@ -114,7 +114,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
         <BusinessModelMotion model={model} workers={workers} jobs={jobs} onStart={start} />
         <CalculatorBrand model={model} onStart={start} />
         <JourneyShowcase steps={content.journey} jobs={jobs} workers={workers} onStart={start} />
-        <Proof stats={content.proofStats} milestones={content.proofMilestones} markets={content.markets} onStart={start} />
+        <Proof stats={content.proofStats} headline={content.proofRevenue} markets={content.markets} onStart={start} />
         <FounderSection founder={content.founder} photoSrc={founderPhotoSrc} videoSrc={founderVideoSrc} onStart={start} />
         <FaqSection faqs={content.faqs} onStart={start} />
         <FinalCta onStart={start} />

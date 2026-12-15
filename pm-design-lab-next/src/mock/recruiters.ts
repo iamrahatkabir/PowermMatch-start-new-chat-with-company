@@ -46,6 +46,9 @@ export const recruitersSite: RecruitersSiteContent = {
     },
   ],
 
+  /** Owner + Las, 15.12.2026: USD 100 million revenue, shown in DKK (rate about 6.5 DKK per USD) */
+  proofRevenue: { value: '650M+ DKK', label: 'Revenue' },
+
   proofStats: [
     { value: '1,200+', label: 'Workers placed' },
     { value: '850', label: 'Client companies' },
@@ -114,5 +117,5 @@ export const recruitersSite: RecruitersSiteContent = {
     { topic: 'Getting Started', question: 'Is this a franchise or a course?', answer: 'Neither. Your agency is yours: your clients, your workers, your decisions. PowerMatch is the platform and the team behind you.' },
     { topic: 'Getting Started', question: 'Why is there an application?', answer: 'Running an agency is real work and not right for everyone. The application and call help us both see if it is a good fit before you start.' },
   ],
-  markets: ['Denmark', 'Sweden', 'Germany', 'United Kingdom', 'United States'],
+  markets: ['Denmark', 'Norway', 'Sweden', 'Germany', 'United Kingdom', 'Ireland', 'Canada', 'United States', 'Australia'],
 }

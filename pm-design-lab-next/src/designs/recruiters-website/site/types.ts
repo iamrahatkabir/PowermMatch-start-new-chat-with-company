@@ -72,6 +72,8 @@ export type RecruitersSiteContent = {
   clientLogos: string[]
   clientsLine: string
   journey: JourneyStep[]
+  /** Big number above the Proven first stats (total revenue) */
+  proofRevenue?: SiteStat
   proofStats: SiteStat[]
   proofMilestones: ProofMilestone[]
   founder: Founder
