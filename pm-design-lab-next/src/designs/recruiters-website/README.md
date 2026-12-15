@@ -18,12 +18,14 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/TrustpilotBadge.tsx` | Trustpilot rating under the hero buttons (all versions); data `trustRating` {score, reviews, url} |
 | `site/BrowserFrame.tsx` | Screenshot in a macOS-style browser window; used by all three heroes |
 | `site/HeroSoft.tsx` | Version B hero: white with soft brand-yellow glows (top right, bottom left), centered headline, dark + outline buttons, product screenshot, then the client logo strip framed by thin guide lines with dot corners |
-| `site/sections.tsx` | Platform tour, Business model, Journey, Proof (our agency), Founder, FAQ, Final CTA, `StartButton` |
+| `site/sections.tsx` | Platform tour (B, C), Business model re-export, Proof (our agency), Founder, FAQ, Final CTA, `StartButton` |
 | `site/CalculatorBrand.tsx` | Earnings Estimate (white, yellow accents). Props: `model`, `onStart` |
-| `site/JourneyScroll.tsx` | Your Journey as a scroll walkthrough (`journeyStyle="scroll"`; `steps` uses `Journey` in sections.tsx). Desktop pins, 1 screen per step; below lg a stacked timeline. Props: `steps`, `onStart` |
-| `parts/JourneySwitch.tsx` | Lab toolbar buttons "Journey: Steps" / "Journey: Scroll" (prototype only, used in A/B/C) |
 | `site/PlatformPreview.tsx` | Clickable mini platform (Dashboard / Jobs / Workers / Payroll), used in the hero (live hours counter) and the platform tour |
-| `site/BusinessModelBento.tsx` | Business Model section as a bento grid (all versions); props `model`, `workers`, `jobs`, `onStart` |
+| `site/smoothScroll.ts` | Smooth page scrolling (Lenis): `useSmoothScroll()` in RecruitersSite, `scrollToY` / `scrollToId` for every programmatic scroll |
+| `site/JourneyShowcase.tsx` | Your Journey (all versions): step list + interactive scenes (cursor, count-ups, drag, hover chart, mouse tilt), auto-advances. Props: `steps`, `jobs`, `workers`, `onStart` |
+| `site/BusinessModelMotion.tsx` | How your agency makes money (all versions): bento grid, every card loops a short scene while on screen. Card shell (`BG`, `Card`, `WindowDots`) in `site/bentoCard.tsx` |
+| `site/PlatformScenes.tsx` | Platform section, motion version (`platformMotion`, A only): the 4 screenshots rebuilt 1:1 in HTML (1000×620 canvas scaled to the frame) and animated: new company lands, candidate replies and you answer, contracts get signed, commission counts up. Flat fee, "% of the margin", CVR and address left out, soft panel background. Clock in `site/useLoop.ts` (shared with BusinessModelMotion) |
+| `parts/PlatformSwitch.tsx` | Lab toolbar buttons "Platform: Static" / "Platform: Motion" (prototype only, A) |
 | `site/logic.ts` | DKK formatting, `monthlyEarnings`, `monthlyHours`, `growthCurve` |
 | `site/types.ts` | Data shapes |
 | `parts/StartFormPlaceholder.tsx` | Prototype only: modal standing in for the qualification form |
@@ -40,6 +42,8 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 
 ## Rules from Las (14.12.2026)
 
+- Buttons (owner, 15.12.2026): the big hero button size (`SiteButton size="lg"`) is only used in the hero. Every other section uses the header-size `SiteButton`.
+
 - Commission is paid out **monthly**; recruiters see their earnings in Reports and Commissions (owner, 14.12.2026). Never say weekly.
 - Recruiter keeps 20–30% of the fee per worked hour, depending on the industry. Las: don't show the exact logic. Owner set the calculator formula on 14.12.2026: workers × 200 DKK/h × 8 h × 25 days × 30%; the formula itself is not shown on the site.
 - Full time, not a side hustle. Our recruiters earn 60.000–110.000 DKK a month.
@@ -53,7 +57,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 - Hero inspired by the owner's reference (light, airy, centered). Header is see-through over the hero and turns white on scroll. Marquee and float animations stop with reduced motion.
 - Calculator: active workers 1–30 (default 10, presets 5/10/20/30) → estimated month and year (`estimateMonthly`), plus a bar comparing it with our team's 60k–110k.
 - Business model: flow (client → PowerMatch → your agency), 20–30% share bar, active-workers growth chart (illustration, no DKK).
-- Journey: 5 steps, click or Previous/Next; "What you do" vs "What PowerMatch does" (incl. leads).
+- Journey: 5 steps on the left, an interactive scene per step on the right (JourneyShowcase), auto-advances.
 - Founder: "Watch Las's Story" plays `founderVideoSrc`; LinkedIn link if set.
 - FAQ by topic (Experience, Risk & Cost, Earnings, Operations, Getting Started).
 - CTA after every section, in the header and as a sticky bar on mobile.

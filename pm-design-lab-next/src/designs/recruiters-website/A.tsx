@@ -4,15 +4,15 @@ import { useState } from 'react'
 import { recruitersSite } from '@/mock'
 import { RecruitersSite } from './site/RecruitersSite'
 import { StartFormPlaceholder } from './parts/StartFormPlaceholder'
-import { JourneySwitch, type JourneyStyle } from './parts/JourneySwitch'
+import { PlatformSwitch, type PlatformLook } from './parts/PlatformSwitch'
 
 export default function VariantA() {
   const [formOpen, setFormOpen] = useState(false)
-  const [journey, setJourney] = useState<JourneyStyle>('scroll')
+  const [platform, setPlatform] = useState<PlatformLook>('motion')
   return (
     <>
-      <JourneySwitch value={journey} onChange={setJourney} />
-      <RecruitersSite content={recruitersSite} journeyStyle={journey} platformStyle="scroll" onStartAgency={() => setFormOpen(true)} />
+      <PlatformSwitch value={platform} onChange={setPlatform} />
+      <RecruitersSite content={recruitersSite} platformStyle="scroll" platformMotion={platform === 'motion'} onStartAgency={() => setFormOpen(true)} />
       {formOpen && <StartFormPlaceholder onClose={() => setFormOpen(false)} />}
     </>
   )

@@ -1,0 +1,40 @@
+'use client'
+// Smooth (eased, momentum) page scrolling for the powermatch.io site, using Lenis.
+// The page still scrolls natively underneath, so sticky sections and scroll listeners keep working.
+// Off for people who ask the OS for reduced motion.
+import { useEffect } from 'react'
+import Lenis from 'lenis'
+
+let lenis: Lenis | null = null
+
+/** Turns smooth scrolling on while the site is mounted */
+export function useSmoothScroll(): void {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const instance = new Lenis({ duration: 1.1, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true })
+    lenis = instance
+    let frame = requestAnimationFrame(function raf(time) {
+      instance.raf(time)
+      frame = requestAnimationFrame(raf)
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      instance.destroy()
+      if (lenis === instance) lenis = null
+    }
+  }, [])
+}
+
+/** Smoothly scroll the page to a y position */
+export function scrollToY(top: number): void {
+  if (lenis) lenis.scrollTo(top)
+  else window.scrollTo({ top, behavior: 'smooth' })
+}
+
+/** Smoothly scroll to the element with this id (its top under the header) */
+export function scrollToId(id: string): void {
+  const el = document.getElementById(id)
+  if (!el) return
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+  scrollToY(el.getBoundingClientRect().top + window.scrollY - margin)
+}

@@ -16,7 +16,7 @@ const VARIANTS = {
 
 const SIZES = {
   md: 'h-10 gap-2 rounded-[10px] px-4 text-sm',
-  lg: 'h-14 gap-2.5 rounded-xl px-7 text-base',
+  lg: 'h-12 gap-2 rounded-xl px-6 text-base',
 }
 
 export function SiteButton({ variant = 'primary', size = 'md', className, children, type = 'button', ...rest }: Props) {

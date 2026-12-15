@@ -1,12 +1,12 @@
 'use client'
-// Lab toolbar buttons to compare the two Your Journey styles (prototype only).
+// Lab toolbar buttons to compare the two Platform section versions in version A (prototype only).
 import { TOOLBAR_BUTTON, ToolbarActions } from '@/lab/ToolbarSlot'
 
-export type JourneyStyle = 'steps' | 'scroll'
+export type PlatformLook = 'static' | 'motion'
 
-const OPTIONS: [JourneyStyle, string][] = [['steps', 'Journey: Steps'], ['scroll', 'Journey: Scroll']]
+const OPTIONS: [PlatformLook, string][] = [['static', 'Platform: Static'], ['motion', 'Platform: Motion']]
 
-export function JourneySwitch({ value, onChange }: { value: JourneyStyle; onChange: (v: JourneyStyle) => void }) {
+export function PlatformSwitch({ value, onChange }: { value: PlatformLook; onChange: (v: PlatformLook) => void }) {
   return (
     <ToolbarActions>
       {OPTIONS.map(([k, label]) => (

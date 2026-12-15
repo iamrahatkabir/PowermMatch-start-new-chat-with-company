@@ -10,7 +10,9 @@ import type { BusinessModel, PreviewConversation, PreviewJob, PreviewWorker } fr
 import { AgencyPreview, AGENCY_TABS, type AgencyTab } from './AgencyPreview'
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
+import { PlatformScene } from './PlatformScenes'
 import { FRAME_WIDTH } from './frame'
+import { scrollToY } from './smoothScroll'
 
 const TOUR: Record<AgencyTab, { label: string; title: string; text: string }> = {
   sales: {
@@ -51,6 +53,13 @@ const PANEL_BG = [
   'linear-gradient(160deg, var(--color-brand-light) 0%, var(--color-brand) 55%, var(--color-brand-dark) 100%)',
 ].join(', ')
 
+/** Second version: softer panel, mostly white with a light yellow glow (same family as the Your Journey visuals) */
+const PANEL_BG_SOFT = [
+  'radial-gradient(55% 50% at 90% 95%, color-mix(in srgb, var(--color-brand) 50%, white) 0%, transparent 100%)',
+  'radial-gradient(55% 50% at 10% 5%, color-mix(in srgb, var(--color-marketing-accent) 12%, white) 0%, transparent 100%)',
+  'linear-gradient(180deg, #F8FAFF 0%, #FFFDF0 100%)',
+].join(', ')
+
 type Props = {
   workers: PreviewWorker[]
   jobs: PreviewJob[]
@@ -59,10 +68,12 @@ type Props = {
   agencyName?: string
   /** Real product screenshots per tab (2000 × 1239); a tab without one shows the mini platform */
   screens?: Partial<Record<AgencyTab, string>>
+  /** Second version: softer panel background and smart-zoom motion on the screenshots */
+  motion?: boolean
   onStart?: () => void
 }
 
-export function PlatformTour({ workers, jobs, conversations, model, agencyName = 'Nordic Trade Staffing', screens = DEFAULT_SCREENS, onStart }: Props) {
+export function PlatformTour({ workers, jobs, conversations, model, agencyName = 'Nordic Trade Staffing', screens = DEFAULT_SCREENS, motion, onStart }: Props) {
   const steps = AGENCY_TABS
   const [index, setIndex] = useState(0)
   /** 0–1 progress through the current tab, for the line on the active tab */
@@ -102,7 +113,7 @@ export function PlatformTour({ workers, jobs, conversations, model, agencyName =
     if (!el || !pinned.current) { setIndex(i); return }
     const travel = el.offsetHeight - (window.innerHeight - HEADER)
     const top = el.getBoundingClientRect().top + window.scrollY - HEADER
-    window.scrollTo({ top: top + (travel * i) / steps.length + 2, behavior: 'smooth' })
+    scrollToY(top + (travel * i) / steps.length + 2)
   }
 
   const tab = steps[index].key
@@ -152,9 +163,13 @@ export function PlatformTour({ workers, jobs, conversations, model, agencyName =
             </div>
 
             {/* full-height brand panel with the live mini platform */}
-            <div className="flex min-w-0 items-center justify-center px-4 py-10 sm:px-8 lg:px-10 lg:py-12" style={{ background: PANEL_BG }}>
-              <div className={cx('w-full rounded-2xl border border-white/80 bg-white/40 p-1.5 shadow-xl backdrop-blur-sm sm:p-2', screens[tab] ? 'max-w-[760px]' : 'max-w-[640px]')}>
-                {screens[tab]
+            <div className="flex min-w-0 items-center justify-center px-4 py-10 sm:px-8 lg:px-10 lg:py-12" style={{ background: motion ? PANEL_BG_SOFT : PANEL_BG }}>
+              <div className={cx('w-full rounded-2xl border border-white/80 bg-white/40 p-1.5 shadow-xl backdrop-blur-sm sm:p-2', screens[tab] || motion ? 'max-w-[760px]' : 'max-w-[640px]')}>
+                {motion
+                  ? <BrowserFrame key={tab} src="" url={`app.powermatch.io/${tab}`} tabs={[info.label]} compact className="pm-tour-in shadow-sm">
+                      <PlatformScene tab={tab} />
+                    </BrowserFrame>
+                  : screens[tab]
                   ? <BrowserFrame key={tab} src={screens[tab]} alt={`PowerMatch ${info.label}`} url={`app.powermatch.io/${tab}`} tabs={[info.label]} compact className="pm-tour-in shadow-sm" />
                   : <AgencyPreview agencyName={agencyName} jobs={jobs} workers={workers} conversations={conversations} model={model} tab={tab} onTab={(t) => select(steps.findIndex((s) => s.key === t))} />}
               </div>

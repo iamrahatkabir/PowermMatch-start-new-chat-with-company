@@ -1,11 +1,11 @@
 'use client'
 // Sections of the powermatch.io website. Each takes its data as props; no mock imports.
 import { useState, type ReactNode } from 'react'
-import { Check, ChevronDown, Quote, Server, Users, FileCheck2, BarChart3, Handshake, Search, ShieldCheck, Megaphone, Play, Globe2, ExternalLink } from 'lucide-react'
+import { ChevronDown, Quote, Server, Users, FileCheck2, BarChart3, Search, ShieldCheck, Megaphone, Play, Globe2, ExternalLink } from 'lucide-react'
 import { PmButton } from '@/ds'
 import { SiteButton } from './SiteButton'
 import { cx } from '@/lib/cx'
-import type { BusinessModel, Faq, Founder, JourneyStep, PreviewJob, PreviewWorker, ProofMilestone, SiteStat } from './types'
+import type { BusinessModel, Faq, Founder, PreviewJob, PreviewWorker, ProofMilestone, SiteStat } from './types'
 import { PlatformPreview, PREVIEW_TABS, type PreviewTab } from './PlatformPreview'
 
 const container = 'mx-auto w-full max-w-6xl px-4 sm:px-8'
@@ -74,68 +74,6 @@ export function PlatformTabs({ workers, jobs, model, onStart }: { workers: Previ
         <CtaRow tone="dark" onStart={onStart} />
       </div>
     </section>
-  )
-}
-
-/* ---------- Business model: bento grid, see BusinessModelBento.tsx ---------- */
-
-export { BusinessModelSection } from './BusinessModelBento'
-
-/* ---------- Journey ---------- */
-
-export function Journey({ steps, onStart }: { steps: JourneyStep[]; onStart?: () => void }) {
-  const [active, setActive] = useState(0)
-  const step = steps[active]
-  return (
-    <section id="journey" className="bg-gray-50 py-20 sm:py-28">
-      <div className={container}>
-        <SectionTitle eyebrow="Your Journey" title="From first application to your own agency" text="A clear path, with the platform and our team next to you at every step." />
-
-        <ol className="relative grid grid-cols-1 gap-2 md:grid-cols-5 md:gap-3">
-          <span aria-hidden className="absolute left-0 right-0 top-6 hidden h-px bg-gray-300 md:block" />
-          {steps.map((s, i) => (
-            <li key={s.title} className="relative">
-              <button type="button" onClick={() => setActive(i)} className="flex w-full items-center gap-3 rounded-xl p-2 text-left md:flex-col md:items-start md:p-0">
-                <span className={cx('relative flex size-12 shrink-0 items-center justify-center rounded-full border-2 font-display text-base font-semibold transition-colors',
-                  i === active ? 'border-marketing-deep bg-marketing-deep text-white' : i < active ? 'border-marketing-deep bg-white text-marketing-deep' : 'border-gray-300 bg-white text-gray-500')}>
-                  {i < active ? <Check size={20} /> : i + 1}
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs font-semibold text-marketing-accent">{s.phase}</span>
-                  <span className={cx('block text-base font-semibold', i === active ? 'text-gray-900' : 'text-gray-600')}>{s.title}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-gray-200 bg-white p-5 sm:p-8 lg:grid-cols-[1fr_1fr_1fr]">
-          <div>
-            <p className="text-sm font-semibold text-marketing-accent">Step {active + 1} · {step.phase}</p>
-            <p className="mt-1 font-display text-2xl font-semibold text-marketing-deep">{step.title}</p>
-            <p className="mt-3 text-base text-gray-600">{step.text}</p>
-          </div>
-          <ResponsibilityList title="What you do" icon={Handshake} items={step.you} />
-          <ResponsibilityList title="What PowerMatch does" icon={Server} items={step.platform} highlight />
-        </div>
-        <div className="mt-4 flex justify-end gap-2">
-          <PmButton variant="secondary" disabled={active === 0} onClick={() => setActive((a) => a - 1)}>Previous</PmButton>
-          <PmButton variant="secondary" disabled={active === steps.length - 1} onClick={() => setActive((a) => a + 1)}>Next Step</PmButton>
-        </div>
-        <CtaRow tone="light" onStart={onStart} note="Step 1 starts here" />
-      </div>
-    </section>
-  )
-}
-
-function ResponsibilityList({ title, icon: Icon, items, highlight }: { title: string; icon: typeof Server; items: string[]; highlight?: boolean }) {
-  return (
-    <div className={cx('rounded-xl border p-5', highlight ? 'border-brand bg-brand-bg' : 'border-gray-200 bg-gray-50')}>
-      <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-gray-900"><Icon size={16} className="shrink-0" />{title}</p>
-      <ul className="flex flex-col gap-2">
-        {items.map((t) => <li key={t} className="flex items-start gap-2 text-sm text-gray-700"><Check size={16} className="mt-0.5 shrink-0 text-success-700" />{t}</li>)}
-      </ul>
-    </div>
   )
 }
 

@@ -5,15 +5,17 @@ import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { PmButton } from '@/ds'
 import type { RecruitersSiteContent } from './types'
-import { BusinessModelSection, FaqSection, FinalCta, FounderSection, Journey, Proof , PlatformTabs } from './sections'
+import { FaqSection, FinalCta, FounderSection, Proof, PlatformTabs } from './sections'
 import { PlatformTour } from './PlatformTour'
 import { FRAME_WIDTH } from './frame'
+import { scrollToId, scrollToY, useSmoothScroll } from './smoothScroll'
 import { Hero } from './Hero'
 import { HeroSoft } from './HeroSoft'
 import { HeroSpotlight } from './HeroSpotlight'
 import { SiteButton } from './SiteButton'
 import { CalculatorBrand } from './CalculatorBrand'
-import { JourneyScroll } from './JourneyScroll'
+import { JourneyShowcase } from './JourneyShowcase'
+import { BusinessModelMotion } from './BusinessModelMotion'
 
 type Props = {
   content: RecruitersSiteContent
@@ -32,8 +34,8 @@ type Props = {
   heroStyle?: 'gradient' | 'soft' | 'spotlight'
   /** Platform section: 'scroll' pins and switches tabs on scroll (version A), 'tabs' = click tabs */
   platformStyle?: 'scroll' | 'tabs'
-  /** Your Journey: 'steps' = click through steps (sections.tsx Journey), 'scroll' = pinned scroll walkthrough (JourneyScroll.tsx) */
-  journeyStyle?: 'steps' | 'scroll'
+  /** Platform section, second version: softer panel background and smart-zoom motion on the screenshots (scroll style only) */
+  platformMotion?: boolean
 }
 
 const NAV = [
@@ -44,9 +46,9 @@ const NAV = [
   { id: 'faq', label: 'FAQ' },
 ]
 
-const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroImageSrc = '/recruiters-website/hero-product.webp', heroStyle = 'gradient', platformStyle = 'tabs', journeyStyle = 'steps' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroImageSrc = '/recruiters-website/hero-product.webp', heroStyle = 'gradient', platformStyle = 'tabs', platformMotion = false }: Props) {
+  useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
   const [scrolled, setScrolled] = useState(false)
@@ -56,7 +58,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
-  const go = (id: string) => { setMenuOpen(false); scrollTo(id) }
+  const go = (id: string) => { setMenuOpen(false); scrollToId(id) }
   const start = () => { setMenuOpen(false); onStartAgency?.() }
   const { model, workers, jobs } = content
 
@@ -64,7 +66,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
     <div className="min-h-screen bg-white font-sans text-gray-900">
       <header className={`sticky top-0 z-30 border-b transition-colors ${scrolled || menuOpen ? 'border-gray-200 bg-white' : 'border-transparent bg-transparent'}`}>
         <div className={platformStyle === 'scroll' ? `${FRAME_WIDTH} flex h-16 items-center gap-6 px-4 sm:px-0` : 'mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-8'}>
-          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }} className="flex shrink-0 items-center gap-2" aria-label="powermatch.io home">
+          <a href="#" onClick={(e) => { e.preventDefault(); scrollToY(0) }} className="flex shrink-0 items-center gap-2" aria-label="powermatch.io home">
             <img src="/brand/logo-mark.svg" alt="powermatch" className="h-7 w-auto" />
           </a>
           <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
@@ -107,11 +109,11 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
           ? <HeroSoft trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
           : <Hero trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />}
         {platformStyle === 'scroll'
-          ? <PlatformTour workers={workers} jobs={jobs} conversations={content.conversations} model={model} onStart={start} />
+          ? <PlatformTour workers={workers} jobs={jobs} conversations={content.conversations} model={model} motion={platformMotion} onStart={start} />
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
-        <BusinessModelSection model={model} workers={workers} jobs={jobs} onStart={start} />
+        <BusinessModelMotion model={model} workers={workers} jobs={jobs} onStart={start} />
         <CalculatorBrand model={model} onStart={start} />
-        {journeyStyle === 'scroll' ? <JourneyScroll steps={content.journey} onStart={start} /> : <Journey steps={content.journey} onStart={start} />}
+        <JourneyShowcase steps={content.journey} jobs={jobs} workers={workers} onStart={start} />
         <Proof stats={content.proofStats} milestones={content.proofMilestones} markets={content.markets} onStart={start} />
         <FounderSection founder={content.founder} photoSrc={founderPhotoSrc} videoSrc={founderVideoSrc} onStart={start} />
         <FaqSection faqs={content.faqs} onStart={start} />

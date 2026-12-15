@@ -52,8 +52,8 @@ export function HeroSpotlight({ trustRating, imageSrc, clientLogos, clientsLine,
           We bring the clients and the leads, run the platform and payroll, and carry the financial risk. You build the agency.
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <SiteButton onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
-          <SiteButton variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto">See Earnings</SiteButton>
+          <SiteButton size="lg" onClick={onStart} className="w-full sm:w-auto">Start Your Agency</SiteButton>
+          <SiteButton size="lg" variant="secondary" onClick={onSeeEarnings} className="w-full sm:w-auto">See Earnings</SiteButton>
         </div>
         <TrustpilotBadge rating={trustRating} className="mt-6" />
       </div>
