@@ -122,10 +122,6 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
 
       <SiteFooter />
 
-      {/* mobile: the CTA is always one tap away */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white p-3 sm:hidden">
-        <SiteButton onClick={start} className="w-full">Start Your Agency</SiteButton>
-      </div>
     </div>
   )
 }

@@ -4,6 +4,7 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-15
 
+- **PowerMatch.io Website (A/B/C):** sticky Start Your Agency bar at the bottom of the mobile screen removed (footer bottom space reduced to match). Owner asked.
 - **PowerMatch.io Website (A/B/C):** every gap between sections is 160 px (desktop and mobile): sections `py-20` (was 112/80 px each side), Final CTA `py-20`, footer `pt-20`, Platform tour `pt-40 pb-20` (the hero has no bottom padding). Journey: the content itself pins 48 px under the header instead of a full-screen centered box, so its gaps are 160 px too. Owner asked.
 - **PowerMatch.io Website (A/B/C):** new footer copied from the owner's PowerMatch footer (`site/SiteFooter.tsx`): light gray rounded panel, 4 link columns, logo + phone/email + Bredgade address, © 2027 PowerMatch ApS (CVR 44392135), social buttons. Links don't go anywhere yet. Replaces the dark navy footer.
 - **PowerMatch.io Website, Final CTA:** Dark logo tile is the default (logo toolbar removed, other tiles kept in code); the mark inside is bigger (40 px, 48 px from sm; was 32/40) in the same 64/80 px box. Owner asked.

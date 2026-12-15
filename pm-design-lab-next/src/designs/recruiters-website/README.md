@@ -10,7 +10,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `C.tsx` | Version C preview wrapper: same page with `heroStyle="spotlight"` |
 | `site/HeroSpotlight.tsx` | Version C hero (owner's third reference): light brand-yellow glow, two-line headline with a dark-to-gold gradient at the end of line 1, reference-style buttons, full-width product image (dummy), then the shared client band (`ClientBand.tsx`). Header uses the same buttons |
 | `site/SiteButton.tsx` | Version C button: brand-yellow primary with a soft top highlight, white bordered secondary, 12px corners |
-| `site/RecruitersSite.tsx` | The page: sticky header, sections, footer, sticky mobile CTA bar |
+| `site/RecruitersSite.tsx` | The page: sticky header, sections, footer (no sticky mobile CTA bar, owner removed it) |
 | `site/Hero.tsx` | Hero: light brand-yellow → white gradient, yellow `PmButton` CTAs, dotted lines + outline clouds, big centered headline, pill CTAs, product image in a browser frame (dummy `public/recruiters-website/hero-placeholder.svg`), scrolling client logo strip |
 | `site/AgencyPreview.tsx` | Version A's mini platform: Sales, Inbox, Employees, Commissions (`AGENCY_TABS`). Commissions never shows the platform fee |
 | `site/PlatformTour.tsx` | All versions (`platformStyle` defaults to "scroll"; "tabs" = the older click tabs `PlatformTabs` in sections.tsx, unused). `screens` prop: real screenshot per tab (all four: Sales, Inbox, Employees, Commissions, `public/recruiters-website/screens/`), others use the mini platform. Platform section in Mixpanel's layout (white, lined frame, tab rail, title + text + button, yellow gradient panel), scroll-driven on desktop (pins, 1 screen per tab, `lg:h-[400vh]` track + sticky panel); clickable tabs below lg |
@@ -66,7 +66,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 - Journey: 5 steps on the left, an interactive scene per step on the right (JourneyShowcase), auto-advances.
 - Founder: "Watch Las's Story" plays `founderVideoSrc`; LinkedIn link if set.
 - FAQ by topic (Experience, Risk & Cost, Earnings, Operations, Getting Started).
-- CTA after every section, in the header and as a sticky bar on mobile.
+- CTA after every section and in the header (no sticky bar on mobile).
 
 ## Placeholders to confirm
 Hero product image, client logos (dummy company names), agency stats (`proofStats`), quote wording, Las's photo, video, role and LinkedIn link.
