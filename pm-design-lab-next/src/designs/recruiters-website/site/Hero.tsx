@@ -7,11 +7,10 @@ import type { TrustRating } from './types'
 import { Building2 } from 'lucide-react'
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
+import { PlatformScene } from './PlatformScenes'
 
 type Props = {
   trustRating: TrustRating
-  /** Product screenshot; a dummy image shows until there is one */
-  imageSrc?: string
   /** Companies our agency works with, shown in the scrolling strip */
   clientLogos: string[]
   /** Line next to the strip */
@@ -21,14 +20,12 @@ type Props = {
   onSeeEarnings?: () => void
 }
 
-const DUMMY_IMAGE = '/recruiters-website/hero-placeholder.svg'
-
 // Brand gradient: brand yellow at the top fading to white
 const HERO_BG = 'linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 45%, white) 0%, color-mix(in srgb, var(--color-brand) 25%, white) 35%, color-mix(in srgb, var(--color-brand) 10%, white) 65%, white 92%)'
 
 
 
-export function Hero({ trustRating, imageSrc, clientLogos, clientsLine, onStart, onSeeEarnings }: Props) {
+export function Hero({ trustRating, clientLogos, clientsLine, onStart, onSeeEarnings }: Props) {
   return (
     <section className="relative -mt-16 overflow-hidden pt-16" style={{ background: HERO_BG }}>
       <style>{`@keyframes pm-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
@@ -54,7 +51,7 @@ export function Hero({ trustRating, imageSrc, clientLogos, clientsLine, onStart,
         {/* product image */}
         <div className="relative mx-auto mb-6 mt-14 max-w-5xl sm:mb-10 sm:mt-20">
           <div className="overflow-hidden rounded-2xl border border-white bg-white/60 p-1.5 shadow-xl sm:p-2">
-            <BrowserFrame src={imageSrc ?? DUMMY_IMAGE} />
+            <BrowserFrame src="" url="app.powermatch.io/companies" tabs={['Companies']}><PlatformScene tab="sales" /></BrowserFrame>
           </div>
         </div>
       </div>

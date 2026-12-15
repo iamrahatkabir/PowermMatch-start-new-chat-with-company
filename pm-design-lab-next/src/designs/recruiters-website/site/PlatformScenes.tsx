@@ -172,16 +172,17 @@ function TotalBar({ count }: { count: number }) {
 /* ---------- Companies: a new company lands at the top ---------- */
 
 type Company = { name: string; sub: string; contact: string; employees: string; factor: string }
+/** Factor: 1.75 at least, 2.10 at most (owner, 15.12.2026) */
 const COMPANIES: Company[] = [
-  { name: 'Bagger Byg ApS', sub: 'Construction · Roskilde', contact: 'Jens Ravn', employees: '2', factor: '–' },
-  { name: 'Greve Rengøringsservice ApS', sub: 'Cleaning · Greve', contact: 'Allan Bruun', employees: '1', factor: '× 1,75' },
-  { name: 'Holbæk El & Sikring ApS', sub: 'Electrical installation · Holbæk', contact: 'Camilla Frost', employees: '1', factor: '× 1,75' },
-  { name: 'Køge Havn Logistik ApS', sub: 'Logistics · Køge', contact: 'Ulla Winge', employees: '2', factor: '× 1,75' },
-  { name: 'Roskilde Bygge & Anlæg A/S', sub: 'Construction · Roskilde', contact: 'Lise Mark', employees: '1', factor: '× 1,75' },
-  { name: 'Roskilde Montage ApS', sub: 'Roskilde', contact: 'Ole Bjerre', employees: '1', factor: '× 1,75' },
-  { name: 'Vestkyst Lager ApS', sub: 'Warehouse and logistics · Tranbjerg J', contact: 'Lone Krogh', employees: '1', factor: '× 1,72' },
+  { name: 'Bagger Byg ApS', sub: 'Construction · Roskilde', contact: 'Jens Ravn', employees: '2', factor: '× 1.85' },
+  { name: 'Greve Rengøringsservice ApS', sub: 'Cleaning · Greve', contact: 'Allan Bruun', employees: '1', factor: '× 1.75' },
+  { name: 'Holbæk El & Sikring ApS', sub: 'Electrical installation · Holbæk', contact: 'Camilla Frost', employees: '1', factor: '× 2.10' },
+  { name: 'Køge Havn Logistik ApS', sub: 'Logistics · Køge', contact: 'Ulla Winge', employees: '2', factor: '× 1.90' },
+  { name: 'Roskilde Bygge & Anlæg A/S', sub: 'Construction · Roskilde', contact: 'Lise Mark', employees: '1', factor: '× 1.80' },
+  { name: 'Roskilde Montage ApS', sub: 'Roskilde', contact: 'Ole Bjerre', employees: '1', factor: '× 1.95' },
+  { name: 'Vestkyst Lager ApS', sub: 'Warehouse and logistics · Tranbjerg J', contact: 'Lone Krogh', employees: '1', factor: '× 1.75' },
 ]
-const NEW_COMPANY: Company = { name: 'Aarhus Tømrer & Snedker ApS', sub: 'Construction · Aarhus', contact: 'Mikkel Lund', employees: '0', factor: '× 1,75' }
+const NEW_COMPANY: Company = { name: 'Aarhus Tømrer & Snedker ApS', sub: 'Construction · Aarhus', contact: 'Mikkel Lund', employees: '0', factor: '× 2.00' }
 const COMPANY_GRID = 'grid grid-cols-[323px_1fr_60px_84px_116px] items-center'
 
 function CompaniesScreen({ t }: { t: number }) {

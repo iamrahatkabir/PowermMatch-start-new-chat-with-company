@@ -4,6 +4,11 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-15
 
+- **PowerMatch.io Website, Companies screen:** factors written with a dot (× 1.75 … × 2.10). Owner asked.
+- **PowerMatch.io Website, Companies screen:** factors now vary between × 1,75 and × 2,10 (owner: minimum 1,75, maximum 2,10); Vestkyst was 1,72.
+- **PowerMatch.io Website, Companies screen (hero + Platform):** Bagger Byg ApS (Jens Ravn) now shows factor × 1,75 instead of –. Owner asked.
+- **PowerMatch.io Website (all versions), hero image:** browser tab and address now say Companies (was Dashboard). The screenshot is replaced by the same rebuilt, animated Companies screen as the Platform section (new company lands at the top). `heroImageSrc` prop removed. Platform section frames also named after the product page (Companies, Commission). Owner asked.
+- **PowerMatch.io Website (A), Platform section:** static version (plain screenshots, yellow panel) removed with its toolbar switch; the motion version is the only one. Owner asked.
 - **PowerMatch.io Website, Proven first:** Canada added to the markets (globe, flag, chips); US flag moved below its dot so it doesn't overlap Canada. Owner asked.
 - **PowerMatch.io Website (A), Platform section:** scroll progress line on the active tab is the default brand yellow (was the darker brand-deep). Owner asked.
 - **PowerMatch.io Website, Proven first:** Ireland and Australia added to the markets (globe, flags, chips). Owner asked.

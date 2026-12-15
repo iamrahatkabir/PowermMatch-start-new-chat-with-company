@@ -25,20 +25,19 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/JourneyShowcase.tsx` | Your Journey (all versions): step list + interactive scenes (cursor, count-ups, drag, hover chart, mouse tilt), auto-advances. Props: `steps`, `jobs`, `workers`, `onStart` | Desktop: pinned, scroll moves through the steps (yellow progress line); below lg: 7 s timer.
 | `site/ProofGlobe.tsx` | Proven first (all versions): title, 4 stats, and a draggable globe (d3-geo + world-atlas) with our markets in yellow and their flags; props `stats`, `markets`, `onStart`. Add a market in `MARKETS` (country id, lon/lat, flag) |
 | `site/BusinessModelMotion.tsx` | How your agency makes money (all versions): bento grid, every card loops a short scene while on screen. Card shell (`BG`, `Card`, `WindowDots`) in `site/bentoCard.tsx` |
-| `site/PlatformScenes.tsx` | Platform section, motion version (`platformMotion`, A only): the 4 screenshots rebuilt 1:1 in HTML (1000×620 canvas scaled to the frame) and animated: new company lands, candidate replies and you answer, contracts get signed, commission counts up. Flat fee, "% of the margin", CVR and address left out, soft panel background. Clock in `site/useLoop.ts` (shared with BusinessModelMotion) |
-| `parts/PlatformSwitch.tsx` | Lab toolbar buttons "Platform: Static" / "Platform: Motion" (prototype only, A) |
+| `site/PlatformScenes.tsx` | Platform section (A, scroll-pinned tour), the only version: the 4 screenshots rebuilt 1:1 in HTML (1000×620 canvas scaled to the frame) and animated: new company lands, candidate replies and you answer, contracts get signed, commission counts up. Flat fee, "% of the margin", CVR and address left out, soft panel background. Clock in `site/useLoop.ts` (shared with BusinessModelMotion) |
 | `site/logic.ts` | DKK formatting, `monthlyEarnings`, `monthlyHours`, `growthCurve` |
 | `site/types.ts` | Data shapes |
 | `parts/StartFormPlaceholder.tsx` | Prototype only: modal standing in for the qualification form |
 
 ## Props
-`RecruitersSite({ content, onStartAgency?, onLogin?, founderPhotoSrc?, founderVideoSrc?, heroImageSrc?, heroStyle? })`
+`RecruitersSite({ content, onStartAgency?, onLogin?, founderPhotoSrc?, founderVideoSrc?, heroStyle? })`
 - `content: RecruitersSiteContent` — `model`, `clientLogos` + `clientsLine` (hero strip), `journey`, `proofStats`, `proofMilestones`, `founder` (+ optional `linkedinUrl`), `workers`, `jobs`, `faqs`, `markets`
 - `model: BusinessModel` — `shareMin`/`shareMax` (20–30% of the hourly fee, by industry), `teamEarningsMin`/`Max` (60,000–110,000 DKK a month, our own full-time recruiters), `calc` {hourlyFee 200, hoursPerDay 8, daysPerMonth 25, recruiterShare 30} (calculator formula, not shown on the site), `previewSharePerHour` (mock dashboard only)
 - `onStartAgency()` — every "Start Your Agency" button. Will open the qualification form on the platform (built later; not everyone qualifies)
 - `onLogin()` — Log In
 - `heroStyle` — `'gradient'` (A, default), `'soft'` (B) or `'spotlight'` (C)
-- `heroImageSrc` — product screenshot used by every hero; defaults to `public/recruiters-website/hero-product.webp` (owner's Companies screen). The old dummy `hero-placeholder.svg` is still there
+- Hero product image: every hero shows the animated Companies screen (`PlatformScene tab="sales"` from `site/PlatformScenes.tsx`) in a browser frame titled Companies. `public/recruiters-website/hero-product.webp` is no longer used
 - `founderPhotoSrc` / `founderVideoSrc` — Las's photo (also the video poster) and video; placeholder until set
 
 ## Rules from Las (14.12.2026)

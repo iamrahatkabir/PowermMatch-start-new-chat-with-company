@@ -27,15 +27,11 @@ type Props = {
   founderPhotoSrc?: string
   /** Founder video; the "Watch Las's Story" button plays it */
   founderVideoSrc?: string
-  /** Product screenshot in every hero; defaults to the platform Companies screen (owner's screenshot, 14.12.2026) */
-  heroImageSrc?: string
   /** gradient = version A (yellow to white, product image), soft = version B (white with soft yellow glows, framed logo strip),
    *  spotlight = version C (yellow glow, gradient headline, full-width product image, reference-style buttons) */
   heroStyle?: 'gradient' | 'soft' | 'spotlight'
   /** Platform section: 'scroll' pins and switches tabs on scroll (version A), 'tabs' = click tabs */
   platformStyle?: 'scroll' | 'tabs'
-  /** Platform section, second version: softer panel background and smart-zoom motion on the screenshots (scroll style only) */
-  platformMotion?: boolean
 }
 
 const NAV = [
@@ -47,7 +43,7 @@ const NAV = [
 ]
 
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroImageSrc = '/recruiters-website/hero-product.webp', heroStyle = 'gradient', platformStyle = 'tabs', platformMotion = false }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'tabs' }: Props) {
   useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
@@ -104,12 +100,12 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
 
       <main>
         {heroStyle === 'spotlight'
-          ? <HeroSpotlight trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
+          ? <HeroSpotlight trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
           : heroStyle === 'soft'
-          ? <HeroSoft trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
-          : <Hero trustRating={content.trustRating} imageSrc={heroImageSrc} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />}
+          ? <HeroSoft trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
+          : <Hero trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />}
         {platformStyle === 'scroll'
-          ? <PlatformTour workers={workers} jobs={jobs} conversations={content.conversations} model={model} motion={platformMotion} onStart={start} />
+          ? <PlatformTour onStart={start} />
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
         <BusinessModelMotion model={model} workers={workers} jobs={jobs} onStart={start} />
         <CalculatorBrand model={model} onStart={start} />

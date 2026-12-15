@@ -6,11 +6,10 @@ import type { TrustRating } from './types'
 import { ArrowRight, Building2 } from 'lucide-react'
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
+import { PlatformScene } from './PlatformScenes'
 
 type Props = {
   trustRating: TrustRating
-  /** Product screenshot between the text and the logo strip */
-  imageSrc?: string
   clientLogos: string[]
   clientsLine: string
   onStart?: () => void
@@ -26,7 +25,7 @@ const HERO_BG = [
   'white',
 ].join(', ')
 
-export function HeroSoft({ trustRating, imageSrc, clientLogos, clientsLine, onStart, onSeeEarnings }: Props) {
+export function HeroSoft({ trustRating, clientLogos, clientsLine, onStart, onSeeEarnings }: Props) {
   return (
     <section className="relative -mt-16 overflow-hidden pt-16" style={{ background: HERO_BG }}>
       <style>{`@keyframes pm-marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
@@ -47,13 +46,11 @@ export function HeroSoft({ trustRating, imageSrc, clientLogos, clientsLine, onSt
       </div>
 
       {/* product image */}
-      {imageSrc && (
-        <div className="mx-auto mt-14 w-full max-w-6xl px-4 sm:mt-20 sm:px-8">
-          <div className="rounded-2xl border border-gray-200 bg-white/70 p-1.5 shadow-xl sm:p-2">
-            <BrowserFrame src={imageSrc} />
-          </div>
+      <div className="mx-auto mt-14 w-full max-w-6xl px-4 sm:mt-20 sm:px-8">
+        <div className="rounded-2xl border border-gray-200 bg-white/70 p-1.5 shadow-xl sm:p-2">
+          <BrowserFrame src="" url="app.powermatch.io/companies" tabs={['Companies']}><PlatformScene tab="sales" /></BrowserFrame>
         </div>
-      )}
+      </div>
 
       {/* framed logo strip */}
       <div className="relative mx-auto mt-16 w-full max-w-6xl px-4 pb-20 sm:mt-24 sm:px-8 sm:pb-28">
