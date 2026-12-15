@@ -22,7 +22,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/CalculatorBrand.tsx` | Earnings Estimate (white, yellow accents). Props: `model`, `onStart` |
 | `site/PlatformPreview.tsx` | Clickable mini platform (Dashboard / Jobs / Workers / Payroll), used in the hero (live hours counter) and the platform tour |
 | `site/smoothScroll.ts` | Smooth page scrolling (Lenis): `useSmoothScroll()` in RecruitersSite, `scrollToY` / `scrollToId` for every programmatic scroll |
-| `site/JourneyShowcase.tsx` | Your Journey (all versions): step list + interactive scenes (cursor, count-ups, drag, hover chart, mouse tilt), auto-advances. Props: `steps`, `jobs`, `workers`, `onStart` |
+| `site/JourneyShowcase.tsx` | Your Journey (all versions): step list + interactive scenes (cursor, count-ups, drag, hover chart, mouse tilt), auto-advances. Props: `steps`, `jobs`, `workers`, `onStart` | Desktop: pinned, scroll moves through the steps (yellow progress line); below lg: 7 s timer.
 | `site/BusinessModelMotion.tsx` | How your agency makes money (all versions): bento grid, every card loops a short scene while on screen. Card shell (`BG`, `Card`, `WindowDots`) in `site/bentoCard.tsx` |
 | `site/PlatformScenes.tsx` | Platform section, motion version (`platformMotion`, A only): the 4 screenshots rebuilt 1:1 in HTML (1000×620 canvas scaled to the frame) and animated: new company lands, candidate replies and you answer, contracts get signed, commission counts up. Flat fee, "% of the margin", CVR and address left out, soft panel background. Clock in `site/useLoop.ts` (shared with BusinessModelMotion) |
 | `parts/PlatformSwitch.tsx` | Lab toolbar buttons "Platform: Static" / "Platform: Motion" (prototype only, A) |

@@ -1,5 +1,5 @@
 'use client'
-// "Your Journey" (all versions): a clean step list on the left and interactive visuals on the right. Each step plays a short scene: a cursor moves, types, clicks and drags; numbers count up;
+// "From first application to your own agency" (all versions; desktop: pinned, scrolling moves through the steps): a clean step list on the left and interactive visuals on the right. Each step plays a short scene: a cursor moves, types, clicks and drags; numbers count up;
 // a chart draws itself and answers to hover. The visual tilts gently with the mouse.
 // Auto-advances (paused on hover or off screen). Reduced motion: scenes show their end state, no tilt.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
@@ -7,6 +7,7 @@ import { Building2, CalendarDays, Check, ClipboardCheck, GraduationCap, Handshak
 import { cx } from '@/lib/cx'
 import type { JourneyStep, PreviewJob, PreviewWorker } from './types'
 import { SiteButton } from './SiteButton'
+import { scrollToY } from './smoothScroll'
 import { TRADE_ICON } from './PlatformPreview'
 import { formatNumber } from './logic'
 
@@ -42,67 +43,118 @@ const prog = (t: number, a: number, b: number) => 1 - Math.pow(1 - clamp((t - a)
 
 /* ---------- section ---------- */
 
+const HEADER = 64
+const DESKTOP = '(min-width: 1024px)'
+
 export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
   const [active, setActive] = useState(0)
-  const [hovered, setHovered] = useState(false)
+  /** 0–1 through the active step: scroll on desktop, a timer on smaller screens */
+  const [progress, setProgress] = useState(0)
+  const [pinned, setPinned] = useState(false)
   const [inView, setInView] = useState(false)
   /** The first scene only starts once the visitor scrolls to this section */
   const [seen, setSeen] = useState(false)
   const ref = useRef<HTMLElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const io = new IntersectionObserver(([e]) => { setInView(e.isIntersecting); if (e.isIntersecting) setSeen(true) }, { threshold: 0.35 })
+    const io = new IntersectionObserver(([e]) => { setInView(e.isIntersecting); if (e.isIntersecting) setSeen(true) }, { rootMargin: '-30% 0px -30% 0px' })
     io.observe(el)
     return () => io.disconnect()
   }, [])
 
-  const running = inView && !hovered
-  const next = () => setActive((i) => (i + 1) % steps.length)
+  // Desktop: the section stays on screen while you scroll; scrolling moves through the steps
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP)
+    const read = () => {
+      const el = trackRef.current
+      if (!el || !mq.matches) return
+      const rect = el.getBoundingClientRect()
+      const travel = rect.height - (window.innerHeight - HEADER)
+      if (travel <= 0) return
+      const raw = Math.min(Math.max((HEADER - rect.top) / travel, 0), 0.9999) * steps.length
+      setActive(Math.floor(raw))
+      setProgress(raw - Math.floor(raw))
+    }
+    const sync = () => { setPinned(mq.matches); read() }
+    sync()
+    window.addEventListener('scroll', read, { passive: true })
+    window.addEventListener('resize', read)
+    mq.addEventListener('change', sync)
+    return () => { window.removeEventListener('scroll', read); window.removeEventListener('resize', read); mq.removeEventListener('change', sync) }
+  }, [steps.length])
+
+  // Smaller screens: each step plays for STEP_SECONDS, then the next one
+  useEffect(() => {
+    if (pinned || !inView) return
+    const start = performance.now() - progress * STEP_SECONDS * 1000
+    let id = 0
+    const tick = (now: number) => {
+      const p = (now - start) / (STEP_SECONDS * 1000)
+      if (p >= 1) { setActive((i) => (i + 1) % steps.length); setProgress(0); return }
+      setProgress(p)
+      id = requestAnimationFrame(tick)
+    }
+    id = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pinned, inView, active, steps.length])
+
+  /** Desktop: scroll to the step's part of the track. Smaller screens: switch directly. */
+  const select = (i: number) => {
+    const el = trackRef.current
+    if (!el || !pinned) { setActive(i); setProgress(0); return }
+    const travel = el.offsetHeight - (window.innerHeight - HEADER)
+    const top = el.getBoundingClientRect().top + window.scrollY - HEADER
+    scrollToY(top + (travel * i) / steps.length + 2)
+  }
 
   return (
-    <section id="journey" ref={ref} className="border-t border-gray-200 bg-white py-20 sm:py-28">
+    <section id="journey" ref={ref} className="border-t border-gray-200 bg-white">
       <style>{KEYFRAMES}</style>
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-        <div>
-          <p className="text-sm font-semibold text-marketing-accent">Your Journey</p>
-          <h2 className="mt-3 font-display text-4xl font-semibold leading-[1.1] text-marketing-deep sm:text-5xl">From first application to your own agency</h2>
+      <div ref={trackRef} className="relative" style={pinned ? { height: `${steps.length * 100}vh` } : undefined}>
+        <div className="py-20 sm:py-28 lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:items-center lg:py-0">
+          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div>
+              <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">From first application to your own agency</h2>
 
-          <ol className="mt-10 flex flex-col gap-1" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-            {steps.map((s, i) => {
-              const Icon = ICONS[i % ICONS.length]
-              const on = i === active
-              return (
-                <li key={s.title}>
-                  <button type="button" onClick={() => setActive(i)} aria-current={on ? 'step' : undefined}
-                    className={cx('relative flex w-full items-center gap-4 overflow-hidden rounded-2xl px-4 py-3.5 text-left transition-colors', on ? 'bg-gray-50' : 'hover:bg-gray-25')}>
-                    <span className={cx('flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors', on ? 'border-brand-deep bg-brand text-gray-900' : 'border-gray-200 bg-white text-gray-500')}>
-                      <Icon size={20} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className={cx('block truncate text-lg font-semibold transition-colors', on ? 'text-gray-900' : 'text-gray-500')}>{s.title}</span>
-                      <span className="block truncate text-sm text-gray-500">{s.phase}</span>
-                    </span>
-                    <span className={cx('shrink-0 font-display text-sm font-semibold tabular-nums transition-colors', on ? 'text-marketing-accent' : 'text-gray-300')}>{String(i + 1).padStart(2, '0')}</span>
-                    {on && (
-                      <span aria-hidden className="absolute inset-x-4 bottom-0 h-0.5 overflow-hidden rounded-full bg-gray-200">
-                        <span key={active} onAnimationEnd={next} className="block h-full origin-left bg-marketing-accent"
-                          style={{ animation: `pmx-progress ${STEP_SECONDS}s linear both`, animationPlayState: running ? 'running' : 'paused' }} />
-                      </span>
-                    )}
-                  </button>
-                </li>
-              )
-            })}
-          </ol>
+              <ol className="mt-10 flex flex-col gap-1">
+                {steps.map((s, i) => {
+                  const Icon = ICONS[i % ICONS.length]
+                  const on = i === active
+                  return (
+                    <li key={s.title}>
+                      <button type="button" onClick={() => select(i)} aria-current={on ? 'step' : undefined}
+                        className={cx('relative flex w-full items-center gap-4 overflow-hidden rounded-2xl px-4 py-3.5 text-left transition-colors', on ? 'bg-gray-50' : 'hover:bg-gray-25')}>
+                        <span className={cx('flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors', on ? 'border-brand bg-brand text-gray-900' : 'border-gray-200 bg-white text-gray-500')}>
+                          <Icon size={20} />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className={cx('block truncate text-lg font-semibold transition-colors', on ? 'text-gray-900' : 'text-gray-500')}>{s.title}</span>
+                          <span className="block truncate text-sm text-gray-500">{s.phase}</span>
+                        </span>
+                        <span className={cx('shrink-0 font-display text-sm font-semibold tabular-nums transition-colors', on ? 'text-gray-900' : 'text-gray-300')}>{String(i + 1).padStart(2, '0')}</span>
+                        {on && (
+                          <span aria-hidden className="absolute inset-x-4 bottom-0 h-0.5 overflow-hidden rounded-full bg-gray-200">
+                            <span className="block h-full origin-left bg-brand" style={{ transform: `scaleX(${progress})` }} />
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
 
-          <SiteButton onClick={onStart} className="mt-10">Start Your Agency</SiteButton>
+              <SiteButton onClick={onStart} className="mt-10">Start Your Agency</SiteButton>
+            </div>
+
+            <Stage>
+              {seen && <Scene key={active} index={active % ICONS.length} jobs={jobs} workers={workers} />}
+            </Stage>
+          </div>
         </div>
-
-        <Stage>
-          {seen && <Scene key={active} index={active % ICONS.length} jobs={jobs} workers={workers} />}
-        </Stage>
       </div>
     </section>
   )
@@ -192,7 +244,7 @@ function Cursor({ stage, path, t }: { stage: RefObject<HTMLElement | null>; path
   return (
     <div aria-hidden className="pointer-events-none absolute left-0 top-0 z-30 transition-transform duration-700"
       style={{ transform: `translate(${pos.x}px, ${pos.y}px)`, transitionTimingFunction: EASE }}>
-      {clicking && <span key={idx} className="absolute left-0 top-0 size-10 rounded-full bg-marketing-accent/40" style={{ animation: 'pmx-ripple .55s ease-out both' }} />}
+      {clicking && <span key={idx} className="absolute left-0 top-0 size-10 rounded-full bg-gray-900/25" style={{ animation: 'pmx-ripple .55s ease-out both' }} />}
       <MousePointer2 size={22} className={cx('fill-gray-900 text-white drop-shadow-md transition-transform duration-150', clicking && 'scale-90')} />
     </div>
   )
@@ -224,7 +276,7 @@ function ApplyScene({ t }: { t: number }) {
         <div className="flex flex-col gap-4 p-5">
           <div>
             <p className="mb-1.5 text-xs font-medium text-gray-500">Name</p>
-            <div ref={nameRef} className={cx('flex h-10 items-center rounded-lg border px-3 text-sm text-gray-900 transition-colors', t >= 0.6 && !picked ? 'border-marketing-accent/60 ring-4 ring-marketing-accent/10' : 'border-gray-200')}>
+            <div ref={nameRef} className={cx('flex h-10 items-center rounded-lg border px-3 text-sm text-gray-900 transition-colors', t >= 0.6 && !picked ? 'border-gray-400 ring-4 ring-gray-100' : 'border-gray-200')}>
               <span className="truncate">{typed}</span>
               {t >= 0.6 && t < 2.2 && <span className="ml-px h-4 w-px bg-gray-900" style={{ animation: 'pmx-caret 1s steps(1) infinite' }} />}
             </div>
@@ -236,7 +288,7 @@ function ApplyScene({ t }: { t: number }) {
                 const on = c === 'Recruitment' && picked
                 return (
                   <button key={c} ref={c === 'Recruitment' ? chipRef : undefined} type="button" tabIndex={-1}
-                    className={cx('whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-300', on ? 'border-marketing-deep bg-marketing-deep text-white' : 'border-gray-200 text-gray-600')}>{c}</button>
+                    className={cx('whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition-colors duration-300', on ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200 text-gray-600')}>{c}</button>
                 )
               })}
             </div>
@@ -250,13 +302,13 @@ function ApplyScene({ t }: { t: number }) {
 
       {t >= 4.9 && (
         <div className="absolute -bottom-4 right-0 w-[220px] rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl sm:-right-2" style={anim('pmx-slide', 0, 0.6)}>
-          <p className="flex items-center gap-2 text-sm font-semibold text-gray-900"><CalendarDays size={16} className="text-marketing-accent" />Qualification call</p>
+          <p className="flex items-center gap-2 text-sm font-semibold text-gray-900"><CalendarDays size={16} className="text-gray-700" />Qualification call</p>
           <div className="mt-3 grid grid-cols-4 gap-1.5">
             {['Mon', 'Tue', 'Wed', 'Thu'].map((d) => {
               const on = d === 'Thu' && booked
               return (
                 <button key={d} ref={d === 'Thu' ? slotRef : undefined} type="button" tabIndex={-1}
-                  className={cx('rounded-lg border py-2 text-center text-xs font-medium transition-colors duration-300', on ? 'border-brand-deep bg-brand text-gray-900' : 'border-gray-200 text-gray-600')}>{d}</button>
+                  className={cx('rounded-lg border py-2 text-center text-xs font-medium transition-colors duration-300', on ? 'border-brand bg-brand text-gray-900' : 'border-gray-200 text-gray-600')}>{d}</button>
               )
             })}
           </div>
@@ -289,12 +341,12 @@ function OnboardScene({ t }: { t: number }) {
       <div className="relative flex size-40 shrink-0 items-center justify-center rounded-full bg-white shadow-xl" style={anim('pmx-pop', 0.05, 0.6)}>
         <svg viewBox="0 0 128 128" className="absolute inset-0 size-full -rotate-90">
           <circle cx="64" cy="64" r={R} fill="none" stroke="var(--color-gray-100)" strokeWidth="8" />
-          <circle cx="64" cy="64" r={R} fill="none" stroke={live ? 'var(--color-success-500)' : 'var(--color-marketing-accent)'} strokeWidth="8" strokeLinecap="round"
+          <circle cx="64" cy="64" r={R} fill="none" stroke={live ? 'var(--color-success-500)' : 'var(--color-brand)'} strokeWidth="8" strokeLinecap="round"
             strokeDasharray={C} strokeDashoffset={C * (1 - pct / 100)} className="transition-[stroke] duration-500" />
         </svg>
         {live
           ? <span className="flex size-14 items-center justify-center rounded-full bg-brand text-gray-900" style={anim('pmx-pop', 0, 0.5)}><Sparkles size={24} /></span>
-          : <span className="font-display text-3xl font-semibold tabular-nums text-marketing-deep">{pct}%</span>}
+          : <span className="font-display text-3xl font-semibold tabular-nums text-gray-900">{pct}%</span>}
       </div>
       <div className="w-full min-w-0 flex-1 rounded-2xl border border-gray-200 bg-white p-2 shadow-xl" style={anim('pmx-slide', 0.2)}>
         {items.map((it, i) => {
@@ -308,7 +360,7 @@ function OnboardScene({ t }: { t: number }) {
             </div>
           )
         })}
-        <div className={cx('mx-1 mb-1 mt-2 flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all duration-500', live ? 'bg-marketing-deep text-white opacity-100' : 'bg-gray-50 text-transparent opacity-60')}>
+        <div className={cx('mx-1 mb-1 mt-2 flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold transition-all duration-500', live ? 'bg-gray-900 text-white opacity-100' : 'bg-gray-50 text-transparent opacity-60')}>
           <Sparkles size={15} className="text-brand" />Your agency is live
         </div>
       </div>
@@ -341,7 +393,7 @@ function LeadsScene({ t, jobs }: { t: number; jobs: PreviewJob[] }) {
           {cols.map((c, i) => (
             <div key={c} className="px-3 pt-3">
               <p className={cx('flex items-center gap-1.5 truncate text-xs font-semibold transition-colors duration-300', col === i ? 'text-gray-900' : 'text-gray-400')}>
-                <span className={cx('size-1.5 shrink-0 rounded-full', i === 2 ? 'bg-success-500' : i === 1 ? 'bg-marketing-accent' : 'bg-brand-deep')} />{c}
+                <span className={cx('size-1.5 shrink-0 rounded-full', i === 2 ? 'bg-success-500' : i === 1 ? 'bg-gray-400' : 'bg-brand')} />{c}
               </p>
             </div>
           ))}
@@ -368,7 +420,7 @@ function LeadCard({ job, style, delay, lifted, won }: { job: PreviewJob; style: 
   const Icon = TRADE_ICON[job.trade]
   return (
     <div className="absolute" style={style}>
-      <div className={cx('rounded-xl border bg-white p-2.5 transition-all duration-300', lifted ? '-rotate-2 scale-105 border-marketing-accent/40 shadow-2xl' : won ? 'border-success-200 shadow-md' : 'border-gray-200 shadow-sm')}
+      <div className={cx('rounded-xl border bg-white p-2.5 transition-all duration-300', lifted ? '-rotate-2 scale-105 border-brand shadow-2xl' : won ? 'border-success-200 shadow-md' : 'border-gray-200 shadow-sm')}
         style={anim('pmx-in', delay, 0.45)}>
         <p className="truncate text-xs font-semibold text-gray-900">{job.client}</p>
         <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-gray-500"><Icon size={11} className="shrink-0" />{job.positions} × {job.title}</p>
@@ -418,7 +470,7 @@ function PlaceScene({ t, job, workers }: { t: number; job?: PreviewJob; workers:
           return (
             <div key={w.name}
               className={cx('flex items-center gap-3 rounded-xl border bg-white px-3 py-2.5 transition-all duration-500',
-                top && t >= 2.4 ? 'border-brand-deep shadow-lg' : 'border-gray-200 shadow-sm', placed && !top && 'opacity-40')}
+                top && t >= 2.4 ? 'border-brand shadow-lg' : 'border-gray-200 shadow-sm', placed && !top && 'opacity-40')}
               style={anim('pmx-slide', 0.25 + i * 0.12, 0.5)}>
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xs font-semibold text-gray-700">{initials(w.name)}</span>
               <div className="min-w-0 flex-1">
@@ -466,7 +518,7 @@ function GrowScene({ t }: { t: number }) {
       <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-xl" style={anim('pmx-in', 0.3)}>
         <div className="mb-3 flex items-baseline justify-between gap-3">
           <p className="truncate text-sm font-semibold text-gray-700">Your first year</p>
-          <p className={cx('whitespace-nowrap text-sm font-semibold tabular-nums text-marketing-deep transition-opacity', shown === null && 'opacity-0')}>
+          <p className={cx('whitespace-nowrap text-sm font-semibold tabular-nums text-gray-900 transition-opacity', shown === null && 'opacity-0')}>
             Month {(shown ?? 0) + 1} · {data[shown ?? 0]} workers
           </p>
         </div>
@@ -474,14 +526,14 @@ function GrowScene({ t }: { t: number }) {
           <svg viewBox={`0 0 ${W} ${H}`} className="block h-40 w-full overflow-visible" preserveAspectRatio="none">
             <defs>
               <linearGradient id="pmx-area" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="var(--color-marketing-accent)" stopOpacity=".25" />
-                <stop offset="100%" stopColor="var(--color-marketing-accent)" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--color-brand)" stopOpacity=".6" />
+                <stop offset="100%" stopColor="var(--color-brand)" stopOpacity="0" />
               </linearGradient>
               <clipPath id="pmx-reveal"><rect x="0" y="-10" width={W * draw} height={H + 20} /></clipPath>
             </defs>
             <g clipPath="url(#pmx-reveal)">
               <path d={area} fill="url(#pmx-area)" />
-              <path d={line} fill="none" stroke="var(--color-marketing-accent)" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              <path d={line} fill="none" stroke="var(--color-brand)" strokeWidth="2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </g>
             {shown !== null && (
               <line x1={pts[shown][0]} x2={pts[shown][0]} y1="0" y2={H} stroke="var(--color-gray-300)" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
@@ -508,7 +560,7 @@ function Stat({ label, value, delay }: { label: string; value: string; delay: nu
   return (
     <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-lg" style={anim('pmx-in', delay)}>
       <p className="truncate text-xs font-medium text-gray-500">{label}</p>
-      <p className="mt-1 font-display text-2xl font-semibold tabular-nums text-marketing-deep">{value}</p>
+      <p className="mt-1 font-display text-2xl font-semibold tabular-nums text-gray-900">{value}</p>
     </div>
   )
 }

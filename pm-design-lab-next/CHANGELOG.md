@@ -4,6 +4,10 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-15
 
+- **PowerMatch.io Website, journey Grow and Scale:** chart line is the default brand yellow (was dark). Owner asked.
+- **PowerMatch.io Website, journey section:** blue tint behind the visuals brought back (owner asked); yellows stay the default brand yellow. Money section cards unchanged.
+- **PowerMatch.io Website, journey section:** all yellows are the default brand yellow (no darker brand-deep): progress line, active icon border, chart, ring, highlights. Blue tint removed from the visual's background (now white to soft yellow). Owner asked.
+- **PowerMatch.io Website (all versions), journey section:** "Your Journey" label removed; no blue left (heading and active number black, progress line yellow, blue in the scenes swapped for gray/yellow). Desktop: the section pins and scrolling moves through the 5 steps (step clicks scroll there); mobile keeps the timer. Owner asked.
 - **PowerMatch.io Website (A, Platform: Motion):** owner: keep the existing design, only add motion. `PlatformScenes.tsx` now rebuilds the 4 screenshots 1:1 (same sidebar, tables, data, call bar) and animates them. Left out from Commission: flat fee row, "10 % of the margin", CVR, address, commission terms (platform fee rule).
 - **PowerMatch.io Website (A, Platform: Motion):** smart-zoom/cursor removed (owner: just interactions, not wanted). The 4 screens are now rebuilt in the product's design and animated like the other sections: Companies (new lead lands, turns Active), Inbox (messages arrive with typing dots, Deal closed), Employees (hours count up, contracts Signed), Commission (counts up to To pay, Paid monthly). Starts on screen, loops.
 - **PowerMatch.io Website:** version D removed (and its hero motion and soft hero background). Its Platform section is now a second version of that section in **A**: `platformMotion` (soft panel background + smart-zoom on the screenshots), toolbar Platform: Static / Motion (default Motion). Owner asked.
