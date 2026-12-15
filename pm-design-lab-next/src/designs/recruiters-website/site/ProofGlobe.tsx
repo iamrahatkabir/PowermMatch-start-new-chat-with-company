@@ -46,7 +46,7 @@ export function Proof({ stats, markets, headline, onStart }: Props) {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
-            <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl xl:text-[56px]">We built it for our <span className="text-gray-400">own agency first</span></h2>
+            <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl xl:text-[56px]">We built it for our own agency first</h2>
             <p className="mt-4 text-lg text-gray-600">Proven on our own agency, now open to yours.</p>
           </div>
           <SiteButton onClick={onStart} className="w-full shrink-0 sm:w-auto">Start Your Agency</SiteButton>
