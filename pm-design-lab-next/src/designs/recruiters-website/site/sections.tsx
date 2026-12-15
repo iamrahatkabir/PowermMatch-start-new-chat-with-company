@@ -1,7 +1,7 @@
 'use client'
 // Sections of the powermatch.io website. Each takes its data as props; no mock imports.
 import { useState, type ReactNode } from 'react'
-import { ChevronDown, Server, Users, FileCheck2, BarChart3, Search, ShieldCheck, Megaphone } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { PmButton } from '@/ds'
 import { SiteButton } from './SiteButton'
 import { cx } from '@/lib/cx'
@@ -12,10 +12,10 @@ const container = 'mx-auto w-full max-w-6xl px-4 sm:px-8'
 
 type Tone = 'dark' | 'light'
 
-function SectionTitle({ eyebrow, title, text, tone = 'light', center }: { eyebrow: string; title: string; text?: string; tone?: Tone; center?: boolean }) {
+function SectionTitle({ eyebrow, title, text, tone = 'light', center }: { eyebrow?: string; title: string; text?: string; tone?: Tone; center?: boolean }) {
   return (
     <div className={cx('mb-10 max-w-2xl sm:mb-12', center && 'mx-auto text-center')}>
-      <p className={cx('mb-3 text-sm font-semibold', tone === 'dark' ? 'text-brand' : 'text-marketing-accent')}>{eyebrow}</p>
+      {eyebrow && <p className={cx('mb-3 text-sm font-semibold', tone === 'dark' ? 'text-brand' : 'text-marketing-accent')}>{eyebrow}</p>}
       <h2 className={cx('font-display text-3xl font-semibold sm:text-[40px] sm:leading-tight', tone === 'dark' ? 'text-white' : 'text-marketing-deep')}>{title}</h2>
       {text && <p className={cx('mt-4 text-base sm:text-lg', tone === 'dark' ? 'text-white/70' : 'text-gray-600')}>{text}</p>}
     </div>
@@ -88,15 +88,15 @@ export { FounderSection } from './FounderSpotlight'
 
 /* ---------- FAQ ---------- */
 
-export function FaqSection({ faqs, onStart }: { faqs: Faq[]; onStart?: () => void }) {
+export function FaqSection({ faqs }: { faqs: Faq[] }) {
   const topics = ['All', ...Array.from(new Set(faqs.map((f) => f.topic)))]
   const [topic, setTopic] = useState('All')
   const [open, setOpen] = useState<string | null>(faqs[0]?.question ?? null)
   const shown = topic === 'All' ? faqs : faqs.filter((f) => f.topic === topic)
   return (
-    <section id="faq" className="bg-white py-20 sm:py-28">
+    <section id="faq" className="bg-white py-20">
       <div className={cx(container, 'max-w-3xl')}>
-        <SectionTitle eyebrow="FAQ" title="Honest answers to common questions" center />
+        <SectionTitle title="Honest answers to common questions" center />
         <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
           {topics.map((t) => (
             <button key={t} type="button" onClick={() => setTopic(t)}
@@ -114,40 +114,11 @@ export function FaqSection({ faqs, onStart }: { faqs: Faq[]; onStart?: () => voi
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex flex-col items-center gap-3 text-center">
-          <p className="text-base text-gray-600">Still unsure? Apply and talk it through on a call. No commitment.</p>
-          <StartButton onClick={onStart} />
-        </div>
       </div>
     </section>
   )
 }
 
-/* ---------- Final CTA ---------- */
+/* ---------- Final CTA: see FinalCtaShowcase.tsx ---------- */
 
-const WHAT_YOU_GET: { icon: typeof Server; label: string }[] = [
-  { icon: Megaphone, label: 'Client leads' },
-  { icon: ShieldCheck, label: 'No financial risk' },
-  { icon: Server, label: 'The platform' },
-  { icon: FileCheck2, label: 'Contracts & payroll' },
-  { icon: Search, label: 'Talent pool' },
-  { icon: BarChart3, label: 'Live reporting' },
-  { icon: Users, label: 'A team behind you' },
-]
-
-export function FinalCta({ onStart }: { onStart?: () => void }) {
-  return (
-    <section className="bg-brand py-20 sm:py-24">
-      <div className={cx(container, 'text-center')}>
-        <h2 className="mx-auto max-w-3xl font-display text-3xl font-semibold text-gray-900 sm:text-display-2">Ready to build an agency of your own?</h2>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-gray-800">A full-time business with PowerMatch behind you. Answer a few questions, and if it is a fit, we book a call to plan your start. Not everyone qualifies, and that is on purpose.</p>
-        <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-2">
-          {WHAT_YOU_GET.map(({ icon: Icon, label }) => (
-            <li key={label} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-900/15 bg-white/40 px-3 py-1.5 text-sm font-medium text-gray-900"><Icon size={16} />{label}</li>
-          ))}
-        </ul>
-        <div className="mt-10"><StartButton variant="dark" onClick={onStart} /></div>
-      </div>
-    </section>
-  )
-}
+export { FinalCta } from './FinalCtaShowcase'

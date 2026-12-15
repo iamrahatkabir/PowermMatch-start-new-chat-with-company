@@ -112,10 +112,10 @@ export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
   }
 
   return (
-    <section id="journey" ref={ref} className="bg-white">
+    <section id="journey" ref={ref} className="bg-white py-20">
       <style>{KEYFRAMES}</style>
       <div ref={trackRef} className="relative" style={pinned ? { height: `${steps.length * 100}vh` } : undefined}>
-        <div className="py-20 sm:py-28 lg:sticky lg:top-16 lg:flex lg:h-[calc(100vh-4rem)] lg:items-center lg:py-0">
+        <div className="lg:sticky lg:top-28">
           <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div>
               <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">From first application to your own agency</h2>

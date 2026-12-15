@@ -2,8 +2,9 @@
 // powermatch.io hero, version B: mostly white with soft brand-yellow glows, centered message,
 // and a client logo strip framed by thin guide lines with dot corners.
 import { TrustpilotBadge } from './TrustpilotBadge'
+import { ClientBand } from './ClientBand'
 import type { TrustRating } from './types'
-import { ArrowRight, Building2 } from 'lucide-react'
+
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
 import { PlatformScene } from './PlatformScenes'
@@ -52,32 +53,8 @@ export function HeroSoft({ trustRating, clientLogos, clientsLine, onStart, onSee
         </div>
       </div>
 
-      {/* framed logo strip */}
-      <div className="relative mx-auto mt-16 w-full max-w-6xl px-4 pb-20 sm:mt-24 sm:px-8 sm:pb-28">
-        <div className="relative">
-          {/* vertical guide lines + horizontal rules with dot corners */}
-          <span aria-hidden className="absolute -top-24 bottom-[-40px] left-0 hidden w-px bg-linear-to-b from-transparent via-gray-300 to-transparent sm:block" />
-          <span aria-hidden className="absolute -top-24 bottom-[-40px] right-0 hidden w-px bg-linear-to-b from-transparent via-gray-300 to-transparent sm:block" />
-          <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-gray-300 to-transparent" />
-          <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-gray-300 to-transparent" />
-          {[['top-0', 'left-0'], ['top-0', 'right-0'], ['bottom-0', 'left-0'], ['bottom-0', 'right-0']].map(([y, x]) => (
-            <span key={y + x} aria-hidden className={`absolute ${y} ${x} hidden size-1.5 -translate-y-1/2 rounded-full bg-gray-900 sm:block ${x === 'left-0' ? '-translate-x-1/2' : 'translate-x-1/2'} ${y === 'bottom-0' ? 'translate-y-1/2' : ''}`} />
-          ))}
-
-          <div className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:gap-10 sm:px-10 sm:py-12">
-            <p className="shrink-0 text-sm text-gray-700 sm:max-w-48">{clientsLine}</p>
-            <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-              <ul className="pm-anim flex w-max gap-12" style={{ animation: 'pm-marquee 40s linear infinite' }}>
-                {[...clientLogos, ...clientLogos].map((name, i) => (
-                  <li key={i} aria-hidden={i >= clientLogos.length} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-xl font-semibold text-gray-900 sm:text-2xl">
-                    <Building2 size={22} className="shrink-0" />{name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* client band, same as version A */}
+      <div className="mt-16 sm:mt-24"><ClientBand trustRating={trustRating} clientLogos={clientLogos} /></div>
     </section>
   )
 }

@@ -9,7 +9,7 @@ export default function VariantA() {
   const [formOpen, setFormOpen] = useState(false)
   return (
     <>
-      <RecruitersSite content={recruitersSite} platformStyle="scroll" onStartAgency={() => setFormOpen(true)} />
+      <RecruitersSite content={recruitersSite} onStartAgency={() => setFormOpen(true)} />
       {formOpen && <StartFormPlaceholder onClose={() => setFormOpen(false)} />}
     </>
   )

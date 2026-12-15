@@ -42,7 +42,7 @@ type Props = { stats: SiteStat[]; markets: string[]; /** Big headline number abo
 export function Proof({ stats, markets, headline, onStart }: Props) {
   const all = headline ? [headline, ...stats] : stats
   return (
-    <section id="proof" className="overflow-hidden bg-white py-20 sm:py-28">
+    <section id="proof" className="overflow-hidden bg-white py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">

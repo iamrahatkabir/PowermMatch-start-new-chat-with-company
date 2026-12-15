@@ -3,8 +3,8 @@
 // headline with a gradient at the end of the first line, reference-style buttons, a full-width product image,
 // and a "trusted by" logo strip.
 import { TrustpilotBadge } from './TrustpilotBadge'
+import { ClientBand } from './ClientBand'
 import type { TrustRating } from './types'
-import { Building2 } from 'lucide-react'
 import { SiteButton } from './SiteButton'
 import { BrowserFrame } from './BrowserFrame'
 import { PlatformScene } from './PlatformScenes'
@@ -62,19 +62,8 @@ export function HeroSpotlight({ trustRating, clientLogos, clientsLine, onStart, 
         </div>
       </div>
 
-      {/* trusted by */}
-      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-20">
-        <p className="text-center text-sm text-gray-500">{clientsLine}</p>
-        <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-          <ul className="pm-anim flex w-max gap-14" style={{ animation: 'pm-marquee 45s linear infinite' }}>
-            {[...clientLogos, ...clientLogos].map((name, i) => (
-              <li key={i} aria-hidden={i >= clientLogos.length} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-xl font-semibold text-gray-400 sm:text-2xl">
-                <Building2 size={24} className="shrink-0" />{name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {/* client band, same as version A */}
+      <div className="mt-16 sm:mt-20"><ClientBand trustRating={trustRating} clientLogos={clientLogos} /></div>
     </section>
   )
 }

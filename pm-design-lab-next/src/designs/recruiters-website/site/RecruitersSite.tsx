@@ -1,10 +1,13 @@
 'use client'
-// powermatch.io website (version A): the external recruiter platform landing page.
+// powermatch.io website (all versions; only the hero differs): the external recruiter platform landing page.
 // Data in through `content`; every "Start Your Agency" button calls `onStartAgency` (the qualification form is built later on the platform).
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { PmButton } from '@/ds'
 import type { RecruitersSiteContent } from './types'
+import type { CtaLook, LogoTileStyle } from './FinalCtaShowcase'
+import type { ButtonFx } from './CtaButtonFx'
+import { SiteFooter } from './SiteFooter'
 import { FaqSection, FinalCta, FounderSection, Proof, PlatformTabs } from './sections'
 import { PlatformTour } from './PlatformTour'
 import { FRAME_WIDTH } from './frame'
@@ -27,11 +30,19 @@ type Props = {
   founderPhotoSrc?: string
   /** Founder video; the "Watch Las's Story" button plays it */
   founderVideoSrc?: string
-  /** gradient = version A (yellow to white, product image), soft = version B (white with soft yellow glows, framed logo strip),
+  /** gradient = version A (yellow to white, product image), soft = version B (white with soft yellow glows),
    *  spotlight = version C (yellow glow, gradient headline, full-width product image, reference-style buttons) */
   heroStyle?: 'gradient' | 'soft' | 'spotlight'
-  /** Platform section: 'scroll' pins and switches tabs on scroll (version A), 'tabs' = click tabs */
+  /** Platform section: 'scroll' (default, all versions) pins and switches tabs on scroll, 'tabs' = older click tabs */
   platformStyle?: 'scroll' | 'tabs'
+  /** Final CTA card gradient (FinalCtaShowcase.tsx CTA_LOOKS). Dusk is the owner's pick (15.12.2026); the others are kept in code, unused */
+  ctaLook?: CtaLook
+  /** Noise grain over the Final CTA gradient */
+  ctaNoise?: boolean
+  /** Effect on the Final CTA Start button (CtaButtonFx.tsx BUTTON_FX). Beam is the owner's pick (15.12.2026); the others are kept in code, unused */
+  ctaButtonFx?: ButtonFx
+  /** Logo tile above the Final CTA headline (FinalCtaShowcase.tsx LOGO_TILES). Dark is the owner's pick; the others are kept in code, unused */
+  ctaLogoTile?: LogoTileStyle
 }
 
 const NAV = [
@@ -43,7 +54,7 @@ const NAV = [
 ]
 
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'tabs' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark' }: Props) {
   useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
@@ -70,17 +81,10 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
               <button key={n.id} type="button" onClick={() => go(n.id)} className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-white/60 hover:text-gray-900">{n.label}</button>
             ))}
           </nav>
-          {heroStyle === 'spotlight' || heroStyle === 'gradient' ? (
-            <div className="ml-auto hidden items-center gap-5 lg:flex">
-              <button type="button" onClick={onLogin} className="whitespace-nowrap text-sm font-semibold text-gray-900 hover:text-gray-600">Log In</button>
-              <SiteButton onClick={start}>Start Your Agency</SiteButton>
-            </div>
-          ) : (
-            <div className="ml-auto hidden items-center gap-2 lg:flex">
-              <PmButton variant="ghost" onClick={onLogin}>Log In</PmButton>
-              <SiteButton onClick={start}>Start Your Agency</SiteButton>
-            </div>
-          )}
+          <div className="ml-auto hidden items-center gap-5 lg:flex">
+            <button type="button" onClick={onLogin} className="whitespace-nowrap text-sm font-semibold text-gray-900 hover:text-gray-600">Log In</button>
+            <SiteButton onClick={start}>Start Your Agency</SiteButton>
+          </div>
           <button type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} onClick={() => setMenuOpen((v) => !v)} className="ml-auto flex size-10 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-700 lg:hidden">
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -112,17 +116,11 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
         <JourneyShowcase steps={content.journey} jobs={jobs} workers={workers} onStart={start} />
         <Proof stats={content.proofStats} headline={content.proofRevenue} markets={content.markets} onStart={start} />
         <FounderSection founder={content.founder} photoSrc={founderPhotoSrc} videoSrc={founderVideoSrc} onStart={start} />
-        <FaqSection faqs={content.faqs} onStart={start} />
-        <FinalCta onStart={start} />
+        <FaqSection faqs={content.faqs} />
+        <FinalCta onStart={start} look={ctaLook} noise={ctaNoise} buttonFx={ctaButtonFx} logoTile={ctaLogoTile} />
       </main>
 
-      <footer className="bg-marketing-deep pb-24 text-white/60 sm:pb-0">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-10 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="font-display text-base font-semibold text-white">powermatch.io</p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2"><span>Terms</span><span>Privacy Policy</span><span>Contact</span></div>
-          <span>© 2026 PowerMatch ApS</span>
-        </div>
-      </footer>
+      <SiteFooter />
 
       {/* mobile: the CTA is always one tap away */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white p-3 sm:hidden">

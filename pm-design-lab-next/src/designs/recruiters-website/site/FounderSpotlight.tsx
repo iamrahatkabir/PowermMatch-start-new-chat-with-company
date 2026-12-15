@@ -20,7 +20,7 @@ export function FounderSection({ founder, photoSrc = '/recruiters-website/founde
   const [playing, setPlaying] = useState(false)
 
   return (
-    <section id="founder" className="bg-white py-20 sm:py-28">
+    <section id="founder" className="bg-white py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
         <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
           <div className="relative grid grid-cols-1 lg:min-h-[440px] lg:grid-cols-2" style={{ background: GLOW }}>

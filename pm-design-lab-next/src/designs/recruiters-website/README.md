@@ -8,16 +8,18 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `A.tsx` | Version A preview wrapper (yellow gradient hero): mock content + opens the placeholder form |
 | `B.tsx` | Version B preview wrapper: same page with `heroStyle="soft"` |
 | `C.tsx` | Version C preview wrapper: same page with `heroStyle="spotlight"` |
-| `site/HeroSpotlight.tsx` | Version C hero (owner's third reference): light brand-yellow glow, two-line headline with a dark-to-gold gradient at the end of line 1, reference-style buttons, full-width product image (dummy), "trusted by" gray logo strip. Header uses the same buttons |
+| `site/HeroSpotlight.tsx` | Version C hero (owner's third reference): light brand-yellow glow, two-line headline with a dark-to-gold gradient at the end of line 1, reference-style buttons, full-width product image (dummy), then the shared client band (`ClientBand.tsx`). Header uses the same buttons |
 | `site/SiteButton.tsx` | Version C button: brand-yellow primary with a soft top highlight, white bordered secondary, 12px corners |
 | `site/RecruitersSite.tsx` | The page: sticky header, sections, footer, sticky mobile CTA bar |
 | `site/Hero.tsx` | Hero: light brand-yellow → white gradient, yellow `PmButton` CTAs, dotted lines + outline clouds, big centered headline, pill CTAs, product image in a browser frame (dummy `public/recruiters-website/hero-placeholder.svg`), scrolling client logo strip |
 | `site/AgencyPreview.tsx` | Version A's mini platform: Sales, Inbox, Employees, Commissions (`AGENCY_TABS`). Commissions never shows the platform fee |
-| `site/PlatformTour.tsx` | Version A only (`platformStyle="scroll"`; B and C use click tabs `PlatformTabs` in sections.tsx). `screens` prop: real screenshot per tab (all four: Sales, Inbox, Employees, Commissions, `public/recruiters-website/screens/`), others use the mini platform. Platform section in Mixpanel's layout (white, lined frame, tab rail, title + text + button, yellow gradient panel), scroll-driven on desktop (pins, 1 screen per tab, `lg:h-[400vh]` track + sticky panel); clickable tabs below lg |
+| `site/PlatformTour.tsx` | All versions (`platformStyle` defaults to "scroll"; "tabs" = the older click tabs `PlatformTabs` in sections.tsx, unused). `screens` prop: real screenshot per tab (all four: Sales, Inbox, Employees, Commissions, `public/recruiters-website/screens/`), others use the mini platform. Platform section in Mixpanel's layout (white, lined frame, tab rail, title + text + button, yellow gradient panel), scroll-driven on desktop (pins, 1 screen per tab, `lg:h-[400vh]` track + sticky panel); clickable tabs below lg |
 | `site/frame.ts` | `FRAME_WIDTH`: version A's lined frame width, shared by header, client band and Platform section |
+| `site/SiteFooter.tsx` | Footer (all versions), copied from the owner's PowerMatch footer: Product / Company / Legal / Candidates links (placeholders), logo, phone, email, address, © 2027 + CVR, Instagram / LinkedIn / Facebook buttons |
+| `site/ClientBand.tsx` | Band under every hero (A/B/C): Trustpilot score + moving client logos on the frame lines. Props `trustRating`, `clientLogos` |
 | `site/TrustpilotBadge.tsx` | Trustpilot rating under the hero buttons (all versions); data `trustRating` {score, reviews, url} |
 | `site/BrowserFrame.tsx` | Screenshot in a macOS-style browser window; used by all three heroes |
-| `site/HeroSoft.tsx` | Version B hero: white with soft brand-yellow glows (top right, bottom left), centered headline, dark + outline buttons, product screenshot, then the client logo strip framed by thin guide lines with dot corners |
+| `site/HeroSoft.tsx` | Version B hero: white with soft brand-yellow glows (top right, bottom left), centered headline, dark + outline buttons, product screenshot, then the shared client band (`ClientBand.tsx`) |
 | `site/sections.tsx` | Platform tour (B, C), Business model re-export, Proof (our agency), Founder, FAQ, Final CTA, `StartButton` |
 | `site/CalculatorBrand.tsx` | Earnings Estimate (white, yellow accents). Props: `model`, `onStart` |
 | `site/PlatformPreview.tsx` | Clickable mini platform (Dashboard / Jobs / Workers / Payroll), used in the hero (live hours counter) and the platform tour |
@@ -25,6 +27,8 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/JourneyShowcase.tsx` | Your Journey (all versions): step list + interactive scenes (cursor, count-ups, drag, hover chart, mouse tilt), auto-advances. Props: `steps`, `jobs`, `workers`, `onStart` | Desktop: pinned, scroll moves through the steps (yellow progress line); below lg: 7 s timer.
 | `site/ProofGlobe.tsx` | Proven first (all versions): title + button on one line, revenue and stats in one row of columns, globe below. Draggable globe (d3-geo + world-atlas) with our markets in yellow and their flags; props `stats`, `markets`, `onStart`. Add a market in `MARKETS` (country id, lon/lat, flag) |
 | `site/FounderSpotlight.tsx` | Founder section (all versions): one card, yellow glow with Meet Las + title + quote, Las's photo (`public/recruiters-website/founder-las.webp`) fading in on the right with Watch Las's Story, bottom strip with the Start button. Props `founder`, `photoSrc?`, `videoSrc?`, `onStart` |
+| `site/CtaButtonFx.tsx` | Final CTA Start button with an effect (`fx`: beam default, the owner's pick, lit at once and running while in view; none, shine, glow, arrow kept in code, off the toolbar; `BUTTON_FX`), page prop `ctaButtonFx`; `parts/ButtonFxSwitch.tsx` toolbar unused, ready to bring back |
+| `site/FinalCtaShowcase.tsx` | Final call to action (all versions): big brand-yellow gradient card, PowerMatch mark in a white tile, headline, white Start button, and the hero's animated Companies screen rising out of the bottom (cropped). Props `onStart`, `look` (`CTA_LOOKS`: dusk default, the owner's pick; sunrise, lime, yellow kept in code, off the toolbar; page prop `ctaLook`; `parts/CtaSwitch.tsx` toolbar unused, ready to bring back), `logoTile` (`LOGO_TILES`: dark default, the owner's pick; frosted, outline, bare, solid kept in code, off the toolbar; page prop `ctaLogoTile`; `parts/LogoTileSwitch.tsx` unused), `noise` (grain over the gradient, on by default, the owner's pick; page prop `ctaNoise`; `parts/NoiseSwitch.tsx` toolbar unused) |
 | `site/BusinessModelMotion.tsx` | How your agency makes money (all versions): bento grid, every card loops a short scene while on screen. Card shell (`BG`, `Card`, `WindowDots`) in `site/bentoCard.tsx` |
 | `site/PlatformScenes.tsx` | Platform section (A, scroll-pinned tour), the only version: the 4 screenshots rebuilt 1:1 in HTML (1000×620 canvas scaled to the frame) and animated: new company lands, candidate replies and you answer, contracts get signed, commission counts up. Flat fee, "% of the margin", CVR and address left out, soft panel background. Clock in `site/useLoop.ts` (shared with BusinessModelMotion) |
 | `site/logic.ts` | DKK formatting, `monthlyEarnings`, `monthlyHours`, `growthCurve` |
@@ -43,7 +47,8 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 
 ## Rules from Las (14.12.2026)
 
-- Buttons (owner, 15.12.2026): the big hero button size (`SiteButton size="lg"`) is only used in the hero. Every other section uses the header-size `SiteButton`.
+- Section spacing (owner, 15.12.2026): 160 px between every two sections, desktop and mobile: each section `py-20` (80 + 80); Platform tour `pt-40` because the hero has no bottom padding; footer `pt-20`.
+- Buttons (owner, 15.12.2026): the big hero button size (`SiteButton size="lg"`) is used in the hero and the Final CTA card (owner allowed). Every other section uses the header-size `SiteButton`.
 
 - Commission is paid out **monthly**; recruiters see their earnings in Reports and Commissions (owner, 14.12.2026). Never say weekly.
 - Recruiter keeps 20–30% of the fee per worked hour, depending on the industry. Las: don't show the exact logic. Owner set the calculator formula on 14.12.2026: workers × 200 DKK/h × 8 h × 25 days × 30%; the formula itself is not shown on the site.

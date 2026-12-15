@@ -100,7 +100,7 @@ export function PlatformTour({ onStart }: Props) {
   const frame = `${FRAME_WIDTH} border-gray-200 sm:border-x`
 
   return (
-    <section id="platform" className="bg-white text-gray-900">
+    <section id="platform" className="bg-white pb-20 pt-40 text-gray-900">
       <style>{`@keyframes pm-tour-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.pm-tour-in{animation:pm-tour-in .45s ease-out both}@media (prefers-reduced-motion:reduce){.pm-tour-in{animation:none}}`}</style>
 
       {/* one screen per tab on desktop; normal height below lg */}
