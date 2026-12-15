@@ -1,5 +1,5 @@
 'use client'
-// "From first application to your own agency" (all versions; desktop: pinned, scrolling moves through the steps): a clean step list on the left and interactive visuals on the right. Each step plays a short scene: a cursor moves, types, clicks and drags; numbers count up;
+// "From first application to your own agency" (all versions; not pinned: the steps play one after another on a timer while the section is in view, clicking a step jumps to it): a clean step list on the left and interactive visuals on the right. Each step plays a short scene: a cursor moves, types, clicks and drags; numbers count up;
 // a chart draws itself and answers to hover. The visual tilts gently with the mouse.
 // Auto-advances (paused on hover or off screen). Reduced motion: scenes show their end state, no tilt.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
@@ -7,7 +7,6 @@ import { Building2, CalendarDays, Check, ClipboardCheck, GraduationCap, Handshak
 import { cx } from '@/lib/cx'
 import type { JourneyStep, PreviewJob, PreviewWorker } from './types'
 import { SiteButton } from './SiteButton'
-import { scrollToY } from './smoothScroll'
 import { TRADE_ICON } from './PlatformPreview'
 import { formatNumber } from './logic'
 
@@ -20,7 +19,9 @@ type Props = {
   onStart?: () => void
 }
 
-const STEP_SECONDS = 7
+const STEP_SECONDS = 5
+/** The scenes were timed for 7 s steps (last beat at 6 s); they now play this much faster so every beat fits in STEP_SECONDS */
+const SCENE_SPEED = 7 / STEP_SECONDS
 const ICONS = [ClipboardCheck, GraduationCap, Handshake, UserRound, TrendingUp]
 
 const KEYFRAMES = `
@@ -43,19 +44,15 @@ const prog = (t: number, a: number, b: number) => 1 - Math.pow(1 - clamp((t - a)
 
 /* ---------- section ---------- */
 
-const HEADER = 64
-const DESKTOP = '(min-width: 1024px)'
 
 export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
   const [active, setActive] = useState(0)
-  /** 0–1 through the active step: scroll on desktop, a timer on smaller screens */
+  /** 0–1 through the active step (a timer) */
   const [progress, setProgress] = useState(0)
-  const [pinned, setPinned] = useState(false)
   const [inView, setInView] = useState(false)
   /** The first scene only starts once the visitor scrolls to this section */
   const [seen, setSeen] = useState(false)
   const ref = useRef<HTMLElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const el = ref.current
@@ -65,30 +62,9 @@ export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
     return () => io.disconnect()
   }, [])
 
-  // Desktop: the section stays on screen while you scroll; scrolling moves through the steps
+  // Every screen size: while the section is in view, each step plays for STEP_SECONDS, then the next one (1 → 2 → … → 5 → 1)
   useEffect(() => {
-    const mq = window.matchMedia(DESKTOP)
-    const read = () => {
-      const el = trackRef.current
-      if (!el || !mq.matches) return
-      const rect = el.getBoundingClientRect()
-      const travel = rect.height - (window.innerHeight - HEADER)
-      if (travel <= 0) return
-      const raw = Math.min(Math.max((HEADER - rect.top) / travel, 0), 0.9999) * steps.length
-      setActive(Math.floor(raw))
-      setProgress(raw - Math.floor(raw))
-    }
-    const sync = () => { setPinned(mq.matches); read() }
-    sync()
-    window.addEventListener('scroll', read, { passive: true })
-    window.addEventListener('resize', read)
-    mq.addEventListener('change', sync)
-    return () => { window.removeEventListener('scroll', read); window.removeEventListener('resize', read); mq.removeEventListener('change', sync) }
-  }, [steps.length])
-
-  // Smaller screens: each step plays for STEP_SECONDS, then the next one
-  useEffect(() => {
-    if (pinned || !inView) return
+    if (!inView) return
     const start = performance.now() - progress * STEP_SECONDS * 1000
     let id = 0
     const tick = (now: number) => {
@@ -100,22 +76,16 @@ export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
     id = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pinned, inView, active, steps.length])
+  }, [inView, active, steps.length])
 
-  /** Desktop: scroll to the step's part of the track. Smaller screens: switch directly. */
-  const select = (i: number) => {
-    const el = trackRef.current
-    if (!el || !pinned) { setActive(i); setProgress(0); return }
-    const travel = el.offsetHeight - (window.innerHeight - HEADER)
-    const top = el.getBoundingClientRect().top + window.scrollY - HEADER
-    scrollToY(top + (travel * i) / steps.length + 2)
-  }
+  /** Clicking a step jumps straight to it; the timer carries on from there */
+  const select = (i: number) => { setActive(i); setProgress(0) }
 
   return (
     <section id="journey" ref={ref} className="bg-white py-20">
       <style>{KEYFRAMES}</style>
-      <div ref={trackRef} className="relative" style={pinned ? { height: `${steps.length * 100}vh` } : undefined}>
-        <div className="lg:sticky lg:top-28">
+      <div className="relative">
+        <div>
           <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div>
               <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">From first application to your own agency</h2>
@@ -127,7 +97,7 @@ export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
                   return (
                     <li key={s.title}>
                       <button type="button" onClick={() => select(i)} aria-current={on ? 'step' : undefined}
-                        className={cx('relative flex w-full items-center gap-4 overflow-hidden rounded-2xl px-4 py-3.5 text-left transition-colors', on ? 'bg-gray-50' : 'hover:bg-gray-25')}>
+                        className={cx('relative flex w-full items-center gap-4 overflow-hidden rounded-xl px-4 py-3.5 text-left transition-colors', on ? 'bg-gray-50' : 'hover:bg-gray-25')}>
                         <span className={cx('flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors', on ? 'border-brand bg-brand text-gray-900' : 'border-gray-200 bg-white text-gray-500')}>
                           <Icon size={20} />
                         </span>
@@ -187,7 +157,7 @@ function Stage({ children }: { children: ReactNode }) {
   )
 }
 
-/** Seconds since the scene mounted (runs ~10 s). Reduced motion: jumps to the end. */
+/** Scene time in seconds since it mounted, sped up by SCENE_SPEED (beats are written for a 7 s step). Reduced motion: jumps to the end. */
 function useClock(): number {
   const [t, setT] = useState(0)
   useEffect(() => {
@@ -195,7 +165,7 @@ function useClock(): number {
     const start = performance.now()
     let frame = 0
     const tick = (now: number) => {
-      const s = (now - start) / 1000
+      const s = ((now - start) / 1000) * SCENE_SPEED
       setT(s)
       if (s < 10) frame = requestAnimationFrame(tick)
     }

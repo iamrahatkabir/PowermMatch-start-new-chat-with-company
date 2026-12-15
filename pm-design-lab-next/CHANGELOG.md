@@ -4,6 +4,9 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-15
 
+- **PowerMatch.io Website, Journey:** each step plays 5 s (was 7 s); the scenes inside run 1.4× faster so every beat still fits. Owner asked.
+- **PowerMatch.io Website, Journey:** active step background corners 12 px (was 16 px). Owner asked for a smaller radius.
+- **PowerMatch.io Website (A/B/C), Journey:** no longer pinned on desktop; it scrolls like a normal section and the steps play one after another (7 s each, 1 → 2 → … → 5 → 1) while it is in view, on every screen size. Clicking a step jumps to it. Only the Platform tour stays pinned. Owner asked.
 - **PowerMatch.io Website, Proof:** "own agency first" in the title is black like the rest (was gray). Owner asked.
 - **PowerMatch.io Website (A/B/C):** sticky Start Your Agency bar at the bottom of the mobile screen removed (footer bottom space reduced to match). Owner asked.
 - **PowerMatch.io Website (A/B/C):** every gap between sections is 160 px (desktop and mobile): sections `py-20` (was 112/80 px each side), Final CTA `py-20`, footer `pt-20`, Platform tour `pt-40 pb-20` (the hero has no bottom padding). Journey: the content itself pins 48 px under the header instead of a full-screen centered box, so its gaps are 160 px too. Owner asked.
