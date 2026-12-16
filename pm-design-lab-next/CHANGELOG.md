@@ -2,6 +2,13 @@
 
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
+## 2026-12-16
+
+- **PowerMatch.io Website (A/B/C), Journey:** Story (motion right) is the default; the Journey toolbar buttons are gone. List, Timeline and Story stay in code (`JOURNEY_LAYOUTS`, `parts/JourneySwitch.tsx`) to bring back. Owner asked.
+- **PowerMatch.io Website, Journey Story (motion right):** the line above the step title shows only the time (e.g. "Week 1"), no "Step 01 of 05". Owner asked.
+- **PowerMatch.io Website (A/B/C), Journey:** fourth layout "Story (motion right)" (`layout="storyRight"`): the Story layout mirrored, content left and animation right, Start button left and arrows right; each step plays 7 s (the others stay 5 s; scenes keep their pace per layout). Owner asked.
+- **PowerMatch.io Website (A/B/C), Journey:** three layouts to compare, toolbar "Journey: …" (`layout` in `site/JourneyShowcase.tsx`, `parts/JourneySwitch.tsx`, page prop `journeyLayout`): List (default, the current one), Timeline (numbered steps across the top with a filling yellow line, wide scene below, step text + button under it), Story (scene left; on the right story bars, the step's text, what You / PowerMatch do, back / next arrows). Same scenes and 5 s timer in all three. Owner asked for a few versions.
+
 ## 2026-12-15
 
 - **PowerMatch.io Website, Journey:** each step plays 5 s (was 7 s); the scenes inside run 1.4× faster so every beat still fits. Owner asked.

@@ -1,9 +1,9 @@
 'use client'
-// "From first application to your own agency" (all versions; not pinned: the steps play one after another on a timer while the section is in view, clicking a step jumps to it): a clean step list on the left and interactive visuals on the right. Each step plays a short scene: a cursor moves, types, clicks and drags; numbers count up;
+// "From first application to your own agency" (all versions; three layouts to compare, `layout`: list / timeline / story; not pinned: the steps play one after another on a timer while the section is in view, clicking a step jumps to it): a clean step list on the left and interactive visuals on the right. Each step plays a short scene: a cursor moves, types, clicks and drags; numbers count up;
 // a chart draws itself and answers to hover. The visual tilts gently with the mouse.
 // Auto-advances (paused on hover or off screen). Reduced motion: scenes show their end state, no tilt.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
-import { Building2, CalendarDays, Check, ClipboardCheck, GraduationCap, Handshake, Loader2, MousePointer2, Sparkles, TrendingUp, UserRound } from 'lucide-react'
+import { Building2, CalendarDays, Check, ChevronLeft, ChevronRight, ClipboardCheck, GraduationCap, Handshake, Loader2, MousePointer2, Sparkles, TrendingUp, UserRound } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import type { JourneyStep, PreviewJob, PreviewWorker } from './types'
 import { SiteButton } from './SiteButton'
@@ -17,11 +17,20 @@ type Props = {
   /** Candidates (step 4) */
   workers: PreviewWorker[]
   onStart?: () => void
+  /** list = step list left, scene right (default) · timeline = numbered steps across the top, wide scene below ·
+   *  story = scene left, one step at a time on the right with story bars, what you / we do, and back / next ·
+ *  storyRight = the same with the content left and the scene right, Start button left and arrows right, 7 s a step */
+  layout?: JourneyLayout
 }
 
+export const JOURNEY_LAYOUTS = { list: 'List', timeline: 'Timeline', story: 'Story', storyRight: 'Story (motion right)' } as const
+export type JourneyLayout = keyof typeof JOURNEY_LAYOUTS
+
 const STEP_SECONDS = 5
-/** The scenes were timed for 7 s steps (last beat at 6 s); they now play this much faster so every beat fits in STEP_SECONDS */
-const SCENE_SPEED = 7 / STEP_SECONDS
+/** Story (motion right) plays each step a bit longer (owner, 16.12.2026) */
+const STEP_SECONDS_STORY_RIGHT = 7
+/** The scenes' beats are written for a 7 s step (last beat at 6 s); a shorter step plays them faster (7 / step seconds) so every beat fits */
+const SCENE_BASE_SECONDS = 7
 const ICONS = [ClipboardCheck, GraduationCap, Handshake, UserRound, TrendingUp]
 
 const KEYFRAMES = `
@@ -45,7 +54,7 @@ const prog = (t: number, a: number, b: number) => 1 - Math.pow(1 - clamp((t - a)
 /* ---------- section ---------- */
 
 
-export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
+export function JourneyShowcase({ steps, jobs, workers, onStart, layout = 'storyRight' }: Props) {
   const [active, setActive] = useState(0)
   /** 0–1 through the active step (a timer) */
   const [progress, setProgress] = useState(0)
@@ -62,13 +71,15 @@ export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
     return () => io.disconnect()
   }, [])
 
-  // Every screen size: while the section is in view, each step plays for STEP_SECONDS, then the next one (1 → 2 → … → 5 → 1)
+  const stepSeconds = layout === 'storyRight' ? STEP_SECONDS_STORY_RIGHT : STEP_SECONDS
+
+  // Every screen size: while the section is in view, each step plays for stepSeconds, then the next one (1 → 2 → … → 5 → 1)
   useEffect(() => {
     if (!inView) return
-    const start = performance.now() - progress * STEP_SECONDS * 1000
+    const start = performance.now() - progress * stepSeconds * 1000
     let id = 0
     const tick = (now: number) => {
-      const p = (now - start) / (STEP_SECONDS * 1000)
+      const p = (now - start) / (stepSeconds * 1000)
       if (p >= 1) { setActive((i) => (i + 1) % steps.length); setProgress(0); return }
       setProgress(p)
       id = requestAnimationFrame(tick)
@@ -76,57 +87,181 @@ export function JourneyShowcase({ steps, jobs, workers, onStart }: Props) {
     id = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, active, steps.length])
+  }, [inView, active, steps.length, stepSeconds])
 
   /** Clicking a step jumps straight to it; the timer carries on from there */
   const select = (i: number) => { setActive(i); setProgress(0) }
 
+  const scene = seen && <Scene key={active} index={active % ICONS.length} jobs={jobs} workers={workers} speed={SCENE_BASE_SECONDS / stepSeconds} />
+  const shared = { steps, active, progress, select, onStart, scene }
+
   return (
     <section id="journey" ref={ref} className="bg-white py-20">
       <style>{KEYFRAMES}</style>
-      <div className="relative">
-        <div>
-          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-            <div>
-              <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">From first application to your own agency</h2>
+      {layout === 'timeline' ? <TimelineLayout {...shared} /> : layout === 'story' ? <StoryLayout {...shared} /> : layout === 'storyRight' ? <StoryLayout {...shared} motionRight /> : <ListLayout {...shared} />}
+    </section>
+  )
+}
 
-              <ol className="mt-10 flex flex-col gap-1">
-                {steps.map((s, i) => {
-                  const Icon = ICONS[i % ICONS.length]
-                  const on = i === active
-                  return (
-                    <li key={s.title}>
-                      <button type="button" onClick={() => select(i)} aria-current={on ? 'step' : undefined}
-                        className={cx('relative flex w-full items-center gap-4 overflow-hidden rounded-xl px-4 py-3.5 text-left transition-colors', on ? 'bg-gray-50' : 'hover:bg-gray-25')}>
-                        <span className={cx('flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors', on ? 'border-brand bg-brand text-gray-900' : 'border-gray-200 bg-white text-gray-500')}>
-                          <Icon size={20} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className={cx('block truncate text-lg font-semibold transition-colors', on ? 'text-gray-900' : 'text-gray-500')}>{s.title}</span>
-                          <span className="block truncate text-sm text-gray-500">{s.phase}</span>
-                        </span>
-                        <span className={cx('shrink-0 font-display text-sm font-semibold tabular-nums transition-colors', on ? 'text-gray-900' : 'text-gray-300')}>{String(i + 1).padStart(2, '0')}</span>
-                        {on && (
-                          <span aria-hidden className="absolute inset-x-4 bottom-0 h-0.5 overflow-hidden rounded-full bg-gray-200">
-                            <span className="block h-full origin-left bg-brand" style={{ transform: `scaleX(${progress})` }} />
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  )
-                })}
-              </ol>
+type LayoutProps = { steps: JourneyStep[]; active: number; progress: number; select: (i: number) => void; onStart?: () => void; scene: ReactNode }
+const TITLE = 'From first application to your own agency'
+const num = (i: number) => String(i + 1).padStart(2, '0')
 
-              <SiteButton onClick={onStart} className="mt-10">Start Your Agency</SiteButton>
+/* ---------- layout: list (step list left, scene right) ---------- */
+
+function ListLayout({ steps, active, progress, select, onStart, scene }: LayoutProps) {
+  return (
+    <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+      <div>
+        <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">{TITLE}</h2>
+        <ol className="mt-10 flex flex-col gap-1">
+          {steps.map((s, i) => {
+            const Icon = ICONS[i % ICONS.length]
+            const on = i === active
+            return (
+              <li key={s.title}>
+                <button type="button" onClick={() => select(i)} aria-current={on ? 'step' : undefined}
+                  className={cx('relative flex w-full items-center gap-4 overflow-hidden rounded-xl px-4 py-3.5 text-left transition-colors', on ? 'bg-gray-50' : 'hover:bg-gray-25')}>
+                  <span className={cx('flex size-11 shrink-0 items-center justify-center rounded-xl border transition-colors', on ? 'border-brand bg-brand text-gray-900' : 'border-gray-200 bg-white text-gray-500')}>
+                    <Icon size={20} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className={cx('block truncate text-lg font-semibold transition-colors', on ? 'text-gray-900' : 'text-gray-500')}>{s.title}</span>
+                    <span className="block truncate text-sm text-gray-500">{s.phase}</span>
+                  </span>
+                  <span className={cx('shrink-0 font-display text-sm font-semibold tabular-nums transition-colors', on ? 'text-gray-900' : 'text-gray-300')}>{num(i)}</span>
+                  {on && (
+                    <span aria-hidden className="absolute inset-x-4 bottom-0 h-0.5 overflow-hidden rounded-full bg-gray-200">
+                      <span className="block h-full origin-left bg-brand" style={{ transform: `scaleX(${progress})` }} />
+                    </span>
+                  )}
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+        <SiteButton onClick={onStart} className="mt-10">Start Your Agency</SiteButton>
+      </div>
+      <Stage>{scene}</Stage>
+    </div>
+  )
+}
+
+/* ---------- layout: timeline (numbered steps across the top, wide scene below) ---------- */
+
+function TimelineLayout({ steps, active, progress, select, onStart, scene }: LayoutProps) {
+  const n = steps.length
+  const step = steps[active]
+  // the line runs from the first circle's center to the last (10 % → 90 % of the row) and fills as the steps play
+  const fill = n > 1 ? Math.min((active + progress) / (n - 1), 1) : 1
+  return (
+    <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+      <h2 className="mx-auto max-w-3xl text-center font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">{TITLE}</h2>
+
+      <ol className="relative mx-auto mt-12 grid max-w-5xl sm:mt-14" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+        <span aria-hidden className="absolute top-5 h-0.5 rounded-full bg-gray-200" style={{ left: `${50 / n}%`, right: `${50 / n}%` }}>
+          <span className="block h-full origin-left rounded-full bg-brand" style={{ transform: `scaleX(${fill})` }} />
+        </span>
+        {steps.map((s, i) => {
+          const on = i === active
+          const done = i < active
+          return (
+            <li key={s.title} className="relative min-w-0">
+              <button type="button" onClick={() => select(i)} aria-current={on ? 'step' : undefined} aria-label={`${num(i)} ${s.title}`}
+                className="group flex w-full flex-col items-center px-1 text-center">
+                <span className={cx('flex size-10 shrink-0 items-center justify-center rounded-full border-2 font-display text-sm font-semibold tabular-nums transition-colors',
+                  on ? 'border-gray-900 bg-gray-900 text-white' : done ? 'border-brand bg-brand text-gray-900' : 'border-gray-200 bg-white text-gray-500 group-hover:border-gray-300')}>
+                  {done ? <Check size={16} strokeWidth={3} /> : num(i)}
+                </span>
+                <span className={cx('mt-3 hidden w-full truncate text-sm font-semibold transition-colors sm:block lg:text-base', on ? 'text-gray-900' : 'text-gray-500')}>{s.title}</span>
+                <span className="mt-0.5 hidden w-full truncate text-xs text-gray-500 lg:block">{s.phase}</span>
+              </button>
+            </li>
+          )
+        })}
+      </ol>
+
+      <div className="mx-auto mt-10 max-w-5xl">
+        <Stage>{scene}</Stage>
+        <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+          <div className="min-w-0 max-w-2xl">
+            <p className="text-sm font-medium text-gray-500">Step {num(active)} · {step.phase}</p>
+            <h3 className="mt-1 text-2xl font-semibold text-gray-900">{step.title}</h3>
+            <p className="mt-2 text-base text-gray-600 sm:text-lg">{step.text}</p>
+          </div>
+          <SiteButton onClick={onStart} className="shrink-0 self-start sm:self-auto">Start Your Agency</SiteButton>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- layout: story (scene left, one step at a time on the right) ---------- */
+
+/** motionRight: content left + scene right, Start button left + arrows right (Story (motion right)) */
+function StoryLayout({ steps, active, progress, select, onStart, scene, motionRight }: LayoutProps & { motionRight?: boolean }) {
+  const n = steps.length
+  const step = steps[active]
+  return (
+    <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+      <h2 className="max-w-3xl font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">{TITLE}</h2>
+
+      <div className={cx('mt-12 grid grid-cols-1 gap-10 lg:gap-16', motionRight ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]')}>
+        <div className={cx('order-2', motionRight ? 'lg:order-2' : 'lg:order-1')}><Stage>{scene}</Stage></div>
+
+        <div className={cx('order-1 flex flex-col lg:py-4', motionRight ? 'lg:order-1' : 'lg:order-2')}>
+          {/* story bars: done steps full, the playing one fills, later ones empty; each bar jumps to its step */}
+          <div className="flex gap-1.5">
+            {steps.map((s, i) => (
+              <button key={s.title} type="button" onClick={() => select(i)} aria-label={`${num(i)} ${s.title}`} aria-current={i === active ? 'step' : undefined}
+                className="group flex-1 py-2">
+                <span className="block h-1 overflow-hidden rounded-full bg-gray-200 group-hover:bg-gray-300">
+                  <span className="block h-full origin-left bg-brand" style={{ transform: `scaleX(${i < active ? 1 : i === active ? progress : 0})` }} />
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div key={active} className="pmx-scene mt-8" style={anim('pmx-in', 0, 0.4)}>
+            <p className="text-sm font-medium text-gray-500">{motionRight ? step.phase : `Step ${num(active)} of ${num(n - 1)} · ${step.phase}`}</p>
+            <h3 className="mt-2 text-3xl font-semibold text-gray-900">{step.title}</h3>
+            <p className="mt-4 text-lg text-gray-600">{step.text}</p>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+              <Doing title="You" items={step.you} />
+              <Doing title="PowerMatch" items={step.platform} />
             </div>
+          </div>
 
-            <Stage>
-              {seen && <Scene key={active} index={active % ICONS.length} jobs={jobs} workers={workers} />}
-            </Stage>
+          <div className={cx('mt-10 flex items-center gap-3 lg:mt-auto lg:pt-10', motionRight && 'flex-row-reverse')}>
+            {/* motionRight reverses the row: Start button on the left, arrows on the right (Previous still before Next) */}
+            <div className={cx('flex gap-3', motionRight && 'ml-auto')}>
+              <button type="button" onClick={() => select((active - 1 + n) % n)} aria-label="Previous step"
+                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-gray-300 bg-white text-gray-700 shadow-xs hover:bg-gray-50"><ChevronLeft size={18} /></button>
+              <button type="button" onClick={() => select((active + 1) % n)} aria-label="Next step"
+                className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-gray-300 bg-white text-gray-700 shadow-xs hover:bg-gray-50"><ChevronRight size={18} /></button>
+            </div>
+            <SiteButton onClick={onStart} className={motionRight ? undefined : 'ml-auto'}>Start Your Agency</SiteButton>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  )
+}
+
+function Doing({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="min-w-0">
+      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-gray-500">{title}</p>
+      <ul className="mt-3 space-y-2.5">
+        {items.map((it) => (
+          <li key={it} className="flex gap-2.5 text-sm text-gray-700">
+            <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-brand text-gray-900"><Check size={10} strokeWidth={3} /></span>
+            <span className="min-w-0">{it}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
@@ -157,15 +292,15 @@ function Stage({ children }: { children: ReactNode }) {
   )
 }
 
-/** Scene time in seconds since it mounted, sped up by SCENE_SPEED (beats are written for a 7 s step). Reduced motion: jumps to the end. */
-function useClock(): number {
+/** Scene time in seconds since it mounted, times `speed` (beats are written for a 7 s step). Reduced motion: jumps to the end. */
+function useClock(speed: number): number {
   const [t, setT] = useState(0)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setT(60); return }
     const start = performance.now()
     let frame = 0
     const tick = (now: number) => {
-      const s = ((now - start) / 1000) * SCENE_SPEED
+      const s = ((now - start) / 1000) * speed
       setT(s)
       if (s < 10) frame = requestAnimationFrame(tick)
     }
@@ -175,8 +310,8 @@ function useClock(): number {
   return t
 }
 
-function Scene({ index, jobs, workers }: { index: number; jobs: PreviewJob[]; workers: PreviewWorker[] }) {
-  const t = useClock()
+function Scene({ index, jobs, workers, speed }: { index: number; jobs: PreviewJob[]; workers: PreviewWorker[]; speed: number }) {
+  const t = useClock(speed)
   return (
     <div className="pmx-scene relative flex size-full items-center justify-center">
       {index === 0 && <ApplyScene t={t} />}

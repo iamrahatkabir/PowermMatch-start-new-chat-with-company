@@ -17,7 +17,7 @@ import { HeroSoft } from './HeroSoft'
 import { HeroSpotlight } from './HeroSpotlight'
 import { SiteButton } from './SiteButton'
 import { CalculatorBrand } from './CalculatorBrand'
-import { JourneyShowcase } from './JourneyShowcase'
+import { JourneyShowcase, type JourneyLayout } from './JourneyShowcase'
 import { BusinessModelMotion } from './BusinessModelMotion'
 
 type Props = {
@@ -43,6 +43,8 @@ type Props = {
   ctaButtonFx?: ButtonFx
   /** Logo tile above the Final CTA headline (FinalCtaShowcase.tsx LOGO_TILES). Dark is the owner's pick; the others are kept in code, unused */
   ctaLogoTile?: LogoTileStyle
+  /** Journey section layout (JourneyShowcase.tsx JOURNEY_LAYOUTS). Story (motion right) is the owner's pick (16.12.2026); the others are kept in code, unused */
+  journeyLayout?: JourneyLayout
 }
 
 const NAV = [
@@ -54,7 +56,7 @@ const NAV = [
 ]
 
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight' }: Props) {
   useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
@@ -113,7 +115,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
         <BusinessModelMotion model={model} workers={workers} jobs={jobs} onStart={start} />
         <CalculatorBrand model={model} onStart={start} />
-        <JourneyShowcase steps={content.journey} jobs={jobs} workers={workers} onStart={start} />
+        <JourneyShowcase steps={content.journey} jobs={jobs} workers={workers} onStart={start} layout={journeyLayout} />
         <Proof stats={content.proofStats} headline={content.proofRevenue} markets={content.markets} onStart={start} />
         <FounderSection founder={content.founder} photoSrc={founderPhotoSrc} videoSrc={founderVideoSrc} onStart={start} />
         <FaqSection faqs={content.faqs} />
