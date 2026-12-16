@@ -15,6 +15,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/AgencyPreview.tsx` | Version A's mini platform: Sales, Inbox, Employees, Commissions (`AGENCY_TABS`). Commissions never shows the platform fee |
 | `site/PlatformTour.tsx` | All versions (`platformStyle` defaults to "scroll"; "tabs" = the older click tabs `PlatformTabs` in sections.tsx, unused). `screens` prop: real screenshot per tab (all four: Sales, Inbox, Employees, Commissions, `public/recruiters-website/screens/`), others use the mini platform. Platform section in Mixpanel's layout (white, lined frame, tab rail, title + text + button, yellow gradient panel), scroll-driven on desktop (pins, 1 screen per tab, `lg:h-[400vh]` track + sticky panel); clickable tabs below lg |
 | `site/frame.ts` | `FRAME_WIDTH`: version A's lined frame width, shared by header, client band and Platform section |
+| `parts/FontCompare.tsx` | Not used now (owner kept Onest; version D removed, add a D.tsx rendering it to bring it back). Was version D: version A twice side by side at 1440 px scaled to fit, Onest left, Inter + Poppins right (`?font=inter`), scrolling together |
 | `site/SiteFooter.tsx` | Footer (all versions), copied from the owner's PowerMatch footer: Product / Company / Legal / Candidates links (placeholders), logo, phone, email, address, © 2027 + CVR, Instagram / LinkedIn / Facebook buttons |
 | `site/ClientBand.tsx` | Band under every hero (A/B/C): Trustpilot score + moving client logos on the frame lines. Props `trustRating`, `clientLogos` |
 | `site/TrustpilotBadge.tsx` | Trustpilot rating under the hero buttons (all versions); data `trustRating` {score, reviews, url} |
@@ -47,6 +48,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 
 ## Rules from Las (14.12.2026)
 
+- Font (owner, 16.12.2026): Onest for everything, body and headings (`site/siteFont.ts`, only inside this site). Page prop `font='inter'` shows the old Inter + Poppins, for version D's compare.
 - Section spacing (owner, 15.12.2026): 160 px between every two sections, desktop and mobile: each section `py-20` (80 + 80); Platform tour `pt-40` because the hero has no bottom padding; footer `pt-20`.
 - Buttons (owner, 15.12.2026): the big hero button size (`SiteButton size="lg"`) is used in the hero and the Final CTA card (owner allowed). Every other section uses the header-size `SiteButton`.
 

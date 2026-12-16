@@ -8,6 +8,7 @@ import type { RecruitersSiteContent } from './types'
 import type { CtaLook, LogoTileStyle } from './FinalCtaShowcase'
 import type { ButtonFx } from './CtaButtonFx'
 import { SiteFooter } from './SiteFooter'
+import { onest, SITE_FONT_STYLE } from './siteFont'
 import { FaqSection, FinalCta, FounderSection, Proof, PlatformTabs } from './sections'
 import { PlatformTour } from './PlatformTour'
 import { FRAME_WIDTH } from './frame'
@@ -45,6 +46,8 @@ type Props = {
   ctaLogoTile?: LogoTileStyle
   /** Journey section layout (JourneyShowcase.tsx JOURNEY_LAYOUTS). Story (motion right) is the owner's pick (16.12.2026); the others are kept in code, unused */
   journeyLayout?: JourneyLayout
+  /** onest = the site font (default, owner 16.12.2026) · inter = the lab's Inter body + Poppins headings, for comparing */
+  font?: 'onest' | 'inter'
 }
 
 const NAV = [
@@ -56,7 +59,7 @@ const NAV = [
 ]
 
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight', font = 'onest' }: Props) {
   useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
@@ -72,7 +75,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
   const { model, workers, jobs } = content
 
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900">
+    <div className={`${onest.variable} min-h-screen bg-white font-sans text-gray-900`} style={font === 'onest' ? SITE_FONT_STYLE : undefined}>
       <header className={`sticky top-0 z-30 border-b transition-colors ${scrolled || menuOpen ? 'border-gray-200 bg-white' : 'border-transparent bg-transparent'}`}>
         <div className={platformStyle === 'scroll' ? `${FRAME_WIDTH} flex h-16 items-center gap-6 px-4 sm:px-0` : 'mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-8'}>
           <a href="#" onClick={(e) => { e.preventDefault(); scrollToY(0) }} className="flex shrink-0 items-center gap-2" aria-label="powermatch.io home">

@@ -24,7 +24,8 @@ export function DesignPage({ slug }: { slug: string }) {
   const router = useRouter()
   const params = useSearchParams()
   const design = getDesign(slug)
-  const [toolbar, setToolbar] = useState(true)
+  // ?toolbar=0 starts with the toolbar hidden (used when a variant is shown inside a frame, e.g. a side-by-side compare)
+  const [toolbar, setToolbar] = useState(params.get('toolbar') !== '0')
   const [slot, setSlot] = useState<HTMLSpanElement | null>(null)
   const keys = design?.keys ?? []
   const v = params.get('v') ?? ''

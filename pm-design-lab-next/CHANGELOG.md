@@ -4,6 +4,10 @@ Newest first. Each entry: what changed, where, and the instruction behind it. Ke
 
 ## 2026-12-16
 
+- **PowerMatch.io Website:** owner kept Onest. Version D (font compare) removed from the toolbar; its code stays in `parts/FontCompare.tsx` (and the `font='inter'` prop) to bring back.
+- **PowerMatch.io Website, new version D "Font: Onest vs Inter":** version A twice side by side at desktop size (1440 px, scaled to fit), Onest left and the old Inter + Poppins right, scrolling together (toolbar "Scroll together: On / Off"). `parts/FontCompare.tsx`; page prop `font` ('onest' default / 'inter'); A reads `?font=inter`. Lab: `?toolbar=0` opens a variant with the toolbar hidden (`src/lab/DesignPage.tsx`). Owner asked to compare the fonts side by side.
+- **PowerMatch.io Website (A/B/C):** headings use Onest too (was Poppins), so the whole site is Onest (`--font-display` set alongside `--font-sans` in `site/siteFont.ts`). Owner asked.
+- **PowerMatch.io Website (A/B/C):** body font is Onest instead of Inter (`site/siteFont.ts`, next/font/google, self-hosted; set on the page root so `font-sans` = Onest inside the site only). Headings stay Poppins (`font-display`); the rest of the lab keeps Inter. Owner asked.
 - **PowerMatch.io Website (A/B/C), Journey:** Story (motion right) is the default; the Journey toolbar buttons are gone. List, Timeline and Story stay in code (`JOURNEY_LAYOUTS`, `parts/JourneySwitch.tsx`) to bring back. Owner asked.
 - **PowerMatch.io Website, Journey Story (motion right):** the line above the step title shows only the time (e.g. "Week 1"), no "Step 01 of 05". Owner asked.
 - **PowerMatch.io Website (A/B/C), Journey:** fourth layout "Story (motion right)" (`layout="storyRight"`): the Story layout mirrored, content left and animation right, Start button left and arrows right; each step plays 7 s (the others stay 5 s; scenes keep their pace per layout). Owner asked.
