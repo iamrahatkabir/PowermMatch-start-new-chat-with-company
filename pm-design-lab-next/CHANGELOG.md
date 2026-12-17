@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-17
+
+- **PowerMatch.io Website (all versions):** every section now lines up with the navbar's left and right edges (logo to Start button) at all widths. New `SITE_CONTAINER` in `site/frame.ts` (navbar width, 16 px padding on phones) replaces the max-w-6xl / 7xl containers in Business model, Calculator, Journey, Proof, Founder, FAQ, Final CTA and footer. FAQ is now two columns (title + topics left, questions right) so it fills the width. Owner asked for sections to align with the navbar.
+
 Newest first. Each entry: what changed, where, and the instruction behind it. Keep entries short.
 
 ## 2026-12-16

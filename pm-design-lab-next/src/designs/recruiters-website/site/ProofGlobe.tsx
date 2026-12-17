@@ -3,6 +3,7 @@
 // The globe turns slowly on its own once on screen; drag it left or right to spin it. Countries we operate in are yellow,
 // and their flags pop up on the globe while they face the viewer. Below it the same countries as flag chips.
 // Map: d3-geo orthographic + world-atlas 110m. Reduced motion: no auto-turn (dragging still works).
+import { SITE_CONTAINER } from './frame'
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
@@ -43,7 +44,7 @@ export function Proof({ stats, markets, headline, onStart }: Props) {
   const all = headline ? [headline, ...stats] : stats
   return (
     <section id="proof" className="overflow-hidden bg-white py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+      <div className={SITE_CONTAINER}>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0">
             <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl xl:text-[56px]">We built it for our own agency first</h2>

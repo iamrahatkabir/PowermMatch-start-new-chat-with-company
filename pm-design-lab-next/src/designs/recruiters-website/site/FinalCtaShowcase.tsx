@@ -1,6 +1,7 @@
 'use client'
 // Final call to action (all versions): one big gradient card (yellow into orange, green or lavender: CTA_LOOKS) with the PowerMatch mark, the headline, a white
 // Start button, and the hero's animated Companies screen rising out of the bottom edge (cropped by the card).
+import { FRAME_WIDTH } from './frame'
 import { BrowserFrame } from './BrowserFrame'
 import { PlatformScene } from './PlatformScenes'
 import { CtaButton, type ButtonFx } from './CtaButtonFx'
@@ -73,8 +74,8 @@ const NOISE = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 
 export function FinalCta({ onStart, look = 'dusk', noise = true, buttonFx = 'beam', logoTile = 'dark' }: { onStart?: () => void; look?: CtaLook; noise?: boolean; buttonFx?: ButtonFx; logoTile?: LogoTileStyle }) {
   return (
-    <section className="bg-white px-4 py-20 sm:px-8">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] px-4 pt-14 text-center sm:px-10 sm:pt-20" style={{ background: CTA_LOOKS[look].bg }}>
+    <section className="bg-white px-4 py-20 sm:px-0">
+      <div className={`${FRAME_WIDTH} relative overflow-hidden rounded-[32px] px-4 pt-14 text-center sm:px-10 sm:pt-20`} style={{ background: CTA_LOOKS[look].bg }}>
         {noise && <div aria-hidden className="pointer-events-none absolute inset-0 opacity-35 mix-blend-overlay" style={{ backgroundImage: NOISE }} />}
         <LogoTile style={logoTile} />
         <h2 className="relative mx-auto mt-8 max-w-3xl font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-display-2 lg:text-display-1">Ready to build an agency of your own?</h2>

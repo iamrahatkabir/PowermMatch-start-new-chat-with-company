@@ -1,5 +1,6 @@
 'use client'
 // Sections of the powermatch.io website. Each takes its data as props; no mock imports.
+import { SITE_CONTAINER } from './frame'
 import { useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { PmButton } from '@/ds'
@@ -8,7 +9,7 @@ import { cx } from '@/lib/cx'
 import type { BusinessModel, Faq, Founder, PreviewJob, PreviewWorker, SiteStat } from './types'
 import { PlatformPreview, PREVIEW_TABS, type PreviewTab } from './PlatformPreview'
 
-const container = 'mx-auto w-full max-w-6xl px-4 sm:px-8'
+const container = SITE_CONTAINER
 
 type Tone = 'dark' | 'light'
 
@@ -95,13 +96,16 @@ export function FaqSection({ faqs }: { faqs: Faq[] }) {
   const shown = topic === 'All' ? faqs : faqs.filter((f) => f.topic === topic)
   return (
     <section id="faq" className="bg-white py-20">
-      <div className={cx(container, 'max-w-3xl')}>
-        <SectionTitle title="Honest answers to common questions" center />
-        <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
-          {topics.map((t) => (
-            <button key={t} type="button" onClick={() => setTopic(t)}
-              className={cx('shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors', topic === t ? 'border-marketing-deep bg-marketing-deep text-white' : 'border-gray-200 text-gray-700 hover:bg-gray-50')}>{t}</button>
-          ))}
+      {/* title and topics on the left, the questions on the right; both columns sit on the navbar's edges */}
+      <div className={cx(container, 'grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16')}>
+        <div className="min-w-0">
+          <h2 className="font-display text-3xl font-semibold text-marketing-deep sm:text-[40px] sm:leading-tight">Honest answers to common questions</h2>
+          <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 lg:mt-8">
+            {topics.map((t) => (
+              <button key={t} type="button" onClick={() => setTopic(t)}
+                className={cx('shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors', topic === t ? 'border-marketing-deep bg-marketing-deep text-white' : 'border-gray-200 text-gray-700 hover:bg-gray-50')}>{t}</button>
+            ))}
+          </div>
         </div>
         <ul className="divide-y divide-gray-200 rounded-2xl border border-gray-200">
           {shown.map((f) => (

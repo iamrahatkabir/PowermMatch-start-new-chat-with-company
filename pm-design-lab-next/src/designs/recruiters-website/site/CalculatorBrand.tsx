@@ -1,6 +1,7 @@
 'use client'
 // Earnings Estimate in brand colors: white section with a soft yellow glow, white card, yellow only on the key bits
 // (selected preset, slider, your estimate).
+import { SITE_CONTAINER } from './frame'
 import { useState } from 'react'
 import { Users } from 'lucide-react'
 import { cx } from '@/lib/cx'
@@ -33,7 +34,7 @@ export function CalculatorBrand({ model, onStart }: Props) {
   return (
     <section id="calculator" className="relative overflow-hidden bg-white py-20">
       <div aria-hidden className="pointer-events-none absolute inset-0 [background:radial-gradient(60%_70%_at_85%_40%,var(--color-brand-light)_0%,transparent_70%)]" />
-      <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-8 lg:grid-cols-2">
+      <div className={`${SITE_CONTAINER} relative grid grid-cols-1 items-center gap-12 lg:grid-cols-2`}>
         <div>
           <h2 className="font-display text-3xl font-semibold text-marketing-deep sm:text-[40px] sm:leading-tight">What could your agency earn?</h2>
           <p className="mt-4 text-base text-gray-600 sm:text-lg">Move the slider to see an estimate for a number of active workers. Full-time recruiters on our own team earn between 60,000 and 110,000 DKK a month.</p>

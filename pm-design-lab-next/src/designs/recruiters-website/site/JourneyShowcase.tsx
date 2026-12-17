@@ -2,6 +2,7 @@
 // "From first application to your own agency" (all versions; three layouts to compare, `layout`: list / timeline / story; not pinned: the steps play one after another on a timer while the section is in view, clicking a step jumps to it): a clean step list on the left and interactive visuals on the right. Each step plays a short scene: a cursor moves, types, clicks and drags; numbers count up;
 // a chart draws itself and answers to hover. The visual tilts gently with the mouse.
 // Auto-advances (paused on hover or off screen). Reduced motion: scenes show their end state, no tilt.
+import { SITE_CONTAINER } from './frame'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Building2, CalendarDays, Check, ChevronLeft, ChevronRight, ClipboardCheck, GraduationCap, Handshake, Loader2, MousePointer2, Sparkles, TrendingUp, UserRound } from 'lucide-react'
 import { cx } from '@/lib/cx'
@@ -111,7 +112,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0')
 
 function ListLayout({ steps, active, progress, select, onStart, scene }: LayoutProps) {
   return (
-    <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+    <div className={`${SITE_CONTAINER} grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16`}>
       <div>
         <h2 className="font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">{TITLE}</h2>
         <ol className="mt-10 flex flex-col gap-1">
@@ -155,7 +156,7 @@ function TimelineLayout({ steps, active, progress, select, onStart, scene }: Lay
   // the line runs from the first circle's center to the last (10 % → 90 % of the row) and fills as the steps play
   const fill = n > 1 ? Math.min((active + progress) / (n - 1), 1) : 1
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+    <div className={SITE_CONTAINER}>
       <h2 className="mx-auto max-w-3xl text-center font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">{TITLE}</h2>
 
       <ol className="relative mx-auto mt-12 grid max-w-5xl sm:mt-14" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
@@ -203,7 +204,7 @@ function StoryLayout({ steps, active, progress, select, onStart, scene, motionRi
   const n = steps.length
   const step = steps[active]
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+    <div className={SITE_CONTAINER}>
       <h2 className="max-w-3xl font-display text-4xl font-semibold leading-[1.1] text-gray-900 sm:text-5xl">{TITLE}</h2>
 
       <div className={cx('mt-12 grid grid-cols-1 gap-10 lg:gap-16', motionRight ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : 'lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]')}>

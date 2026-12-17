@@ -2,6 +2,7 @@
 // Founder section (all versions): one card. Top: a soft white gradient with "Meet Las", a title and the quote on the
 // left, Las's photo fading in on the right with a "Watch Las's Story" button. Bottom strip: short line + Start button.
 // The button opens the video in a pop-up: `videoSrc` or `founder.videoUrl` (a YouTube embed link or a video file).
+import { SITE_CONTAINER } from './frame'
 import { useEffect, useState } from 'react'
 import { Play, X } from 'lucide-react'
 import { SiteButton } from './SiteButton'
@@ -21,7 +22,7 @@ export function FounderSection({ founder, photoSrc = '/recruiters-website/founde
 
   return (
     <section id="founder" className="bg-white py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+      <div className={SITE_CONTAINER}>
         <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
           <div className="relative grid grid-cols-1 lg:min-h-[440px] lg:grid-cols-2" style={{ background: GLOW }}>
             {/* photo / video: on top on mobile, right half on desktop */}

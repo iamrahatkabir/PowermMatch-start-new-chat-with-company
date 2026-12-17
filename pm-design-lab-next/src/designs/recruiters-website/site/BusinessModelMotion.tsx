@@ -3,6 +3,7 @@
 // plays a short looping scene while it is on screen (hours ticking, leads arriving and accepted, payouts landing,
 // cover ticked off, a timesheet approved and invoiced, the year growing). Same facts, no DKK, no platform fee.
 // Reduced motion: every scene shows its end state.
+import { SITE_CONTAINER } from './frame'
 import { useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Banknote, Building2, Check, Clock, FileCheck2, MapPin, MousePointer2, Send, ShieldCheck } from 'lucide-react'
 import { cx } from '@/lib/cx'
@@ -43,7 +44,7 @@ export function BusinessModelMotion({ model, workers, jobs, onStart }: Props) {
   return (
     <section id="model" className="bg-white py-20">
       <style>{KEYFRAMES}</style>
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-8">
+      <div className={SITE_CONTAINER}>
         <div className="mb-10 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-semibold text-marketing-deep sm:text-[40px] sm:leading-tight">How your agency makes money</h2>

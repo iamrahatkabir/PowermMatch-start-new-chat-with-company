@@ -1,5 +1,6 @@
 // Site footer (all versions), copied from the owner's PowerMatch footer: four link columns, a rule, logo + contact +
 // address, a rule, copyright + social buttons. Links are placeholders for now (owner, 15.12.2026: they don't have to work).
+import { FRAME_WIDTH } from './frame'
 import type { ReactNode } from 'react'
 
 const COLUMNS: { title: string; links: string[] }[] = [
@@ -39,8 +40,8 @@ const SOCIAL: { label: string; icon: ReactNode }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="px-4 pb-4 pt-20 sm:px-6 sm:pb-6">
-      <div className="mx-auto max-w-[1600px] rounded-3xl bg-gray-50 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-28">
+    <footer className="px-4 pb-4 pt-20 sm:px-0 sm:pb-6">
+      <div className={`${FRAME_WIDTH} rounded-3xl bg-gray-50 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-28`}>
         <div className="mx-auto max-w-6xl">
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
             {COLUMNS.map((c) => (

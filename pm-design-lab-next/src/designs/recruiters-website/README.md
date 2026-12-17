@@ -72,3 +72,5 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 
 ## Placeholders to confirm
 Hero product image, client logos (dummy company names), agency stats (`proofStats`), quote wording, Las's photo, video, role and LinkedIn link.
+
+- Width (owner, 17.12.2026): every section's content sits on the navbar's edges. Use `SITE_CONTAINER` (or `FRAME_WIDTH` for full cards) from `site/frame.ts`, never a separate max-w container. FAQ is two columns on desktop.
