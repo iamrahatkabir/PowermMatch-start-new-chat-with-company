@@ -119,6 +119,11 @@ export const recruitersSite: RecruitersSiteContent = {
     { topic: 'Getting Started', question: 'Why is there an application?', answer: 'Running an agency is real work and not right for everyone. The application and call help us both see if it is a good fit before you start.' },
   ],
   markets: ['Denmark', 'Norway', 'Sweden', 'Germany', 'United Kingdom', 'Ireland', 'Canada', 'United States', 'Australia'],
+  // stock portraits (randomuser.me) for the How It Works money journey; total = workers on site, the rest show as +N
+  workersOnSite: {
+    photos: ['https://randomuser.me/api/portraits/men/32.jpg', 'https://randomuser.me/api/portraits/men/75.jpg', 'https://randomuser.me/api/portraits/women/44.jpg'],
+    total: 7,
+  },
   // from powermatch.io/contact and its footer (18.12.2026)
   contact: { email: 'kontakt@powermatch.dk', phone: '+45 32 22 34 24', addressLines: ['Bredgade 33C', '1260 Copenhagen K'], replyTime: 'Usually replies within 1–2 hours' },
 }

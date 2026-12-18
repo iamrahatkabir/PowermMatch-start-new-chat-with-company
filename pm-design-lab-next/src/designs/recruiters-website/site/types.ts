@@ -98,4 +98,6 @@ export type RecruitersSiteContent = {
   /** Countries recruiters can build an agency in */
   markets: string[]
   contact: ContactInfo
+  /** Workers on site at a client (How It Works money journey): photo URLs shown overlapping, the rest as "+N" */
+  workersOnSite: { photos: string[]; total: number }
 }

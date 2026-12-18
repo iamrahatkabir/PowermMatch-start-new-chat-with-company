@@ -24,7 +24,7 @@ export const MONEY_FLOW_LOOKS = {
 /** 'line' = the first try (numbered line + active card), kept in code but not offered in the toolbar */
 export type MoneyFlowLook = keyof typeof MONEY_FLOW_LOOKS | 'line'
 
-type Props = { model: BusinessModel; worker?: PreviewWorker; look?: MoneyFlowLook }
+type Props = { model: BusinessModel; worker?: PreviewWorker; look?: MoneyFlowLook; workersOnSite?: { photos: string[]; total: number } }
 type FlowProps = Omit<Props, 'look'>
 
 const LOOP = 8
@@ -372,13 +372,22 @@ const SIMPLE_KEYFRAMES = `
 @media (prefers-reduced-motion: reduce) { .mfs-dot { animation: none !important; opacity: 0 } }
 `
 
-/** Plain white cards joined by thin lines; small dots glide along each line from left to right (top to bottom on phones) */
-function SimpleFlow({ model }: FlowProps) {
+/** First letters of a name, e.g. "Mads Holm" → "MH" */
+const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
+
+/** Plain white cards (all the same height) joined by thin lines; small dots glide along each line from left to right (top to bottom on phones) */
+function SimpleFlow({ model, worker, workersOnSite }: FlowProps) {
   const share = `${model.shareMin}–${model.shareMax}%`
-  const cards: { title: string; icon: ReactNode; rows: { mark: ReactNode; title: string; text: string }[]; highlight?: boolean }[] = [
+  const onSite = workersOnSite && workersOnSite.photos.length > 0 ? workersOnSite : null
+  const cards: { title: string; icon: ReactNode; rows: { mark: ReactNode; title: string; text: string; wide?: boolean }[]; highlight?: boolean }[] = [
     {
       title: 'The company', icon: <Building2 size={16} className="text-gray-500" />,
-      rows: [{ mark: 'NB', title: 'Nordbyg A/S', text: 'Pays for every hour worked' }],
+      rows: [
+        { mark: 'NB', title: worker?.client ?? 'Nordbyg A/S', text: 'Pays for every hour worked' },
+        onSite
+          ? { mark: <Faces photos={onSite.photos} total={onSite.total} />, title: `${onSite.total} workers`, text: 'Your workers, on site', wide: true }
+          : { mark: initials(worker?.name ?? 'Mads Holm'), title: worker?.name ?? 'Mads Holm', text: 'Your worker, on site' },
+      ],
     },
     {
       title: 'PowerMatch', icon: <img src="/brand/logo-symbol.svg" alt="" className="h-4 w-auto" />,
@@ -398,7 +407,7 @@ function SimpleFlow({ model }: FlowProps) {
   return (
     <div className="text-left">
       <style>{SIMPLE_KEYFRAMES}</style>
-      <div className="flex flex-col md:grid md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_56px_minmax(0,1fr)] md:items-center">
+      <div className="flex flex-col md:grid md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_56px_minmax(0,1fr)] md:items-stretch">
         {cards.map((c, i) => (
           <div key={c.title} className="contents">
             <div className={cx('min-w-0 rounded-2xl border p-4', c.highlight ? 'border-brand-dark bg-brand-bg' : 'border-gray-200 bg-white')}>
@@ -406,7 +415,7 @@ function SimpleFlow({ model }: FlowProps) {
               <ul className="mt-3 space-y-2">
                 {c.rows.map((r) => (
                   <li key={r.title} className={cx('flex items-center gap-3 rounded-xl px-3 py-2', c.highlight ? 'bg-white' : 'bg-gray-50')}>
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold text-gray-700">{r.mark}</span>
+                    {r.wide ? r.mark : <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold text-gray-700">{r.mark}</span>}
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold text-gray-900">{r.title}</span>
                       <span className="block truncate text-xs text-gray-500">{r.text}</span>
@@ -423,11 +432,23 @@ function SimpleFlow({ model }: FlowProps) {
   )
 }
 
+/** Overlapping worker photos; the last bubble says how many more ("+4") */
+function Faces({ photos, total }: { photos: string[]; total: number }) {
+  const shown = photos.slice(0, 3)
+  const more = total - shown.length
+  return (
+    <span className="flex shrink-0 -space-x-2">
+      {shown.map((src) => <img key={src} src={src} alt="" className="size-8 rounded-full object-cover ring-2 ring-white" />)}
+      {more > 0 && <span className="flex size-8 items-center justify-center rounded-full border border-gray-200 bg-white text-xs font-semibold tabular-nums text-gray-700 ring-2 ring-white">+{more}</span>}
+    </span>
+  )
+}
+
 /** A 1px line with two small dots gliding along it (yellow, then blue) */
 function Connector() {
   const dots = [{ color: 'bg-brand-deep', delay: 0 }, { color: 'bg-marketing-accent', delay: 1.1 }]
   return (
-    <div aria-hidden className="relative mx-auto h-10 w-px bg-gray-300 md:mx-0 md:h-px md:w-full">
+    <div aria-hidden className="relative mx-auto h-10 w-px bg-gray-300 md:mx-0 md:h-px md:w-full md:self-center">
       {dots.map((d) => (
         <span key={d.color}>
           <span className={cx('mfs-dot absolute left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full md:hidden', d.color)} style={{ animation: `mfs-y 2.2s linear ${d.delay}s infinite` }} />

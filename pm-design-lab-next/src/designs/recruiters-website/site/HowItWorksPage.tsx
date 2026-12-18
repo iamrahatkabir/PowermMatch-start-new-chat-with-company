@@ -109,7 +109,7 @@ export function HowItWorksPage({ content, onStart, journeyLayout = 'storyRight',
 
           {/* 2. where the money goes */}
           <Reveal delay={0.24} className="mx-auto mt-16 max-w-5xl sm:mt-20">
-            <MoneyFlow model={model} worker={workers[0]} look={moneyFlowLook} />
+            <MoneyFlow model={model} worker={workers[0]} look={moneyFlowLook} workersOnSite={content.workersOnSite} />
           </Reveal>
         </div>
       </section>
