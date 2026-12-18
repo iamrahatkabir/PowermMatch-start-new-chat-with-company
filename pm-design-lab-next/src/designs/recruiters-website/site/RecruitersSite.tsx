@@ -8,6 +8,7 @@ import type { RecruitersSiteContent, SitePage } from './types'
 import { ContactPage } from './ContactPage'
 import { HowItWorksPage } from './HowItWorksPage'
 import type { MoneyFlowLook } from './MoneyFlow'
+import type { WhoLook } from './WhoDoesWhat'
 import type { CtaLook, LogoTileStyle } from './FinalCtaShowcase'
 import type { ButtonFx } from './CtaButtonFx'
 import { SiteFooter } from './SiteFooter'
@@ -55,6 +56,8 @@ type Props = {
   onNavigate?: (page: SitePage) => void
   /** How It Works page: look of the money journey under the hero. Simple is the owner's pick (18.12.2026); the others are kept in code, unused */
   moneyFlowLook?: MoneyFlowLook
+  /** How It Works page: look of the Who does what section (being compared, 18.12.2026) */
+  whoLook?: WhoLook
   /** onest = the site font (default, owner 16.12.2026) · inter = the lab's Inter body + Poppins headings, for comparing */
   font?: 'onest' | 'inter'
 }
@@ -66,7 +69,7 @@ const PAGE_LINKS: { page: SitePage; label: string }[] = [
 ]
 
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight', font = 'onest', page: pageProp, onNavigate, moneyFlowLook = 'simple' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight', font = 'onest', page: pageProp, onNavigate, moneyFlowLook = 'simple', whoLook = 'cards' }: Props) {
   useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
@@ -129,7 +132,7 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
 
       {page === 'how-it-works' ? (
         <main>
-          <HowItWorksPage content={content} onStart={start} journeyLayout={journeyLayout} moneyFlowLook={moneyFlowLook} />
+          <HowItWorksPage content={content} onStart={start} journeyLayout={journeyLayout} moneyFlowLook={moneyFlowLook} whoLook={whoLook} />
           <FinalCta onStart={start} look={ctaLook} noise={ctaNoise} buttonFx={ctaButtonFx} logoTile={ctaLogoTile} />
         </main>
       ) : page === 'contact' ? (

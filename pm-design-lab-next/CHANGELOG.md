@@ -2,6 +2,10 @@
 
 ## 2026-12-18
 
+- **PowerMatch.io Website, Who does what (Table):** the PowerMatch column header is now the logo (logo with name on desktop, the symbol on phones) instead of text. Owner asked.
+- **PowerMatch.io Website, Who does what (Table):** the cross is now light gray instead of red; checks stay green. Owner asked.
+- **PowerMatch.io Website, How It Works "Who does what" (Table look) made simpler:** no icons, no header fill, no round badges; plain task text with a plain green check (does it) or red cross (doesn't) under You and PowerMatch. Owner: more simple, simple green/red check marks.
+- **PowerMatch.io Website, How It Works "Who does what": 3 new looks to compare** (toolbar "Who: …" on the How It Works page, all versions). Table = one comparison table, a tick under You or PowerMatch per task, in the order the work happens. Connected = your 4 tasks on the left, PowerMatch's 6 on the right, joined by thin lines to a centre line with the logo and gliding dots (like the money journey). Tiles = a yellow "You focus on" list next to PowerMatch's six jobs as icon tiles. Two cards (the old one) is still the default. Section moved to `site/WhoDoesWhat.tsx` (`WHO_LOOKS`), switch `parts/WhoSwitch.tsx`. Owner: the two cards feel generic.
 - **PowerMatch.io Website, How It Works money journey:** the "+4" bubble is now white with a light border and gray text (was dark). Owner asked.
 - **PowerMatch.io Website, How It Works money journey (Simple):** the company card's second row now shows the workers on site as 3 overlapping photos plus a "+4" bubble ("7 workers · Your workers, on site"). Photos are stock portraits from randomuser.me, linked (not stored), set in the mock as `workersOnSite: { photos, total }`. Owner asked for multiple overlapping worker photos with real images.
 - **PowerMatch.io Website, How It Works money journey (Simple):** all three cards are now the same size. The company card got a second row (the worker on site, from the mock) and the cards stretch to the tallest one. Owner asked for equal cards.

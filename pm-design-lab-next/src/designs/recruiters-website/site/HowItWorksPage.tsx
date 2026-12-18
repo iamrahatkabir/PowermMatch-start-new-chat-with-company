@@ -4,7 +4,7 @@
 // animated scenes (from BusinessModelMotion.tsx), 4. who does what, 5. the journey. The Final CTA comes from RecruitersSite.
 // Only facts already on the site (share %, monthly payout, no cold calling, PowerMatch employs and carries the risk); no platform fee.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, UserRound } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import type { RecruitersSiteContent } from './types'
 import type { JourneyLayout } from './JourneyShowcase'
@@ -14,6 +14,7 @@ import { SITE_CONTAINER } from './frame'
 import { SiteButton } from './SiteButton'
 import { BG } from './bentoCard'
 import { MoneyFlow, type MoneyFlowLook } from './MoneyFlow'
+import { WhoDoesWhat, type WhoLook } from './WhoDoesWhat'
 import { GrowthScene, HourlyScene, KEYFRAMES, LeadsScene, PayoutScene, RiskScene, ShareScene } from './BusinessModelMotion'
 
 type Props = {
@@ -22,6 +23,8 @@ type Props = {
   journeyLayout?: JourneyLayout
   /** Look of the money journey under the hero (MoneyFlow.tsx MONEY_FLOW_LOOKS) */
   moneyFlowLook?: MoneyFlowLook
+  /** Look of the Who does what section (WhoDoesWhat.tsx WHO_LOOKS) */
+  whoLook?: WhoLook
 }
 
 const STYLES = `${KEYFRAMES}
@@ -44,7 +47,7 @@ function Reveal({ children, className, delay = 0 }: { children: ReactNode; class
   return <div ref={ref} data-on={on} className={cx('hiw-reveal', className)} style={{ animationDelay: `${delay}s` }}>{children}</div>
 }
 
-export function HowItWorksPage({ content, onStart, journeyLayout = 'storyRight', moneyFlowLook = 'simple' }: Props) {
+export function HowItWorksPage({ content, onStart, journeyLayout = 'storyRight', moneyFlowLook = 'simple', whoLook = 'cards' }: Props) {
   const { model, workers, jobs } = content
   const share = `${model.shareMin}–${model.shareMax}%`
 
@@ -155,37 +158,14 @@ export function HowItWorksPage({ content, onStart, journeyLayout = 'storyRight',
             <h2 className="font-display text-3xl font-semibold text-marketing-deep sm:text-[40px] sm:leading-tight">Who does what</h2>
             <p className="mt-4 text-base text-gray-600 sm:text-lg">You build the agency. We run everything behind it.</p>
           </div>
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:mt-16 md:grid-cols-2">
-            <Reveal>
-              <RoleCard icon={<UserRound size={22} />} title="You" items={['Follow up on leads and close the deals', 'Understand what each client needs', 'Place workers with your clients', 'Grow your agency']} />
-            </Reveal>
-            <Reveal delay={0.08}>
-              <RoleCard dark icon={<img src="/brand/logo-symbol.svg" alt="" className="h-6 w-auto" />} title="PowerMatch"
-                items={['Finds clients and brings you leads', 'Employs and pays the workers', 'Contracts, insurance and payroll', 'Client contracts, credit checks and invoices', 'Carries the financial risk', 'The platform you run it all on']} />
-            </Reveal>
-          </div>
+          <Reveal className="mt-14 sm:mt-16">
+            <WhoDoesWhat look={whoLook} />
+          </Reveal>
         </div>
       </section>
 
       {/* 5. the journey */}
       <JourneyShowcase steps={content.journey} jobs={jobs} workers={workers} onStart={onStart} layout={journeyLayout} />
     </>
-  )
-}
-
-function RoleCard({ icon, title, items, dark }: { icon: ReactNode; title: string; items: string[]; dark?: boolean }) {
-  return (
-    <div className={cx('h-full rounded-3xl border p-6 sm:p-10', dark ? 'border-marketing-deep bg-marketing-deep text-white' : 'border-gray-200 bg-white')}>
-      <span className={cx('flex size-12 items-center justify-center rounded-xl', dark ? 'bg-white/10' : 'bg-brand-bg text-gray-900')}>{icon}</span>
-      <h3 className={cx('mt-6 font-display text-2xl font-semibold', dark ? 'text-white' : 'text-gray-900')}>{title}</h3>
-      <ul className="mt-6 space-y-3">
-        {items.map((it) => (
-          <li key={it} className={cx('flex items-start gap-3 text-base', dark ? 'text-white/85' : 'text-gray-700')}>
-            <span className={cx('mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full', dark ? 'bg-brand' : 'bg-brand-bg')}><Check size={12} strokeWidth={3} className="text-gray-900" /></span>
-            {it}
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
