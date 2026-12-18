@@ -56,7 +56,7 @@ type Props = {
   onNavigate?: (page: SitePage) => void
   /** How It Works page: look of the money journey under the hero. Simple is the owner's pick (18.12.2026); the others are kept in code, unused */
   moneyFlowLook?: MoneyFlowLook
-  /** How It Works page: look of the Who does what section (being compared, 18.12.2026) */
+  /** How It Works page: look of the Who does what section. Table is the owner's pick (18.12.2026); the other looks are kept in code, unused */
   whoLook?: WhoLook
   /** onest = the site font (default, owner 16.12.2026) · inter = the lab's Inter body + Poppins headings, for comparing */
   font?: 'onest' | 'inter'
@@ -69,7 +69,7 @@ const PAGE_LINKS: { page: SitePage; label: string }[] = [
 ]
 
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight', font = 'onest', page: pageProp, onNavigate, moneyFlowLook = 'simple', whoLook = 'cards' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight', font = 'onest', page: pageProp, onNavigate, moneyFlowLook = 'simple', whoLook = 'table' }: Props) {
   useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls

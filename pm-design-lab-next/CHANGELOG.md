@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- **PowerMatch.io Website, How It Works "Who does what": Table is the pick and the default.** The "Who:" toolbar switch is gone; Two cards, Connected, Tiles, Iceberg, Handoff and Autopilot stay in `site/WhoDoesWhat.tsx`, unused (`parts/WhoSwitch.tsx` kept). Owner: keep the table, remove the rest.
+- **PowerMatch.io Website, How It Works "Who does what": round 2, 3 new looks** (owner: the current one feels generic, like AI slop). Iceberg = your 4 jobs above a gently moving water line, PowerMatch's 6 jobs below it in dark blue ("Under the surface"). Handoff = the 10 jobs in the order they happen on a centre line, numbered, each on the side of who does it, with "Over to you" / "PowerMatch takes over" where the work changes hands. Autopilot = a big "4/10 jobs left for you" next to an app-like checklist where PowerMatch's jobs tick themselves off one by one and yours show "Your move". Toolbar now shows Table, Iceberg (default), Handoff, Autopilot (`WHO_COMPARE`); Two cards, Connected and Tiles stay in code.
 - **PowerMatch.io Website, How It Works page:** removed the "From first application to your own agency" section; the page now goes Who does what → Final CTA. Still on Home. Owner asked.
 - **PowerMatch.io Website, Who does what (Table):** wider table (max 1024px, was 768px) with wider You / PowerMatch columns. Owner asked.
 - **PowerMatch.io Website, Who does what (Table):** the PowerMatch column header is now the logo (logo with name on desktop, the symbol on phones) instead of text. Owner asked.

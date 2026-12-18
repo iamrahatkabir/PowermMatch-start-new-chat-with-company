@@ -3,8 +3,11 @@
 // (WHO_LOOKS, picked with `look`): cards = the first two cards, table = one plain list with a green check / gray cross
 // per side (owner: simple marks, 18.12.2026),
 // hub = both lists joined to a centre line (thin lines + gliding dots, like the money journey), tiles = your short
-// list next to PowerMatch's six jobs as icon tiles. Being compared in the toolbar (18.12.2026).
-import type { ReactNode } from 'react'
+// list next to PowerMatch's six jobs as icon tiles. Round 2 (owner: the first looks feel generic): surface = an iceberg,
+// your 4 jobs above the water line, PowerMatch's 6 below it; handoff = the work in order on a centre line, each step on
+// the side of who does it, with a hand-off mark where the work changes hands; autopilot = an app-like checklist where
+// PowerMatch's jobs tick themselves off one by one and yours stay as "Your move". Owner's pick: table (18.12.2026); the other looks are kept in code, unused.
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Banknote, Check, FileText, Handshake, LayoutDashboard, Magnet, MessagesSquare, Receipt, ShieldCheck, TrendingUp, UserPlus, UserRound, X,
   type LucideIcon,
@@ -16,7 +19,12 @@ export const WHO_LOOKS = {
   table: 'Table',
   hub: 'Connected',
   tiles: 'Tiles',
+  surface: 'Iceberg',
+  handoff: 'Handoff',
+  autopilot: 'Autopilot',
 } as const
+/** Looks shown in the toolbar now (round 2, 18.12.2026: the owner found the first looks generic); the rest stay in code */
+export const WHO_COMPARE: WhoLook[] = ['table', 'surface', 'handoff', 'autopilot']
 export type WhoLook = keyof typeof WHO_LOOKS
 
 type Task = { label: string; who: 'you' | 'pm'; icon: LucideIcon }
@@ -39,10 +47,13 @@ const OURS = TASKS.filter((t) => t.who === 'pm')
 
 const Logo = ({ className }: { className?: string }) => <img src="/brand/logo-symbol.svg" alt="" className={cx('w-auto', className)} />
 
-export function WhoDoesWhat({ look = 'cards' }: { look?: WhoLook }) {
+export function WhoDoesWhat({ look = 'table' }: { look?: WhoLook }) {
   if (look === 'table') return <TableLook />
   if (look === 'hub') return <HubLook />
   if (look === 'tiles') return <TilesLook />
+  if (look === 'surface') return <SurfaceLook />
+  if (look === 'handoff') return <HandoffLook />
+  if (look === 'autopilot') return <AutopilotLook />
   return <CardsLook />
 }
 
@@ -184,6 +195,169 @@ function TilesLook() {
               <span className="mt-4 text-base font-medium text-gray-900">{t.label}</span>
             </li>
           ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- surface: an iceberg, you above the water, PowerMatch below ---------- */
+
+const SURFACE_KEYFRAMES = `
+@keyframes wdw-wave { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+@media (prefers-reduced-motion: reduce) { .wdw-wave { animation: none !important } }`
+
+function SurfaceLook() {
+  return (
+    <div className="overflow-hidden rounded-3xl border border-gray-200">
+      <style>{SURFACE_KEYFRAMES}</style>
+      {/* above the water */}
+      <div className="bg-white px-6 pb-14 pt-10 sm:px-12 sm:pt-12">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-medium text-gray-500">What clients see</p>
+            <h3 className="mt-1 font-display text-2xl font-semibold text-gray-900 sm:text-3xl">You</h3>
+          </div>
+          <p className="text-sm text-gray-500">{YOURS.length} jobs, all about people</p>
+        </div>
+        <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {YOURS.map((t) => (
+            <li key={t.label} className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-gray-900"><t.icon size={20} /></span>
+              <span className="min-w-0 text-base font-medium text-gray-900">{t.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {/* the water line */}
+      <div aria-hidden className="relative -mt-6 h-6 overflow-hidden">
+        <svg viewBox="0 0 1200 24" preserveAspectRatio="none" className="wdw-wave absolute inset-y-0 left-0 h-full w-[200%] fill-marketing-deep" style={{ animation: 'wdw-wave 12s linear infinite' }}>
+          <path d="M0 12 Q 75 0 150 12 T 300 12 T 450 12 T 600 12 T 750 12 T 900 12 T 1050 12 T 1200 12 V 24 H 0 Z" />
+        </svg>
+      </div>
+      {/* below the water */}
+      <div className="bg-marketing-deep px-6 pb-12 pt-8 sm:px-12">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-medium text-white/60">Under the surface</p>
+            <h3 className="mt-1 flex items-center gap-2 font-display text-2xl font-semibold text-white sm:text-3xl"><Logo className="h-6" />PowerMatch</h3>
+          </div>
+          <p className="text-sm text-white/60">{OURS.length} jobs you never have to touch</p>
+        </div>
+        <ul className="mt-8 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          {OURS.map((t) => (
+            <li key={t.label} className="flex items-center gap-3 border-t border-white/10 pt-5">
+              <t.icon size={20} className="shrink-0 text-brand" />
+              <span className="min-w-0 text-base text-white/85">{t.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- handoff: the work in order, each step on the side of who does it ---------- */
+
+function HandoffLook() {
+  return (
+    <div className="mx-auto max-w-5xl">
+      {/* column heads */}
+      <div className="mb-6 hidden grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:grid">
+        <SideTitle icon={<UserRound size={16} />} title="You" tone="you" className="justify-end" />
+        <span />
+        <SideTitle icon={<Logo className="h-3.5" />} title="PowerMatch" tone="pm" />
+      </div>
+      <ol className="relative">
+        <span aria-hidden className="absolute inset-y-0 left-4 w-px bg-gray-200 md:left-1/2 md:-translate-x-1/2" />
+        {TASKS.map((t, i) => {
+          const you = t.who === 'you'
+          const handoff = i > 0 && TASKS[i - 1].who !== t.who
+          return (
+            <li key={t.label} className="relative">
+              {handoff && (
+                <p className="relative z-10 flex py-2 pl-10 md:justify-center md:pl-0">
+                  <span className="rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-medium text-gray-500">
+                    {you ? 'Over to you' : 'PowerMatch takes over'}
+                  </span>
+                </p>
+              )}
+              <div className="grid grid-cols-[32px_minmax(0,1fr)] items-center gap-x-4 py-2 md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] md:gap-x-0">
+                <span className={cx('relative z-10 flex size-8 items-center justify-center rounded-full text-xs font-semibold tabular-nums md:col-start-2 md:mx-auto',
+                  you ? 'bg-brand text-gray-900' : 'bg-marketing-deep text-white')}>{i + 1}</span>
+                <div className={cx('flex min-w-0 items-center gap-3 rounded-2xl border p-4',
+                  you ? 'border-brand-dark bg-brand-bg md:col-start-1 md:row-start-1 md:flex-row-reverse md:text-right' : 'border-gray-200 bg-white md:col-start-3')}>
+                  <t.icon size={20} className={cx('shrink-0', you ? 'text-gray-900' : 'text-marketing-deep')} />
+                  <span className="min-w-0">
+                    <span className="block text-base font-medium text-gray-900">{t.label}</span>
+                    <span className="block text-xs text-gray-500 md:hidden">{you ? 'You' : 'PowerMatch'}</span>
+                  </span>
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  )
+}
+
+/* ---------- autopilot: an app-like checklist, PowerMatch's jobs tick themselves off ---------- */
+
+/** Ticks PowerMatch's jobs one by one while the list is in view, then starts over */
+function useAutoTicks(ref: React.RefObject<HTMLElement | null>, count: number) {
+  const [done, setDone] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setDone(count); return }
+    let timer: ReturnType<typeof setInterval> | undefined
+    const io = new IntersectionObserver(([e]) => {
+      clearInterval(timer)
+      if (!e.isIntersecting) return
+      timer = setInterval(() => setDone((d) => (d >= count + 2 ? 0 : d + 1)), 900)
+    }, { threshold: 0.4 })
+    io.observe(el)
+    return () => { io.disconnect(); clearInterval(timer) }
+  }, [ref, count])
+  return Math.min(done, count)
+}
+
+function AutopilotLook() {
+  const ref = useRef<HTMLDivElement>(null)
+  const done = useAutoTicks(ref, OURS.length)
+  return (
+    <div ref={ref} className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <div>
+        <p className="font-display text-6xl font-semibold tabular-nums text-marketing-deep sm:text-7xl">{YOURS.length}<span className="text-gray-300">/{TASKS.length}</span></p>
+        <p className="mt-4 text-xl font-semibold text-gray-900">Jobs left for you</p>
+        <p className="mt-2 max-w-sm text-base text-gray-600">PowerMatch handles the rest of running an agency, so you can focus on clients and workers.</p>
+      </div>
+      {/* the app card */}
+      <div className="rounded-2xl border border-gray-200 bg-white shadow-sm">
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3.5">
+          <p className="text-sm font-semibold text-gray-900">Your agency</p>
+          <p className="text-xs tabular-nums text-gray-500">{done} of {OURS.length} handled</p>
+        </div>
+        <ul className="divide-y divide-gray-100">
+          {TASKS.map((t) => {
+            const you = t.who === 'you'
+            const ticked = !you && OURS.indexOf(t) < done
+            return (
+              <li key={t.label} className="flex items-center gap-3 px-5 py-3">
+                <span className={cx('flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors duration-300',
+                  you ? 'border-gray-300 bg-white text-transparent' : ticked ? 'border-success-500 bg-success-500 text-white' : 'border-gray-300 bg-white text-transparent')}>
+                  <Check size={12} strokeWidth={3} />
+                </span>
+                <span className={cx('min-w-0 flex-1 text-sm transition-colors duration-300 sm:truncate', ticked ? 'text-gray-400' : 'text-gray-900')}>{t.label}</span>
+                {you
+                  ? <span className="shrink-0 whitespace-nowrap rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-gray-900">Your move</span>
+                  : <span className={cx('flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium transition-opacity duration-300', ticked ? 'text-gray-500 opacity-100' : 'opacity-0')}>
+                      <Logo className="h-3" /><span className="hidden sm:inline">Done by PowerMatch</span>
+                    </span>}
+              </li>
+            )
+          })}
         </ul>
       </div>
     </div>

@@ -47,7 +47,7 @@ function Reveal({ children, className, delay = 0 }: { children: ReactNode; class
   return <div ref={ref} data-on={on} className={cx('hiw-reveal', className)} style={{ animationDelay: `${delay}s` }}>{children}</div>
 }
 
-export function HowItWorksPage({ content, onStart, moneyFlowLook = 'simple', whoLook = 'cards' }: Props) {
+export function HowItWorksPage({ content, onStart, moneyFlowLook = 'simple', whoLook = 'table' }: Props) {
   const { model, workers, jobs } = content
   const share = `${model.shareMin}–${model.shareMax}%`
 
