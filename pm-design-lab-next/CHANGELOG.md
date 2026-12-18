@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- **PowerMatch.io Website, How It Works page:** removed the "From first application to your own agency" section; the page now goes Who does what → Final CTA. Still on Home. Owner asked.
+- **PowerMatch.io Website, Who does what (Table):** wider table (max 1024px, was 768px) with wider You / PowerMatch columns. Owner asked.
 - **PowerMatch.io Website, Who does what (Table):** the PowerMatch column header is now the logo (logo with name on desktop, the symbol on phones) instead of text. Owner asked.
 - **PowerMatch.io Website, Who does what (Table):** the cross is now light gray instead of red; checks stay green. Owner asked.
 - **PowerMatch.io Website, How It Works "Who does what" (Table look) made simpler:** no icons, no header fill, no round badges; plain task text with a plain green check (does it) or red cross (doesn't) under You and PowerMatch. Owner: more simple, simple green/red check marks.

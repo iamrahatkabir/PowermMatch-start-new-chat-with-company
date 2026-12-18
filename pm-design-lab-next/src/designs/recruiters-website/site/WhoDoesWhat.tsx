@@ -77,9 +77,9 @@ function RoleCard({ icon, title, items, dark }: { icon: ReactNode; title: string
 /* ---------- table: one plain list, a green check for who does it, a red cross for who doesn't ---------- */
 
 function TableLook() {
-  const cols = 'grid grid-cols-[minmax(0,1fr)_64px_88px] items-center gap-2 px-5 sm:grid-cols-[minmax(0,1fr)_120px_120px] sm:px-8'
+  const cols = 'grid grid-cols-[minmax(0,1fr)_64px_88px] items-center gap-2 px-5 sm:grid-cols-[minmax(0,1fr)_160px_180px] sm:px-10'
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white">
+    <div className="mx-auto max-w-5xl rounded-2xl border border-gray-200 bg-white">
       <div className={cx(cols, 'border-b border-gray-200 py-4 text-sm font-semibold text-gray-900')}>
         <span />
         <span className="text-center">You</span>

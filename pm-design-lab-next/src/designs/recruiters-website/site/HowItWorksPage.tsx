@@ -1,14 +1,13 @@
 'use client'
 // How It Works page (all versions): the detailed version of the home page's "How your agency makes money" bento.
 // 1. hero, 2. where the money goes (company → PowerMatch → you, animated), 3. the six points one by one with their
-// animated scenes (from BusinessModelMotion.tsx), 4. who does what, 5. the journey. The Final CTA comes from RecruitersSite.
+// animated scenes (from BusinessModelMotion.tsx), 4. who does what. The Final CTA comes from RecruitersSite.
 // Only facts already on the site (share %, monthly payout, no cold calling, PowerMatch employs and carries the risk); no platform fee.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import type { RecruitersSiteContent } from './types'
 import type { JourneyLayout } from './JourneyShowcase'
-import { JourneyShowcase } from './JourneyShowcase'
 import { HERO_BG } from './Hero'
 import { SITE_CONTAINER } from './frame'
 import { SiteButton } from './SiteButton'
@@ -20,6 +19,7 @@ import { GrowthScene, HourlyScene, KEYFRAMES, LeadsScene, PayoutScene, RiskScene
 type Props = {
   content: RecruitersSiteContent
   onStart: () => void
+  /** Unused since the journey section was removed from this page (18.12.2026); kept so callers don't break */
   journeyLayout?: JourneyLayout
   /** Look of the money journey under the hero (MoneyFlow.tsx MONEY_FLOW_LOOKS) */
   moneyFlowLook?: MoneyFlowLook
@@ -47,7 +47,7 @@ function Reveal({ children, className, delay = 0 }: { children: ReactNode; class
   return <div ref={ref} data-on={on} className={cx('hiw-reveal', className)} style={{ animationDelay: `${delay}s` }}>{children}</div>
 }
 
-export function HowItWorksPage({ content, onStart, journeyLayout = 'storyRight', moneyFlowLook = 'simple', whoLook = 'cards' }: Props) {
+export function HowItWorksPage({ content, onStart, moneyFlowLook = 'simple', whoLook = 'cards' }: Props) {
   const { model, workers, jobs } = content
   const share = `${model.shareMin}–${model.shareMax}%`
 
@@ -164,8 +164,7 @@ export function HowItWorksPage({ content, onStart, journeyLayout = 'storyRight',
         </div>
       </section>
 
-      {/* 5. the journey */}
-      <JourneyShowcase steps={content.journey} jobs={jobs} workers={workers} onStart={onStart} layout={journeyLayout} />
+      {/* the journey section ("From first application to your own agency") was removed from this page by the owner, 18.12.2026; it stays on Home */}
     </>
   )
 }
