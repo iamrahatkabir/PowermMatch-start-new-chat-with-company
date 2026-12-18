@@ -5,14 +5,16 @@ import { useSearchParams } from 'next/navigation'
 import { recruitersSite } from '@/mock'
 import { RecruitersSite } from './site/RecruitersSite'
 import { StartAgencyDialog } from './site/StartAgencyDialog'
+import { useSitePage } from './parts/useSitePage'
 
 export default function VariantA() {
   const [formOpen, setFormOpen] = useState(false)
+  const [page, setPage] = useSitePage()
   // ?font=inter shows the page in Inter + Poppins (version D's side-by-side compare loads it that way)
   const font = useSearchParams().get('font') === 'inter' ? 'inter' : 'onest'
   return (
     <>
-      <RecruitersSite content={recruitersSite} font={font} onStartAgency={() => setFormOpen(true)} />
+      <RecruitersSite content={recruitersSite} page={page} onNavigate={setPage} font={font} onStartAgency={() => setFormOpen(true)} />
       <StartAgencyDialog open={formOpen} onOpenChange={setFormOpen} />
     </>
   )

@@ -2,6 +2,10 @@
 // address, a rule, copyright + social buttons. Links are placeholders for now (owner, 15.12.2026: they don't have to work).
 import { FRAME_WIDTH } from './frame'
 import type { ReactNode } from 'react'
+import type { ContactInfo, SitePage } from './types'
+
+/** Footer links that open a page of the site; the rest are placeholders */
+const PAGE_OF: Partial<Record<string, SitePage>> = { 'How It Works': 'how-it-works', Contact: 'contact' }
 
 const COLUMNS: { title: string; links: string[] }[] = [
   { title: 'Product', links: ['How It Works', 'Pricing'] },
@@ -38,7 +42,7 @@ const SOCIAL: { label: string; icon: ReactNode }[] = [
   },
 ]
 
-export function SiteFooter() {
+export function SiteFooter({ contact, onNavigate }: { contact: ContactInfo; onNavigate?: (page: SitePage) => void }) {
   return (
     <footer className="px-4 pb-4 pt-20 sm:px-0 sm:pb-6">
       <div className={`${FRAME_WIDTH} rounded-3xl bg-gray-50 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-28`}>
@@ -49,7 +53,7 @@ export function SiteFooter() {
                 <p className="text-xs font-medium uppercase tracking-[0.08em] text-gray-900">{c.title}</p>
                 <ul className="mt-6 space-y-3">
                   {c.links.map((l) => (
-                    <li key={l}><a href="#" onClick={(e) => e.preventDefault()} className="text-base text-gray-600 hover:text-gray-900">{l}</a></li>
+                    <li key={l}><a href="#" onClick={(e) => { e.preventDefault(); const p = PAGE_OF[l]; if (p) onNavigate?.(p) }} className="text-base text-gray-600 hover:text-gray-900">{l}</a></li>
                   ))}
                 </ul>
               </div>
@@ -60,12 +64,11 @@ export function SiteFooter() {
             <img src="/brand/logo-mark.svg" alt="PowerMatch" className="h-7 w-auto self-start" />
             <div className="flex flex-col gap-6 text-sm text-gray-900 sm:flex-row sm:gap-16 lg:text-right">
               <div className="space-y-2">
-                <a href="tel:+4532223424" className="block hover:text-gray-600">+45 32 22 34 24</a>
-                <a href="mailto:kontakt@powermatch.dk" className="block hover:text-gray-600">kontakt@powermatch.dk</a>
+                <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="block hover:text-gray-600">{contact.phone}</a>
+                <a href={`mailto:${contact.email}`} className="block hover:text-gray-600">{contact.email}</a>
               </div>
               <address className="space-y-2 not-italic">
-                <p>Bredgade 33C</p>
-                <p>1260 Copenhagen K</p>
+                {contact.addressLines.map((line) => <p key={line}>{line}</p>)}
               </address>
             </div>
           </div>

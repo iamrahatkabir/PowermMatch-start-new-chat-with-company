@@ -20,7 +20,7 @@ type Props = {
 }
 
 // Brand gradient: brand yellow at the top fading to white
-const HERO_BG = 'linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 45%, white) 0%, color-mix(in srgb, var(--color-brand) 25%, white) 35%, color-mix(in srgb, var(--color-brand) 10%, white) 65%, white 92%)'
+export const HERO_BG = 'linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 45%, white) 0%, color-mix(in srgb, var(--color-brand) 25%, white) 35%, color-mix(in srgb, var(--color-brand) 10%, white) 65%, white 92%)'
 
 
 

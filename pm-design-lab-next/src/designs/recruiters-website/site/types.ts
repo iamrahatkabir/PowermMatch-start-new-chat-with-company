@@ -65,6 +65,19 @@ export type TrustRating = {
   url: string
 }
 
+/** How to reach PowerMatch, from powermatch.io/contact (owner, 18.12.2026) */
+export type ContactInfo = {
+  email: string
+  /** As shown, e.g. "+45 32 22 34 24" */
+  phone: string
+  addressLines: string[]
+  /** e.g. "Usually replies within 1–2 hours" */
+  replyTime: string
+}
+
+/** The site's pages. The header only links to pages, never scrolls to a section (owner, 18.12.2026) */
+export type SitePage = 'home' | 'how-it-works' | 'contact'
+
 export type RecruitersSiteContent = {
   trustRating: TrustRating
   model: BusinessModel
@@ -84,4 +97,5 @@ export type RecruitersSiteContent = {
   faqs: Faq[]
   /** Countries recruiters can build an agency in */
   markets: string[]
+  contact: ContactInfo
 }

@@ -33,6 +33,28 @@ export function setSmoothScrollPaused(paused: boolean): void {
   else lenis.start()
 }
 
+/** Re-measures the page after it changed height (e.g. another page was opened) */
+export function refreshSmoothScroll(): void {
+  lenis?.resize()
+}
+
+/** Jump (no animation) to the element with this id, e.g. after opening another page. Re-checks once the layout settles */
+export function jumpToId(id: string): void {
+  const jump = () => {
+    const el = document.getElementById(id)
+    if (!el) return
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+    const top = el.getBoundingClientRect().top + window.scrollY - margin
+    if (lenis) {
+      lenis.resize() // the page just changed height; Lenis would otherwise stop at the old page's end
+      lenis.scrollTo(top, { immediate: true })
+    }
+    else window.scrollTo(0, top)
+  }
+  jump()
+  window.setTimeout(jump, 400)
+}
+
 /** Smoothly scroll the page to a y position */
 export function scrollToY(top: number): void {
   if (lenis) lenis.scrollTo(top)

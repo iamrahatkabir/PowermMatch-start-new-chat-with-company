@@ -21,7 +21,7 @@ type Props = {
   onStart?: () => void
 }
 
-const KEYFRAMES = `
+export const KEYFRAMES = `
 @keyframes pmm-in { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
 @keyframes pmm-drop { from { opacity: 0; transform: translateY(-22px) scale(.96) } to { opacity: 1; transform: none } }
 @keyframes pmm-out { to { opacity: 0; transform: translateX(-40px) scale(.96) } }
@@ -85,7 +85,7 @@ function Scene({ sceneRef, className, children }: { sceneRef: RefObject<HTMLDivE
 }
 
 /* 1. Hours tick up for each worker; every hour adds to your share, which fills the bar */
-function ShareScene({ model, workers }: { model: BusinessModel; workers: PreviewWorker[] }) {
+export function ShareScene({ model, workers }: { model: BusinessModel; workers: PreviewWorker[] }) {
   const ref = useRef<HTMLDivElement>(null)
   const { t, round } = useLoop(ref, 9)
   const rows = workers.slice(0, 3)
@@ -132,7 +132,7 @@ function ShareScene({ model, workers }: { model: BusinessModel; workers: Preview
 }
 
 /* 2. A lead drops in, the cursor accepts it, it slides away, the next one arrives */
-function LeadsScene({ jobs }: { jobs: PreviewJob[] }) {
+export function LeadsScene({ jobs }: { jobs: PreviewJob[] }) {
   const ref = useRef<HTMLDivElement>(null)
   const CYCLE = 3.2
   const { t, round } = useLoop(ref, CYCLE * Math.max(jobs.length, 1))
@@ -176,7 +176,7 @@ function LeadsScene({ jobs }: { jobs: PreviewJob[] }) {
 }
 
 /* 3. The next payout fills up over the month, lands, and the list moves on */
-function PayoutScene() {
+export function PayoutScene() {
   const ref = useRef<HTMLDivElement>(null)
   const MONTH = 3.4
   const months = ['September', 'October', 'November', 'December', 'January', 'February']
@@ -214,7 +214,7 @@ function PayoutScene() {
 }
 
 /* 4. Everything PowerMatch covers gets ticked, then the cover badge lands */
-function RiskScene() {
+export function RiskScene() {
   const ref = useRef<HTMLDivElement>(null)
   const { t } = useLoop(ref, 7)
   const items = ['Contracts', 'Payroll', 'Insurance', 'Credit Checks']
@@ -242,7 +242,7 @@ function RiskScene() {
 }
 
 /* 5. Hours fill the timesheet, it gets approved, the invoice flies out */
-function HourlyScene() {
+export function HourlyScene() {
   const ref = useRef<HTMLDivElement>(null)
   const { t, round } = useLoop(ref, 7)
   const hours = Math.round(40 * prog(t, 0.3, 2.4))
@@ -278,7 +278,7 @@ function HourlyScene() {
 }
 
 /* 6. Month by month the bars rise; hover any month once the year is done */
-function GrowthScene() {
+export function GrowthScene() {
   const ref = useRef<HTMLDivElement>(null)
   const { t } = useLoop(ref, 10)
   const curve = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]

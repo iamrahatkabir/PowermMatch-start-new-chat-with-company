@@ -4,7 +4,10 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { PmButton } from '@/ds'
-import type { RecruitersSiteContent } from './types'
+import type { RecruitersSiteContent, SitePage } from './types'
+import { ContactPage } from './ContactPage'
+import { HowItWorksPage } from './HowItWorksPage'
+import type { MoneyFlowLook } from './MoneyFlow'
 import type { CtaLook, LogoTileStyle } from './FinalCtaShowcase'
 import type { ButtonFx } from './CtaButtonFx'
 import { SiteFooter } from './SiteFooter'
@@ -12,7 +15,7 @@ import { onest, SITE_FONT_STYLE } from './siteFont'
 import { FaqSection, FinalCta, FounderSection, Proof, PlatformTabs } from './sections'
 import { PlatformTour } from './PlatformTour'
 import { FRAME_WIDTH } from './frame'
-import { scrollToId, scrollToY, useSmoothScroll } from './smoothScroll'
+import { refreshSmoothScroll, scrollToId, scrollToY, useSmoothScroll } from './smoothScroll'
 import { Hero } from './Hero'
 import { HeroSoft } from './HeroSoft'
 import { HeroSpotlight } from './HeroSpotlight'
@@ -46,20 +49,24 @@ type Props = {
   ctaLogoTile?: LogoTileStyle
   /** Journey section layout (JourneyShowcase.tsx JOURNEY_LAYOUTS). Story (motion right) is the owner's pick (16.12.2026); the others are kept in code, unused */
   journeyLayout?: JourneyLayout
+  /** Page to show (controlled). Leave out to let the site keep its own page state */
+  page?: SitePage
+  /** Called when the visitor goes to another page (header Contact link, footer Contact, logo) */
+  onNavigate?: (page: SitePage) => void
+  /** How It Works page: look of the money journey under the hero. Simple is the owner's pick (18.12.2026); the others are kept in code, unused */
+  moneyFlowLook?: MoneyFlowLook
   /** onest = the site font (default, owner 16.12.2026) · inter = the lab's Inter body + Poppins headings, for comparing */
   font?: 'onest' | 'inter'
 }
 
-const NAV = [
-  { id: 'platform', label: 'Platform' },
-  { id: 'model', label: 'How It Works' },
-  { id: 'calculator', label: 'Earnings' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'faq', label: 'FAQ' },
+/** Header links: each opens a page (owner, 18.12.2026: no scrolling to sections from the header) */
+const PAGE_LINKS: { page: SitePage; label: string }[] = [
+  { page: 'how-it-works', label: 'How It Works' },
+  { page: 'contact', label: 'Contact' },
 ]
 
 
-export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight', font = 'onest' }: Props) {
+export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSrc, founderVideoSrc, heroStyle = 'gradient', platformStyle = 'scroll', ctaLook = 'dusk', ctaNoise = true, ctaButtonFx = 'beam', ctaLogoTile = 'dark', journeyLayout = 'storyRight', font = 'onest', page: pageProp, onNavigate, moneyFlowLook = 'simple' }: Props) {
   useSmoothScroll()
   const [menuOpen, setMenuOpen] = useState(false)
   // Header is see-through over the hero gradient, white once the page scrolls
@@ -70,7 +77,19 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
-  const go = (id: string) => { setMenuOpen(false); scrollToId(id) }
+  const [ownPage, setOwnPage] = useState<SitePage>('home')
+  const page = pageProp ?? ownPage
+  useEffect(() => {
+    const t = window.setTimeout(refreshSmoothScroll, 100) // the new page has another height
+    return () => window.clearTimeout(t)
+  }, [page])
+  const navigate = (next: SitePage) => {
+    setMenuOpen(false)
+    if (next === page) { scrollToY(0); return }
+    setOwnPage(next)
+    onNavigate?.(next)
+    window.scrollTo(0, 0) // a new page starts at the top
+  }
   const start = () => { setMenuOpen(false); onStartAgency?.() }
   const { model, workers, jobs } = content
 
@@ -78,12 +97,13 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
     <div className={`${onest.variable} min-h-screen bg-white font-sans text-gray-900`} style={font === 'onest' ? SITE_FONT_STYLE : undefined}>
       <header className={`sticky top-0 z-30 border-b transition-colors ${scrolled || menuOpen ? 'border-gray-200 bg-white' : 'border-transparent bg-transparent'}`}>
         <div className={platformStyle === 'scroll' ? `${FRAME_WIDTH} flex h-16 items-center gap-6 px-4 sm:px-0` : 'mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-4 sm:px-8'}>
-          <a href="#" onClick={(e) => { e.preventDefault(); scrollToY(0) }} className="flex shrink-0 items-center gap-2" aria-label="powermatch.io home">
+          <a href="#" onClick={(e) => { e.preventDefault(); navigate('home') }} className="flex shrink-0 items-center gap-2" aria-label="powermatch.io home">
             <img src="/brand/logo-mark.svg" alt="powermatch" className="h-7 w-auto" />
           </a>
           <nav className="hidden flex-1 items-center justify-center gap-1 lg:flex">
-            {NAV.map((n) => (
-              <button key={n.id} type="button" onClick={() => go(n.id)} className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-white/60 hover:text-gray-900">{n.label}</button>
+            {PAGE_LINKS.map((l) => (
+              <button key={l.page} type="button" onClick={() => navigate(l.page)} aria-current={page === l.page ? 'page' : undefined}
+                className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium hover:bg-white/60 hover:text-gray-900 ${page === l.page ? 'text-gray-900' : 'text-gray-700'}`}>{l.label}</button>
             ))}
           </nav>
           <div className="ml-auto hidden items-center gap-5 lg:flex">
@@ -96,8 +116,8 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
         </div>
         {menuOpen && (
           <div className="border-t border-gray-200 bg-white px-4 pb-4 lg:hidden">
-            {NAV.map((n) => (
-              <button key={n.id} type="button" onClick={() => go(n.id)} className="block w-full border-b border-gray-100 py-3 text-left text-base font-medium text-gray-700">{n.label}</button>
+            {PAGE_LINKS.map((l) => (
+              <button key={l.page} type="button" onClick={() => navigate(l.page)} aria-current={page === l.page ? 'page' : undefined} className="block w-full border-b border-gray-100 py-3 text-left text-base font-medium text-gray-700">{l.label}</button>
             ))}
             <div className="mt-4 grid grid-cols-2 gap-2">
               <PmButton variant="secondary" onClick={onLogin}>Log In</PmButton>
@@ -107,12 +127,23 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
         )}
       </header>
 
+      {page === 'how-it-works' ? (
+        <main>
+          <HowItWorksPage content={content} onStart={start} journeyLayout={journeyLayout} moneyFlowLook={moneyFlowLook} />
+          <FinalCta onStart={start} look={ctaLook} noise={ctaNoise} buttonFx={ctaButtonFx} logoTile={ctaLogoTile} />
+        </main>
+      ) : page === 'contact' ? (
+        <main>
+          <ContactPage contact={content.contact} />
+          <FinalCta onStart={start} look={ctaLook} noise={ctaNoise} buttonFx={ctaButtonFx} logoTile={ctaLogoTile} />
+        </main>
+      ) : (
       <main>
         {heroStyle === 'spotlight'
-          ? <HeroSpotlight trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
+          ? <HeroSpotlight trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => scrollToId('calculator')} />
           : heroStyle === 'soft'
-          ? <HeroSoft trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />
-          : <Hero trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => go('calculator')} />}
+          ? <HeroSoft trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => scrollToId('calculator')} />
+          : <Hero trustRating={content.trustRating} clientLogos={content.clientLogos} clientsLine={content.clientsLine} onStart={start} onSeeEarnings={() => scrollToId('calculator')} />}
         {platformStyle === 'scroll'
           ? <PlatformTour onStart={start} />
           : <PlatformTabs workers={workers} jobs={jobs} model={model} onStart={start} />}
@@ -124,8 +155,9 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
         <FaqSection faqs={content.faqs} />
         <FinalCta onStart={start} look={ctaLook} noise={ctaNoise} buttonFx={ctaButtonFx} logoTile={ctaLogoTile} />
       </main>
+      )}
 
-      <SiteFooter />
+      <SiteFooter contact={content.contact} onNavigate={(p) => navigate(p)} />
 
     </div>
   )
