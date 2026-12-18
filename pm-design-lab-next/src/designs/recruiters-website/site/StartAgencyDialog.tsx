@@ -2,7 +2,7 @@
 // "Start Your Agency" pop-up: name, email, phone and the construction industries the recruiter wants to work in.
 // Built from shadcn Dialog, Input, Label and ToggleGroup, styled with PowerMatch tokens. Self-contained: open + onOpenChange in,
 // onSubmit(application) out. Checks live in applyForm.ts.
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   BrickWall, CircleCheck, Construction, Flame, Grid2x2, Hammer, HardHat, House, PaintRoller, Plus, Shovel, Wrench, Zap,
   type LucideIcon,
@@ -14,6 +14,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cx } from '@/lib/cx'
 import { SiteButton } from './SiteButton'
 import { PhoneField } from './PhoneField'
+import { setSmoothScrollPaused } from './smoothScroll'
 import { onest, SITE_FONT_STYLE } from './siteFont'
 import { EMPTY_APPLICATION, TRADES, fullPhone, validateApplication, type Application, type ApplicationErrors, type TradeKey } from './applyForm'
 
@@ -34,6 +35,13 @@ export function StartAgencyDialog({ open, onOpenChange, onSubmit }: Props) {
   const [errors, setErrors] = useState<ApplicationErrors>({})
   const [tried, setTried] = useState(false)
   const [sent, setSent] = useState(false)
+
+  // the page behind the pop-up stays still while it is open
+  useEffect(() => {
+    if (!open) return
+    setSmoothScrollPaused(true)
+    return () => setSmoothScrollPaused(false)
+  }, [open])
 
   const set = <K extends keyof Application>(key: K, value: Application[K]) => {
     setForm((prev) => {
@@ -63,7 +71,11 @@ export function StartAgencyDialog({ open, onOpenChange, onSubmit }: Props) {
   return (
     <Dialog open={open} onOpenChange={change}>
       {/* the pop-up renders outside the page, so it sets the site font (Onest) itself */}
+      {/* only the X closes it (owner): clicks outside and Esc are ignored so a half-filled form isn't lost */}
       <DialogContent
+        data-lenis-prevent
+        onInteractOutside={(e) => e.preventDefault()}
+        onEscapeKeyDown={(e) => e.preventDefault()}
         style={SITE_FONT_STYLE}
         className={`${onest.variable} font-sans max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 text-gray-900 shadow-xl ring-0 sm:max-w-xl sm:p-8 [&>[data-slot=dialog-close]]:top-4 [&>[data-slot=dialog-close]]:right-4`}
       >

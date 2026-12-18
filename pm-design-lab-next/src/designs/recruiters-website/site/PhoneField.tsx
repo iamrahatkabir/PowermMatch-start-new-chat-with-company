@@ -36,7 +36,8 @@ export function PhoneField({ id, country, phone, onCountryChange, onPhoneChange,
       'flex h-11 w-full min-w-0 items-stretch rounded-lg border bg-white shadow-xs transition-colors focus-within:shadow-focus',
       invalid ? 'border-error-500' : 'border-gray-300 focus-within:border-gray-400',
     )}>
-      <Popover open={open} onOpenChange={setOpen}>
+      {/* modal: the list gets its own scroll lock, so the wheel scrolls the list (not the page or the pop-up) */}
+      <Popover modal open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <button type="button" aria-label={`Country code: ${current.name} ${current.dial}`} aria-expanded={open}
             className="flex shrink-0 items-center gap-1.5 rounded-l-lg border-r border-gray-200 pl-3 pr-2 text-base text-gray-900 outline-none hover:bg-gray-50 focus-visible:bg-gray-50">
@@ -46,7 +47,7 @@ export function PhoneField({ id, country, phone, onCountryChange, onPhoneChange,
           </button>
         </PopoverTrigger>
         {/* the list renders outside the pop-up, so it sets the site font itself */}
-        <PopoverContent align="start" sideOffset={6} style={SITE_FONT_STYLE}
+        <PopoverContent data-lenis-prevent align="start" sideOffset={6} style={SITE_FONT_STYLE}
           className={`${onest.variable} w-72 rounded-xl border border-gray-200 bg-white p-0 font-sans text-gray-900 shadow-lg ring-0`}>
           <Command className="rounded-xl bg-white">
             <CommandInput placeholder="Search country" />

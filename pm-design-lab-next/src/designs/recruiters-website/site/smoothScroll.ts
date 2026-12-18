@@ -25,6 +25,14 @@ export function useSmoothScroll(): void {
   }, [])
 }
 
+/** Stops smooth scrolling while a pop-up is open, so the wheel no longer moves the page behind it.
+ *  Scroll areas inside the pop-up need `data-lenis-prevent` so they still scroll. */
+export function setSmoothScrollPaused(paused: boolean): void {
+  if (!lenis) return
+  if (paused) lenis.stop()
+  else lenis.start()
+}
+
 /** Smoothly scroll the page to a y position */
 export function scrollToY(top: number): void {
   if (lenis) lenis.scrollTo(top)

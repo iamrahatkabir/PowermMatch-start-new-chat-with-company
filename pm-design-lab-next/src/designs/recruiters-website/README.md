@@ -34,7 +34,7 @@ Website for the external recruiter platform (powermatch.io). Audience: aspiring 
 | `site/PlatformScenes.tsx` | Platform section (A, scroll-pinned tour), the only version: the 4 screenshots rebuilt 1:1 in HTML (1000×620 canvas scaled to the frame) and animated: new company lands, candidate replies and you answer, contracts get signed, commission counts up. Flat fee, "% of the margin", CVR and address left out, soft panel background. Clock in `site/useLoop.ts` (shared with BusinessModelMotion) |
 | `site/logic.ts` | DKK formatting, `monthlyEarnings`, `monthlyHours`, `growthCurve` |
 | `site/types.ts` | Data shapes |
-| `site/StartAgencyDialog.tsx` | Start Your Agency pop-up (shadcn Dialog). Props `open`, `onOpenChange(open)`, `onSubmit?(application)`. Fields: name, email, phone, industries (multi-select chips with trade icons); thank-you screen after sending |
+| `site/StartAgencyDialog.tsx` | Start Your Agency pop-up (shadcn Dialog). Props `open`, `onOpenChange(open)`, `onSubmit?(application)`. Fields: name, email, phone, industries (multi-select chips with trade icons); thank-you screen after sending. Only the X closes it (no outside click, no Esc); the page behind is locked while it is open |
 | `site/PhoneField.tsx` | Phone number with a country code picker (flag + code, searchable) in one field. Props `id`, `country`, `phone`, `onCountryChange`, `onPhoneChange`, `invalid`, `describedBy` |
 | `site/applyForm.ts` | `TRADES`, `COUNTRIES` (our 9 markets with dial codes, Denmark default), `Application` type `{ name, email, country, phone, trades: TradeKey[] }` (phone without the code), `fullPhone()`, `validateApplication()` |
 
