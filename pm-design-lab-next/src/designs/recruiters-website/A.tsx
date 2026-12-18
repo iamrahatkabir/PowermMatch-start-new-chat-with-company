@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { recruitersSite } from '@/mock'
 import { RecruitersSite } from './site/RecruitersSite'
-import { StartFormPlaceholder } from './parts/StartFormPlaceholder'
+import { StartAgencyDialog } from './site/StartAgencyDialog'
 
 export default function VariantA() {
   const [formOpen, setFormOpen] = useState(false)
@@ -13,7 +13,7 @@ export default function VariantA() {
   return (
     <>
       <RecruitersSite content={recruitersSite} font={font} onStartAgency={() => setFormOpen(true)} />
-      {formOpen && <StartFormPlaceholder onClose={() => setFormOpen(false)} />}
+      <StartAgencyDialog open={formOpen} onOpenChange={setFormOpen} />
     </>
   )
 }

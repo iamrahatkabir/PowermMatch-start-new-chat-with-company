@@ -3,14 +3,14 @@
 import { useState } from 'react'
 import { recruitersSite } from '@/mock'
 import { RecruitersSite } from './site/RecruitersSite'
-import { StartFormPlaceholder } from './parts/StartFormPlaceholder'
+import { StartAgencyDialog } from './site/StartAgencyDialog'
 
 export default function VariantB() {
   const [formOpen, setFormOpen] = useState(false)
   return (
     <>
       <RecruitersSite content={recruitersSite} heroStyle="soft" onStartAgency={() => setFormOpen(true)} />
-      {formOpen && <StartFormPlaceholder onClose={() => setFormOpen(false)} />}
+      <StartAgencyDialog open={formOpen} onOpenChange={setFormOpen} />
     </>
   )
 }

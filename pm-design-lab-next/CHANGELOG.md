@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18
+
+- **PowerMatch.io Website, Start Your Agency pop-up:** phone number now has a country code picker with flags inside the same field (searchable list, shadcn Popover + Command; flags from `country-flag-icons`). Countries = our 9 markets, Denmark (+45) by default. `site/PhoneField.tsx`; `Application` gained `country`, `fullPhone()` in `applyForm.ts`. Added shadcn `command` (+ `input-group`, `textarea`). Owner asked for country codes since we work in several countries.
+- **PowerMatch.io Website, Start Your Agency pop-up:** "(pick one or more)" now sits on the same line as the industry question, in gray. Owner asked.
+- **PowerMatch.io Website (A, B, C): Start Your Agency pop-up.** Every Start button opens an application form: full name, email, phone and the construction industries to work in (pick one or more: Carpenter, Bricklayer, Electrician, Plumber, Painter, Concrete, Scaffolder, Roofer, Tiler, Welder, Laborer, Other). Checks each field, then shows a thank-you screen. Built from shadcn Dialog, Input, Label and ToggleGroup in brand colors, Onest font. `site/StartAgencyDialog.tsx`, logic `site/applyForm.ts`; replaces `parts/StartFormPlaceholder.tsx`. shadcn dialog overlay set to our scrim (`bg-gray-900/70`). Owner asked for the form with name, email, phone and industry.
+
 ## 2026-12-17
 
 - **PowerMatch.io Website (all versions):** every section now lines up with the navbar's left and right edges (logo to Start button) at all widths. New `SITE_CONTAINER` in `site/frame.ts` (navbar width, 16 px padding on phones) replaces the max-w-6xl / 7xl containers in Business model, Calculator, Journey, Proof, Founder, FAQ, Final CTA and footer. FAQ is now two columns (title + topics left, questions right) so it fills the width. Owner asked for sections to align with the navbar.
