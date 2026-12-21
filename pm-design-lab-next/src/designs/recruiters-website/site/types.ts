@@ -100,4 +100,6 @@ export type RecruitersSiteContent = {
   contact: ContactInfo
   /** Workers on site at a client (How It Works money journey): photo URLs shown overlapping, the rest as "+N" */
   workersOnSite: { photos: string[]; total: number }
+  /** Client shown in the How It Works money journey (round logo + name) */
+  flowClient: { name: string; logo: string }
 }

@@ -8,7 +8,7 @@
 // coin arrives and plays its own moment: an hour is logged, PowerMatch invoices and pays, your share fills up.
 // Desktop shows all three cards (the active one lit); phones show the line and the active card only.
 // Same facts as the rest of the site; no DKK amounts, no platform fee. Reduced motion: shows the last moment, all lit.
-import { useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Building2, Check, UserRound } from 'lucide-react'
 import { cx } from '@/lib/cx'
 import type { BusinessModel, PreviewWorker } from './types'
@@ -24,7 +24,7 @@ export const MONEY_FLOW_LOOKS = {
 /** 'line' = the first try (numbered line + active card), kept in code but not offered in the toolbar */
 export type MoneyFlowLook = keyof typeof MONEY_FLOW_LOOKS | 'line'
 
-type Props = { model: BusinessModel; worker?: PreviewWorker; look?: MoneyFlowLook; workersOnSite?: { photos: string[]; total: number } }
+type Props = { model: BusinessModel; worker?: PreviewWorker; look?: MoneyFlowLook; workersOnSite?: { photos: string[]; total: number }; client?: { name: string; logo: string } }
 type FlowProps = Omit<Props, 'look'>
 
 const LOOP = 8
@@ -366,56 +366,182 @@ function Arc({ progress, done }: { progress: number | null; done: boolean }) {
 
 /* ---------- simple (default) ---------- */
 
-const SIMPLE_KEYFRAMES = `
-@keyframes mfs-x { 0% { left: 0; opacity: 0 } 15%, 85% { opacity: 1 } 100% { left: 100%; opacity: 0 } }
-@keyframes mfs-y { 0% { top: 0; opacity: 0 } 15%, 85% { opacity: 1 } 100% { top: 100%; opacity: 0 } }
-@media (prefers-reduced-motion: reduce) { .mfs-dot { animation: none !important; opacity: 0 } }
-`
+/** Speed of the light along its path (px per second) and the pause before it starts again */
+const TRAIL_SPEED = 750
+const TRAIL_REST = 0.8
+/** The light: a yellow tail and a lavender head (the Beam colours from the Final CTA button), lengths in px */
+const TRAIL = [{ len: 150, color: 'var(--color-brand)', width: 2.5 }, { len: 40, color: '#B8A2FF', width: 2.5 }]
+
+type Side = 0 | 1 | 2 | 3 // top, right, bottom, left (clockwise)
+
+/** Path from the middle of `from` side, clockwise, `quarters` side-middles on: a rounded card border */
+function around(r: { x0: number; y0: number; x1: number; y1: number }, from: Side, quarters: number, rad = 16) {
+  const { x0, y0, x1, y1 } = r
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2
+  const step: Record<Side, string> = {
+    0: `L${x1 - rad},${y0} A${rad},${rad} 0 0 1 ${x1},${y0 + rad} L${x1},${cy}`,
+    1: `L${x1},${y1 - rad} A${rad},${rad} 0 0 1 ${x1 - rad},${y1} L${cx},${y1}`,
+    2: `L${x0 + rad},${y1} A${rad},${rad} 0 0 1 ${x0},${y1 - rad} L${x0},${cy}`,
+    3: `L${x0},${y0 + rad} A${rad},${rad} 0 0 1 ${x0 + rad},${y0} L${cx},${y0}`,
+  }
+  let d = ''
+  for (let q = 0; q < quarters; q++) d += step[((from + q) % 4) as Side] + ' '
+  return d
+}
+const sideMid = (r: { x0: number; y0: number; x1: number; y1: number }, side: Side) =>
+  side === 0 ? [(r.x0 + r.x1) / 2, r.y0] : side === 1 ? [r.x1, (r.y0 + r.y1) / 2] : side === 2 ? [(r.x0 + r.x1) / 2, r.y1] : [r.x0, (r.y0 + r.y1) / 2]
+
+/** One unbroken path: once around the company, along the line, once around PowerMatch and on to its exit, along the next
+ *  line, once around You. Cards side by side: in on the left, out on the right; stacked (phones): in at the top, out at the bottom. */
+function trailPath(box: HTMLElement, cards: (HTMLElement | null)[]) {
+  const b = box.getBoundingClientRect()
+  const rects = cards.map((c) => {
+    const r = c!.getBoundingClientRect()
+    return { x0: r.left - b.left + 0.5, y0: r.top - b.top + 0.5, x1: r.right - b.left - 0.5, y1: r.bottom - b.top - 0.5 }
+  })
+  const row = rects.length > 1 && Math.abs(rects[1].y0 - rects[0].y0) < 4
+  const inSide: Side = row ? 3 : 0, outSide: Side = row ? 1 : 2
+  let d = '', dist = 0, prev: number[] | null = null
+  /** where the light enters each card along the path, and how long one lap of that card is */
+  const laps: { start: number; lap: number }[] = []
+  rects.forEach((r, i) => {
+    const first = i === 0, last = i === rects.length - 1
+    const start: Side = first ? outSide : inSide
+    const quarters = 4 + (first || last ? 0 : (outSide - inSide + 4) % 4)
+    const [sx, sy] = sideMid(r, start)
+    if (prev) dist += Math.hypot(sx - prev[0], sy - prev[1])
+    const w = r.x1 - r.x0, h = r.y1 - r.y0, rad = 16
+    const lap = 2 * (w + h) - 8 * rad + 2 * Math.PI * rad
+    laps.push({ start: dist, lap })
+    d += `${first ? 'M' : 'L'}${sx},${sy} ` + around(r, start, quarters)
+    dist += lap * (quarters / 4)
+    prev = sideMid(r, first ? start : outSide)
+  })
+  return { d, laps }
+}
+
+
+/** Measures the cards into one path and runs the light along it at a steady speed while the flow is in view */
+function useTrail() {
+  const boxRef = useRef<HTMLDivElement>(null)
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+  const headRefs = useRef<(SVGPathElement | null)[]>([])
+  const [d, setD] = useState('')
+  const lapsRef = useRef<{ start: number; lap: number }[]>([])
+  /** how far the light is into each card's lap (0–1), only updated when a row's tick changes */
+  const [ticks, setTicks] = useState<number[]>([])
+  const rowsRef = useRef<number[]>([])
+
+  useLayoutEffect(() => {
+    const box = boxRef.current
+    if (!box) return
+    const measure = () => {
+      if (!cardRefs.current.every(Boolean)) return
+      const t = trailPath(box, cardRefs.current)
+      lapsRef.current = t.laps
+      setD(t.d)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(box)
+    return () => ro.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const box = boxRef.current
+    const paths = headRefs.current
+    if (!box || !d || !paths[0]) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setTicks(rowsRef.current.slice()); return }
+    const total = paths[0].getTotalLength()
+    const maxLen = Math.max(...TRAIL.map((t) => t.len))
+    const runTime = (total + maxLen) / TRAIL_SPEED
+    let raf = 0, start = 0, visible = false
+    const frame = (now: number) => {
+      if (!start) start = now
+      const t = ((now - start) / 1000) % (runTime + TRAIL_REST)
+      const head = Math.min(t, runTime) * TRAIL_SPEED
+      TRAIL.forEach((tr, k) => {
+        const el = paths[k]
+        if (!el) return
+        // a dash of tr.len whose front sits at `head`
+        el.style.strokeDasharray = `${tr.len} ${total + maxLen * 2}`
+        el.style.strokeDashoffset = `${tr.len - head}`
+      })
+      // a card's rows turn green one by one as the light goes round it
+      const next = lapsRef.current.map((l, i) => {
+        const n = rowsRef.current[i] ?? 0
+        const into = (head - l.start) / l.lap
+        return Math.max(0, Math.min(n, Math.floor(into * (n + 1))))
+      })
+      setTicks((prevTicks) => (prevTicks.join() === next.join() ? prevTicks : next))
+      if (visible) raf = requestAnimationFrame(frame)
+    }
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      cancelAnimationFrame(raf)
+      if (visible) { start = 0; raf = requestAnimationFrame(frame) }
+    }, { threshold: 0.3 })
+    io.observe(box)
+    return () => { io.disconnect(); cancelAnimationFrame(raf) }
+  }, [d])
+
+  return { boxRef, cardRefs, headRefs, d, ticks, rowsRef }
+}
 
 /** First letters of a name, e.g. "Mads Holm" → "MH" */
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase()
 
-/** Plain white cards (all the same height) joined by thin lines; small dots glide along each line from left to right (top to bottom on phones) */
-function SimpleFlow({ model, worker, workersOnSite }: FlowProps) {
+/** Plain white cards (all the same height) joined by thin lines. One light runs without a break: once around the company, along
+ *  the line, around PowerMatch, along the next line, around You. On PowerMatch and You each row's mark turns green as the light goes round (left to right; top to bottom on phones) */
+function SimpleFlow({ model, worker, workersOnSite, client }: FlowProps) {
   const share = `${model.shareMin}–${model.shareMax}%`
   const onSite = workersOnSite && workersOnSite.photos.length > 0 ? workersOnSite : null
-  const cards: { title: string; icon: ReactNode; rows: { mark: ReactNode; title: string; text: string; wide?: boolean }[]; highlight?: boolean }[] = [
+  const { boxRef, cardRefs, d, headRefs, ticks, rowsRef } = useTrail()
+  const cards: { title: string; icon: ReactNode; rows: { mark: ReactNode; title: string; text: string; wide?: boolean }[]; highlight?: boolean; ticks?: boolean }[] = [
     {
       title: 'The company', icon: <Building2 size={16} className="text-gray-500" />,
       rows: [
-        { mark: 'NB', title: worker?.client ?? 'Nordbyg A/S', text: 'Pays for every hour worked' },
+        client
+          ? { mark: <span className="size-8 shrink-0 overflow-hidden rounded-full"><img src={client.logo} alt="" className="size-full scale-[1.2] object-cover" /></span>, title: client.name, text: 'Pays for every hour worked', wide: true }
+          : { mark: 'NB', title: worker?.client ?? 'Nordbyg A/S', text: 'Pays for every hour worked' },
         onSite
           ? { mark: <Faces photos={onSite.photos} total={onSite.total} />, title: `${onSite.total} workers`, text: 'Your workers, on site', wide: true }
           : { mark: initials(worker?.name ?? 'Mads Holm'), title: worker?.name ?? 'Mads Holm', text: 'Your worker, on site' },
       ],
     },
     {
-      title: 'PowerMatch', icon: <img src="/brand/logo-symbol.svg" alt="" className="h-4 w-auto" />,
+      title: 'PowerMatch', icon: <img src="/brand/logo-symbol.svg" alt="" className="h-4 w-auto" />, ticks: true,
       rows: [
         { mark: <Check size={14} />, title: 'Invoices the client', text: 'And handles the contracts' },
         { mark: <Check size={14} />, title: 'Employs the worker', text: 'Pays wages, carries the risk' },
       ],
     },
     {
-      title: 'You', icon: <UserRound size={16} className="text-gray-500" />, highlight: true,
+      title: 'You', icon: <UserRound size={16} className="text-gray-500" />, highlight: true, ticks: true,
       rows: [
         { mark: '%', title: `Keep ${share}`, text: 'Of every hour worked' },
         { mark: <Check size={14} />, title: 'Paid out monthly', text: 'In Commissions and Reports' },
       ],
     },
   ]
+  // rows that turn green as the light passes (PowerMatch and You)
+  rowsRef.current = cards.map((c) => (c.ticks ? c.rows.length : 0))
   return (
-    <div className="text-left">
-      <style>{SIMPLE_KEYFRAMES}</style>
-      <div className="flex flex-col md:grid md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_56px_minmax(0,1fr)] md:items-stretch">
+    <div ref={boxRef} className="relative text-left">
+            <div className="flex flex-col md:grid md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)_56px_minmax(0,1fr)] md:items-stretch">
         {cards.map((c, i) => (
           <div key={c.title} className="contents">
-            <div className={cx('min-w-0 rounded-2xl border p-4', c.highlight ? 'border-brand-dark bg-brand-bg' : 'border-gray-200 bg-white')}>
+            <div ref={(el) => { cardRefs.current[i] = el }} className={cx('relative min-w-0 rounded-2xl border p-4', c.highlight
+              ? 'border-gray-200 bg-[radial-gradient(120%_100%_at_100%_0%,var(--color-brand-light),var(--color-brand-bg)_45%,white_85%)]'
+              : 'border-gray-200 bg-white')}>
               <p className="flex items-center gap-2 px-1 text-sm font-semibold text-gray-900">{c.icon}{c.title}</p>
               <ul className="mt-3 space-y-2">
-                {c.rows.map((r) => (
+                {c.rows.map((r, ri) => (
                   <li key={r.title} className={cx('flex items-center gap-3 rounded-xl px-3 py-2', c.highlight ? 'bg-white' : 'bg-gray-50')}>
-                    {r.wide ? r.mark : <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-xs font-semibold text-gray-700">{r.mark}</span>}
+                    {r.wide ? r.mark : (
+                      <span className={cx('flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors duration-300',
+                        c.ticks && ri < (ticks[i] ?? 0) ? 'bg-success-500 text-white' : 'bg-gray-200 text-gray-700')}>{r.mark}</span>
+                    )}
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold text-gray-900">{r.title}</span>
                       <span className="block truncate text-xs text-gray-500">{r.text}</span>
@@ -428,6 +554,15 @@ function SimpleFlow({ model, worker, workersOnSite }: FlowProps) {
           </div>
         ))}
       </div>
+      {/* the light: one unbroken run along all three cards and both lines */}
+      {d && (
+        <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible">
+          {TRAIL.map((t, k) => (
+            <path key={t.color} ref={(el) => { headRefs.current[k] = el }} d={d} fill="none" stroke={t.color} strokeWidth={t.width}
+              strokeLinecap="round" strokeLinejoin="round" style={{ strokeDasharray: '0 100000' }} />
+          ))}
+        </svg>
+      )}
     </div>
   )
 }
@@ -444,17 +579,7 @@ function Faces({ photos, total }: { photos: string[]; total: number }) {
   )
 }
 
-/** A 1px line with two small dots gliding along it (yellow, then blue) */
+/** A 1px gray line between two cards; the light runs along it (see useTrail) */
 function Connector() {
-  const dots = [{ color: 'bg-brand-deep', delay: 0 }, { color: 'bg-marketing-accent', delay: 1.1 }]
-  return (
-    <div aria-hidden className="relative mx-auto h-10 w-px bg-gray-300 md:mx-0 md:h-px md:w-full md:self-center">
-      {dots.map((d) => (
-        <span key={d.color}>
-          <span className={cx('mfs-dot absolute left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full md:hidden', d.color)} style={{ animation: `mfs-y 2.2s linear ${d.delay}s infinite` }} />
-          <span className={cx('mfs-dot absolute top-1/2 hidden size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full md:block', d.color)} style={{ animation: `mfs-x 2.2s linear ${d.delay}s infinite` }} />
-        </span>
-      ))}
-    </div>
-  )
+  return <div aria-hidden className="mx-auto h-10 w-px bg-gray-200 md:mx-0 md:h-px md:w-full md:self-center" />
 }

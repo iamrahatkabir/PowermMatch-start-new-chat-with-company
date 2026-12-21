@@ -120,6 +120,9 @@ export const recruitersSite: RecruitersSiteContent = {
   ],
   markets: ['Denmark', 'Norway', 'Sweden', 'Germany', 'United Kingdom', 'Ireland', 'Canada', 'United States', 'Australia'],
   // stock portraits (randomuser.me) for the How It Works money journey; total = workers on site, the rest show as +N
+  // demo client for the How It Works money journey; logo from the owner (21.12.2026). Made-up company name on purpose:
+  // the logo isn't a real client's, so it shouldn't carry a real client's name
+  flowClient: { name: 'Nordbyg A/S', logo: '/recruiters-website/client-logo.webp' },
   workersOnSite: {
     photos: ['https://randomuser.me/api/portraits/men/32.jpg', 'https://randomuser.me/api/portraits/men/75.jpg', 'https://randomuser.me/api/portraits/women/44.jpg'],
     total: 7,

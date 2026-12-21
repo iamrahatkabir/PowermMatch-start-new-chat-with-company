@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21
+
+- **PowerMatch.io Website, How It Works money journey:** the company row's circle now shows the owner's logo image (mountain and sun, `public/recruiters-website/client-logo.webp`). Name changed back to Nordbyg A/S, since the logo isn't Tømrer Hansen's. Owner asked.
+- **PowerMatch.io Website, How It Works money journey:** the company row is back to a round initials mark ("TH" for Tømrer Hansen), now on a blue background instead of gray; the logo image is no longer shown. Owner: the circle was good, just give it a colour.
+- **PowerMatch.io Website, How It Works money journey:** the company card now shows a real client, Tømrer Hansen, with its logo (from the client logo band on powermatch.io, linked; mock `flowClient`). On PowerMatch and You, each row's gray mark turns green as the light goes around that card, one row after the other; they reset when the light starts again. Owner asked.
+- **PowerMatch.io Website, How It Works money journey:** the connecting lines are now as light as the card borders (gray-200, was gray-300). The You card has the same gray border as the other two, with a soft yellow gradient inside (from the top right corner) instead of the yellow border and fill. Owner asked.
+- **PowerMatch.io Website, How It Works money journey: one continuous light.** Instead of separate steps, a single light (yellow tail, lavender head, the Beam colours) travels without a break: once around the company card, along the line, around PowerMatch and out the other side, along the next line, once around You; then a short pause and again. Steady speed; drawn as one SVG path measured from the cards (`useTrail` in `MoneyFlow.tsx`), top to bottom on phones. Owner: should feel like one motion, not several.
+- **PowerMatch.io Website, How It Works money journey:** new order, one step at a time: the light runs once around the company card first, then the line fills to PowerMatch, and only after it arrives does the light run around PowerMatch (starting at the point where the line meets the card), then the line to You, then the light around You. 8 s cycle. Owner: the light started before the line reached the card.
+- **PowerMatch.io Website, How It Works money journey:** the border blink is replaced by the Beam light from the Final CTA button (yellow, white, lavender): the line fills from the company to PowerMatch in the Beam colours, the light runs once around PowerMatch's border, then the next line fills and the light runs once around You. 6 s cycle. Owner asked to reuse the CTA border motion.
+- **PowerMatch.io Website, How It Works money journey (Simple):** the two gliding dots are gone. Now the line itself moves: a yellow fill runs from the company to PowerMatch, PowerMatch's border blinks once, then the next line fills and You blinks once; repeats every 5 s (top to bottom on phones). Owner asked for a moving line and a blink on arrival.
+
 ## 2026-12-18
 
 - **PowerMatch.io Website, How It Works "Who does what": Table is the pick and the default.** The "Who:" toolbar switch is gone; Two cards, Connected, Tiles, Iceberg, Handoff and Autopilot stay in `site/WhoDoesWhat.tsx`, unused (`parts/WhoSwitch.tsx` kept). Owner: keep the table, remove the rest.
