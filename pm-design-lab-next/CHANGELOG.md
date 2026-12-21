@@ -2,6 +2,9 @@
 
 ## 2026-12-21
 
+- **Gallery:** New inbox moved into PowerMatch Platform; the New Inbox category is removed. A design can now show its created date next to its name (`created` in meta.ts); New inbox shows 21.12.2026. Owner asked.
+- **Gallery:** each category shows the date it was created next to its name (PowerMatch Platform 03.11.2026, PowerMatch External Recruiters Website 11.12.2026, New Inbox 21.12.2026), from `CATEGORY_CREATED` in `src/lab/categories.ts`. Owner asked.
+- **New gallery category New Inbox + design New inbox** (`src/designs/new-inbox/`): a copy of Notes in inbox A–D with its own notes UI and its own composer (`inbox/ConversationThread.tsx`, `inbox/InboxLayout.tsx`), so the inbox input field can be redesigned without changing Notes in inbox. Owner asked.
 - **PowerMatch.io Website, home founder section:** title is now "Why we built PowerMatch" (was "Why Las built PowerMatch"); the small "Meet Las" line is gone; under the quote a clear byline with Las's photo: "Las Sabir, Founder and CEO of PowerMatch". Mock founder gets `fullName` and the new role (also used on the About page). Owner asked.
 - **PowerMatch.io Website, home hero:** the product screen now starts the moment it comes into view (10% on screen, was 50%) and skips its quiet first seconds, so the New company button lights up right away and the new company lands under a second later. `PlatformScene` prop `eager`; `useLoop` options `threshold` and `startAt`. Owner: it should start instantly when scrolling to it.
 - **PowerMatch.io Website, home hero (A, B, C):** the animated product screen in the hero plays 1.5× faster (one loop now 8 s, was 12 s). New `PlatformScene` prop `speed`; the platform tour and Final CTA keep normal speed. Owner: it felt a bit slow.
