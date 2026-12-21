@@ -2,10 +2,10 @@
 // About page (all versions, `?page=about`). Built on powermatch.io/about (same business): why PowerMatch exists, told
 // through the founder. 1. hero (home hero gradient), 2. Las's film: a wide photo card with Watch Las's Story (the same
 // video as the home founder section), 3. why we built it (powermatch.io's words, for recruiters), 4. the story in four
-// steps (proofMilestones) as cards with a product-style visual at the bottom (owner's reference, light mode), 5. markets and a client quote (the revenue is in the Proof card) from powermatch.io.
+// steps (proofMilestones) as cards with a product-style visual at the bottom (owner's reference, light mode). The revenue is in the Proof card.
 // The Final CTA under it comes from RecruitersSite. Only facts from the owner, Las or powermatch.io; no platform fee.
 import { useState } from 'react'
-import { Check, FileText, Inbox, Play, Quote, SendHorizontal } from 'lucide-react'
+import { Check, FileText, Inbox, Play } from 'lucide-react'
 import type { RecruitersSiteContent } from './types'
 import { HERO_BG } from './Hero'
 import { SITE_CONTAINER } from './frame'
@@ -26,13 +26,6 @@ const WHY = [
   { title: 'Less admin', text: 'Paper CVs, inboxes and manual routines. We moved contracts, time tracking and payroll onto one platform.' },
   { title: 'No buzzwords', text: 'A system that works the way construction works. Faster decisions, better matches, people who show up.' },
 ]
-
-/** A real client quote from powermatch.io/about */
-const CLIENT_QUOTE = {
-  text: 'We have used PowerMatch several times now, and it has worked every time. They find people who are the right fit both professionally and personally, and you can feel that on site.',
-  name: 'Kenneth Jensby',
-  role: 'Owner, Jensby & Kiær',
-}
 
 export function AboutPage({ content, onStart, founderPhotoSrc = '/recruiters-website/founder-las.webp', founderVideoSrc }: Props) {
   const { founder } = content
@@ -112,31 +105,6 @@ export function AboutPage({ content, onStart, founderPhotoSrc = '/recruiters-web
         </div>
       </section>
 
-      {/* 5. numbers + client quote */}
-      <section className="bg-white py-20 sm:py-28">
-        <div className={`${SITE_CONTAINER} grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]`}>
-          <Reveal className="h-full">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-white p-8">
-              <p className="text-sm font-medium text-gray-500">Markets</p>
-              <div className="mt-10">
-                <p className="font-display text-5xl font-semibold tabular-nums text-gray-900">{content.markets.length}</p>
-                <p className="mt-3 text-sm text-gray-600">{content.markets.join(', ')}</p>
-              </div>
-            </div>
-          </Reveal>
-          <Reveal className="h-full" delay={0.06}>
-            <figure className="flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-gray-50 p-8">
-              <Quote size={24} className="text-brand-deep" />
-              <blockquote className="mt-6 text-lg leading-relaxed text-gray-900">&ldquo;{CLIENT_QUOTE.text}&rdquo;</blockquote>
-              <figcaption className="mt-6 text-sm">
-                <span className="block font-semibold text-gray-900">{CLIENT_QUOTE.name}</span>
-                <span className="text-gray-500">{CLIENT_QUOTE.role}</span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
       {playing && <VideoModal title={`${founder.name}'s story`} src={founderVideoSrc ?? founder.videoUrl} onClose={() => setPlaying(false)} />}
     </>
   )
@@ -193,17 +161,20 @@ function ProblemVisual() {
   )
 }
 
-/** 2. The fix: one platform, each job ticked off */
+/** 2. The fix: one platform, each job ticked off (full width of the card) */
 function FixVisual() {
-  const rows = ['Worker placed', 'Contract signed', 'Hours approved', 'Payroll sent']
+  const rows = ['Worker placed', 'Contract signed', 'Hours approved', 'Payroll sent', 'Invoice sent', 'Risk covered']
   return (
-    <div className="w-full max-w-sm translate-y-6 rounded-t-2xl border border-b-0 border-gray-200 bg-white p-5 pb-10">
-      <span className="flex items-center gap-2 text-sm font-medium text-gray-500"><img src="/brand/logo-symbol.svg" alt="" className="h-4 w-auto" />PowerMatch</span>
-      <ul className="mt-4 space-y-2">
+    <div className="w-full translate-y-6 rounded-t-2xl border border-b-0 border-gray-200 bg-white p-5 pb-10">
+      <span className="flex items-center justify-between gap-3 text-sm font-medium text-gray-500">
+        <span className="flex items-center gap-2"><img src="/brand/logo-symbol.svg" alt="" className="h-4 w-auto" />PowerMatch</span>
+        <span className="tabular-nums">{rows.length} of {rows.length} done</span>
+      </span>
+      <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {rows.map((r) => (
-          <li key={r} className="flex items-center justify-between rounded-xl bg-gray-50 px-3 py-2.5 text-sm font-medium text-gray-900">
-            {r}
-            <span className="flex size-5 items-center justify-center rounded-full bg-success-500 text-white"><Check size={12} strokeWidth={3} /></span>
+          <li key={r} className="flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-3 py-2.5 text-sm font-medium text-gray-900">
+            <span className="truncate">{r}</span>
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-success-500 text-white"><Check size={12} strokeWidth={3} /></span>
           </li>
         ))}
       </ul>
@@ -230,21 +201,32 @@ function ProofVisual({ revenue }: { revenue: string }) {
   )
 }
 
-/** 4. Today: your agency, ready to start */
+/** 4. Today: your own agency on the platform, ready for its first lead (full width of the card) */
 function TodayVisual({ share }: { share: string }) {
+  const tiles = [{ label: 'Your share', value: share }, { label: 'Paid out', value: 'Monthly' }, { label: 'Risk', value: 'On us' }]
   return (
-    <div className="flex w-full flex-col items-end gap-3 pb-6">
-      <div className="w-full max-w-xs rounded-2xl border border-gray-200 bg-white p-4">
-        <span className="text-sm text-gray-500">Your agency</span>
-        <span className="mt-1 flex items-baseline justify-between gap-3">
-          <span className="text-base font-semibold text-gray-900">Your share</span>
-          <span className="font-display text-2xl font-semibold tabular-nums text-gray-900">{share}</span>
+    <div className="w-full translate-y-6 rounded-t-2xl border border-b-0 border-gray-200 bg-white p-5 pb-10">
+      <span className="flex items-center justify-between gap-3">
+        <span className="flex min-w-0 items-center gap-2 text-sm font-semibold text-gray-900">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand-bg text-xs font-semibold text-gray-900">Y</span>
+          <span className="truncate">Your agency</span>
         </span>
-        <span className="mt-1 block text-sm text-gray-500">Of every hour worked, paid monthly</span>
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700">
+          <span className="size-1.5 rounded-full bg-success-500" />Live
+        </span>
+      </span>
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {tiles.map((t, i) => (
+          <span key={t.label} className={`min-w-0 rounded-xl bg-gray-50 px-3 py-2.5 ${i === 2 ? 'hidden sm:block' : ''}`}>
+            <span className="block truncate text-xs text-gray-500">{t.label}</span>
+            <span className="mt-0.5 block truncate text-base font-semibold tabular-nums text-gray-900">{t.value}</span>
+          </span>
+        ))}
       </div>
-      <div className="flex w-full max-w-sm items-center gap-3 rounded-2xl border border-gray-200 bg-white p-3 pl-4">
-        <span className="min-w-0 flex-1 truncate text-base text-gray-900">I want to start my own agency</span>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-gray-900"><SendHorizontal size={16} /></span>
+      <div className="mt-2 flex items-center gap-3 rounded-xl border border-brand-dark bg-brand-bg px-3 py-2.5">
+        <Inbox size={16} className="shrink-0 text-gray-700" />
+        <span className="min-w-0 flex-1 truncate text-sm text-gray-900"><span className="font-semibold">New lead</span> · Nordbyg A/S needs 3 carpenters</span>
+        <span className="hidden shrink-0 whitespace-nowrap text-sm font-semibold text-gray-900 sm:inline">Follow up</span>
       </div>
     </div>
   )
