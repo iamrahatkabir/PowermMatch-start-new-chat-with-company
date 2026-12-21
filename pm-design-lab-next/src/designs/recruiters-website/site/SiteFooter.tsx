@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import type { ContactInfo, SitePage } from './types'
 
 /** Footer links that open a page of the site; the rest are placeholders */
-const PAGE_OF: Partial<Record<string, SitePage>> = { 'How It Works': 'how-it-works', Contact: 'contact' }
+const PAGE_OF: Partial<Record<string, SitePage>> = { 'How It Works': 'how-it-works', About: 'about', Contact: 'contact' }
 
 const COLUMNS: { title: string; links: string[] }[] = [
   { title: 'Product', links: ['How It Works', 'Pricing'] },

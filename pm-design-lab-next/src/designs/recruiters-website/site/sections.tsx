@@ -103,7 +103,7 @@ export function FaqSection({ faqs }: { faqs: Faq[] }) {
           <div className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 lg:mt-8">
             {topics.map((t) => (
               <button key={t} type="button" onClick={() => setTopic(t)}
-                className={cx('shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors', topic === t ? 'border-marketing-deep bg-marketing-deep text-white' : 'border-gray-200 text-gray-700 hover:bg-gray-50')}>{t}</button>
+                className={cx('shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors', topic === t ? 'border-brand-dark bg-brand-bg text-gray-900' : 'border-gray-200 text-gray-700 hover:bg-gray-50')}>{t}</button>
             ))}
           </div>
         </div>

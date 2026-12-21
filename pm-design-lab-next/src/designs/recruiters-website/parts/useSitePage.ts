@@ -9,7 +9,7 @@ export function useSitePage(): [SitePage, (page: SitePage) => void] {
   const router = useRouter()
   const pathname = usePathname()
   const raw = params.get('page')
-  const page: SitePage = raw === 'contact' || raw === 'how-it-works' ? raw : 'home'
+  const page: SitePage = raw === 'contact' || raw === 'how-it-works' || raw === 'about' ? raw : 'home'
   const setPage = useCallback((next: SitePage) => {
     const q = new URLSearchParams(params.toString())
     if (next === 'home') q.delete('page')

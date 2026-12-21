@@ -34,7 +34,8 @@ const STYLES = `${KEYFRAMES}
 @media (prefers-reduced-motion: reduce) { .hiw-reveal { opacity: 1 } .hiw-reveal[data-on='true'] { animation: none !important } }`
 
 /** Fades its content up the first time it scrolls into view */
-function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+/** Fades its children up when they scroll into view (also used by AboutPage) */
+export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const [on, setOn] = useState(false)
   useEffect(() => {

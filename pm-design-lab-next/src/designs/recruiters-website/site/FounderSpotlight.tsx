@@ -56,7 +56,7 @@ export function FounderSection({ founder, photoSrc = '/recruiters-website/founde
 }
 
 /** Pop-up player: a YouTube embed link plays in an iframe, any other link as a video file. Esc or the backdrop closes it. */
-function VideoModal({ title, src, onClose }: { title: string; src?: string; onClose: () => void }) {
+export function VideoModal({ title, src, onClose }: { title: string; src?: string; onClose: () => void }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
     window.addEventListener('keydown', onKey)

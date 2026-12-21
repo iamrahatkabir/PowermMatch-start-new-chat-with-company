@@ -76,7 +76,7 @@ export type ContactInfo = {
 }
 
 /** The site's pages. The header only links to pages, never scrolls to a section (owner, 18.12.2026) */
-export type SitePage = 'home' | 'how-it-works' | 'contact'
+export type SitePage = 'home' | 'how-it-works' | 'about' | 'contact'
 
 export type RecruitersSiteContent = {
   trustRating: TrustRating

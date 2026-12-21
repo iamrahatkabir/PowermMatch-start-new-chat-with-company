@@ -6,6 +6,7 @@ import { Menu, X } from 'lucide-react'
 import { PmButton } from '@/ds'
 import type { RecruitersSiteContent, SitePage } from './types'
 import { ContactPage } from './ContactPage'
+import { AboutPage } from './AboutPage'
 import { HowItWorksPage } from './HowItWorksPage'
 import type { MoneyFlowLook } from './MoneyFlow'
 import type { WhoLook } from './WhoDoesWhat'
@@ -65,6 +66,7 @@ type Props = {
 /** Header links: each opens a page (owner, 18.12.2026: no scrolling to sections from the header) */
 const PAGE_LINKS: { page: SitePage; label: string }[] = [
   { page: 'how-it-works', label: 'How It Works' },
+  { page: 'about', label: 'About' },
   { page: 'contact', label: 'Contact' },
 ]
 
@@ -133,6 +135,11 @@ export function RecruitersSite({ content, onStartAgency, onLogin, founderPhotoSr
       {page === 'how-it-works' ? (
         <main>
           <HowItWorksPage content={content} onStart={start} journeyLayout={journeyLayout} moneyFlowLook={moneyFlowLook} whoLook={whoLook} />
+          <FinalCta onStart={start} look={ctaLook} noise={ctaNoise} buttonFx={ctaButtonFx} logoTile={ctaLogoTile} />
+        </main>
+      ) : page === 'about' ? (
+        <main>
+          <AboutPage content={content} onStart={start} founderPhotoSrc={founderPhotoSrc} founderVideoSrc={founderVideoSrc} />
           <FinalCta onStart={start} look={ctaLook} noise={ctaNoise} buttonFx={ctaButtonFx} logoTile={ctaLogoTile} />
         </main>
       ) : page === 'contact' ? (
