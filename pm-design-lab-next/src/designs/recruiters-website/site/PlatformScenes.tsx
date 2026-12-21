@@ -33,10 +33,13 @@ const clamp = (v: number) => Math.min(Math.max(v, 0), 1)
 const ease = (t: number, a: number, b: number) => 1 - Math.pow(1 - clamp((t - a) / (b - a)), 3)
 const kr = (n: number) => Math.round(n).toLocaleString('en-US')
 
-export function PlatformScene({ tab }: { tab: AgencyTab }) {
+/** `speed` > 1 plays the scene faster; `eager` starts it as soon as a sliver is on screen and skips the quiet start
+ *  (the hero uses both; owner 21.12.2026: it felt slow, should start the moment you reach it) */
+export function PlatformScene({ tab, speed = 1, eager = false }: { tab: AgencyTab; speed?: number; eager?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0.7)
-  const { t, round } = useLoop(box, 12)
+  const { t: clock, round } = useLoop(box, 12 / speed, eager ? { threshold: 0.1, startAt: 1.9 / speed } : {})
+  const t = clock * speed
 
   useEffect(() => {
     const el = box.current

@@ -65,7 +65,9 @@ export const recruitersSite: RecruitersSiteContent = {
 
   founder: {
     name: 'Las',
-    role: 'Founder of PowerMatch',
+    fullName: 'Las Sabir',
+    /** Owner, 21.12.2026 */
+    role: 'Founder and CEO of PowerMatch',
     /** Owner, 15.12.2026: use this YouTube video for now */
     videoUrl: 'https://www.youtube.com/embed/X_hpIiTw9sg',
     quote: 'The recruitment business was broken. So we built PowerMatch to make it efficient, and that is how our own agency grew.',

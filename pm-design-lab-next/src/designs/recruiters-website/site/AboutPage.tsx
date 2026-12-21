@@ -58,7 +58,7 @@ export function AboutPage({ content, onStart, founderPhotoSrc = '/recruiters-web
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(16_24_40/0.85)_0%,rgb(16_24_40/0.45)_45%,transparent_75%)] max-sm:bg-[linear-gradient(0deg,rgb(16_24_40/0.9)_0%,rgb(16_24_40/0.3)_60%,transparent_100%)]" />
               <div className="absolute inset-0 flex flex-col justify-end p-6 sm:justify-center sm:p-12 lg:p-16">
                 <p className="max-w-lg font-display text-2xl font-semibold leading-snug text-white sm:text-3xl lg:text-4xl">&ldquo;{founder.quote}&rdquo;</p>
-                <p className="mt-4 text-sm text-white/70">{founder.name}, {founder.role}</p>
+                <p className="mt-4 text-sm text-white/70">{founder.fullName ?? founder.name}, {founder.role}</p>
                 <button type="button" onClick={() => setPlaying(true)}
                   className="mt-8 inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-full bg-white px-5 py-3 text-base font-semibold text-gray-900 shadow-lg hover:bg-gray-100">
                   <Play size={16} className="fill-current" />Watch {founder.name}&apos;s Story

@@ -50,7 +50,7 @@ export function Hero({ trustRating, clientLogos, clientsLine, onStart, onSeeEarn
         {/* product image */}
         <div className="relative mx-auto mb-6 mt-14 max-w-5xl sm:mb-10 sm:mt-20">
           <div className="overflow-hidden rounded-2xl border border-white bg-white/60 p-1.5 shadow-xl sm:p-2">
-            <BrowserFrame src="" url="app.powermatch.io/companies" tabs={['Companies']}><PlatformScene tab="sales" /></BrowserFrame>
+            <BrowserFrame src="" url="app.powermatch.io/companies" tabs={['Companies']}><PlatformScene tab="sales" speed={1.5} eager /></BrowserFrame>
           </div>
         </div>
       </div>

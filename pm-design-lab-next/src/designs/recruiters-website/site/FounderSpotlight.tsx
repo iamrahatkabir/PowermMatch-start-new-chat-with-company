@@ -1,6 +1,6 @@
 'use client'
-// Founder section (all versions): one card. Top: a soft white gradient with "Meet Las", a title and the quote on the
-// left, Las's photo fading in on the right with a "Watch Las's Story" button. Bottom strip: short line + Start button.
+// Founder section (all versions): one card. Top: a soft white gradient with "Why we built PowerMatch", the quote and
+// "Las Sabir, Founder and CEO of PowerMatch" on the left, Las's photo fading in on the right with a "Watch Las's Story" button. Bottom strip: short line + Start button.
 // The button opens the video in a pop-up: `videoSrc` or `founder.videoUrl` (a YouTube embed link or a video file).
 import { SITE_CONTAINER } from './frame'
 import { useEffect, useState } from 'react'
@@ -35,9 +35,16 @@ export function FounderSection({ founder, photoSrc = '/recruiters-website/founde
             </div>
 
             <div className="relative px-6 py-10 sm:px-10 lg:py-16 lg:pl-14 xl:pl-20">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-gray-500">Meet {founder.name}</p>
-              <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.15] text-gray-900 sm:text-4xl xl:text-5xl">Why {founder.name} built PowerMatch</h2>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-gray-600">{founder.quote}</p>
+              <h2 className="font-display text-3xl font-semibold leading-[1.15] text-gray-900 sm:text-4xl xl:text-5xl">Why we built PowerMatch</h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-gray-600">&ldquo;{founder.quote}&rdquo;</p>
+              {/* who Las is */}
+              <div className="mt-8 flex items-center gap-3">
+                <img src={photoSrc} alt="" className="size-12 shrink-0 rounded-full border border-gray-200 object-cover object-[50%_20%]" />
+                <div className="min-w-0">
+                  <p className="text-base font-semibold text-gray-900">{founder.fullName ?? founder.name}</p>
+                  <p className="text-sm text-gray-600">{founder.role}</p>
+                </div>
+              </div>
             </div>
           </div>
 

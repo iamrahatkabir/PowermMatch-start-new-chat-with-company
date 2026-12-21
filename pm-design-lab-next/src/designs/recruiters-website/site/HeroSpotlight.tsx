@@ -58,7 +58,7 @@ export function HeroSpotlight({ trustRating, clientLogos, clientsLine, onStart, 
       {/* product image */}
       <div className="mx-auto mt-14 w-full max-w-6xl px-4 sm:mt-20 sm:px-8">
         <div className="rounded-2xl border border-gray-200 bg-white/70 p-1.5 shadow-sm sm:p-2">
-          <BrowserFrame src="" url="app.powermatch.io/companies" tabs={['Companies']}><PlatformScene tab="sales" /></BrowserFrame>
+          <BrowserFrame src="" url="app.powermatch.io/companies" tabs={['Companies']}><PlatformScene tab="sales" speed={1.5} eager /></BrowserFrame>
         </div>
       </div>
 

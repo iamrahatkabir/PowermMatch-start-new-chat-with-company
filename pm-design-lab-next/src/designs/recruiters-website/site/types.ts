@@ -53,7 +53,7 @@ export type PreviewMessage = { from: 'them' | 'you' | 'system'; text: string; ti
 /** A conversation in the inbox preview */
 export type PreviewConversation = { name: string; company?: string; kind: 'company' | 'employee'; preview: string; time: string; unread?: number; messages?: PreviewMessage[] }
 
-export type Founder = { name: string; role: string; quote: string; story: string[]; linkedinUrl?: string; /** YouTube embed link (or a video file) for Watch {name}'s Story */ videoUrl?: string }
+export type Founder = { name: string; /** e.g. Las Sabir */ fullName?: string; role: string; quote: string; story: string[]; linkedinUrl?: string; /** YouTube embed link (or a video file) for Watch {name}'s Story */ videoUrl?: string }
 
 /** `label` is a short tag above the title, e.g. The Problem or a year */
 export type ProofMilestone = { label: string; title: string; text: string }
