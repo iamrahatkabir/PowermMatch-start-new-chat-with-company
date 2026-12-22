@@ -4,9 +4,15 @@
 import { generated } from './designs.generated'
 import type { Design } from './types'
 
+// 'dd.mm.yyyy' → yyyymmdd; no date = 0 (below every dated design)
+function dayNum(d?: string): number {
+  const [dd, mm, yyyy] = (d ?? '').split('.')
+  return d ? Number(`${yyyy}${mm}${dd}`) || 0 : 0
+}
+
 export const designs: Design[] = generated
   .map(({ slug, meta, keys, variants }) => ({ slug, ...meta, keys, components: variants }))
-  // meta.order first (lowest on top), then the rest A–Z by title
-  .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title))
+  // New designs (meta.created) on top, newest first; then meta.order (lowest on top); then the rest A–Z by title
+  .sort((a, b) => dayNum(b.created) - dayNum(a.created) || (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title))
 
 export const getDesign = (slug: string): Design | undefined => designs.find((d) => d.slug === slug)

@@ -8,7 +8,8 @@ import type { ThreadItem } from '@/mock/inbox-types'
 /** A note with its tags (tags, originId) and a sortable ISO createdAt */
 export type SharedNote = ThreadItem & { createdAt: string }
 
-const KEY = 'pm-lab-shared-tagged-notes'
+// Own key: New inbox starts without notes and doesn't share them with Notes in inbox or the profile designs
+const KEY = 'pm-lab-new-inbox-tagged-notes'
 const EMPTY: SharedNote[] = []
 let notes: SharedNote[] | null = null
 const subs = new Set<() => void>()

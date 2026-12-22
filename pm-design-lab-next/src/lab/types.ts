@@ -10,7 +10,7 @@ export type DesignMeta = {
   order?: number
   /** Gallery category (src/lab/categories.ts). Missing = the first category. */
   category?: Category
-  /** Date the design was created (dd.mm.yyyy), shown next to its name in the gallery. Optional. */
+  /** Date the design was created (dd.mm.yyyy), shown next to its name in the gallery. Dated designs go on top of their section, newest first. */
   created?: string
   /** false = no version toolbar on the design page (single-version designs like Settings). */
   toolbar?: boolean

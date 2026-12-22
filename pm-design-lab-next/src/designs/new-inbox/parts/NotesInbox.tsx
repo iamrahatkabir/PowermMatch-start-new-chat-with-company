@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
-import { agents, clientCompanies, contactDirectory, noteColleagues, notesThread, taggableEntities, taggedNoteExample } from '@/mock'
+import { agents, clientCompanies, contactDirectory, noteColleagues, notesThread, taggableEntities } from '@/mock'
 import type { NoteTag, NoteType, ThreadItem } from '@/mock'
 import type { InboxState } from '@/designs/inbox/parts/useInbox'
 import { InboxProvider, useCreateInbox } from '@/designs/inbox/parts/useInbox'
@@ -35,15 +35,11 @@ export function NotesInbox({ noteTypes }: Props) {
     selectedId: 'cv-james',
     menuOpen: false,
     init: (s) => {
-      // No chat messages for now; James Adam has a voicemail and two notes
+      // No chat messages and no notes: James Adam only has his voicemail (the notes from Notes in inbox are removed here)
       for (const id of Object.keys(s.threads)) s.threads[id] = []
-      s.threads['cv-james'] = structuredClone(notesThread)
+      s.threads['cv-james'] = structuredClone(notesThread).filter((x) => x.channel !== 'note')
       const james = s.conversations.find((c) => c.id === 'cv-james')
       if (james) { james.assigneeId = null; james.callback = null }
-      // A note on James that tags Reno Power ApS. and Guy Hawkins: the same note object sits in all three threads
-      const tagged = structuredClone(taggedNoteExample)
-      s.threads['cv-james'].push(tagged)
-      syncTags(s, tagged)
     },
   })
   // Tagged notes saved earlier (here or on a profile page) come back into their conversations

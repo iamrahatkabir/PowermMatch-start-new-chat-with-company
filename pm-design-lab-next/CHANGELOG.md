@@ -2,6 +2,8 @@
 
 ## 2026-12-21
 
+- **Gallery:** new designs (with a `created` date) now show at the top of their section, newest first; New inbox is now first in PowerMatch Platform. Default for every new design. Owner asked.
+- **New inbox:** all notes removed; it starts with no notes (James Adam keeps only his voicemail). New notes written here stay in New inbox only (own storage key). Owner asked.
 - **Gallery:** New inbox moved into PowerMatch Platform; the New Inbox category is removed. A design can now show its created date next to its name (`created` in meta.ts); New inbox shows 21.12.2026. Owner asked.
 - **Gallery:** each category shows the date it was created next to its name (PowerMatch Platform 03.11.2026, PowerMatch External Recruiters Website 11.12.2026, New Inbox 21.12.2026), from `CATEGORY_CREATED` in `src/lab/categories.ts`. Owner asked.
 - **New gallery category New Inbox + design New inbox** (`src/designs/new-inbox/`): a copy of Notes in inbox A–D with its own notes UI and its own composer (`inbox/ConversationThread.tsx`, `inbox/InboxLayout.tsx`), so the inbox input field can be redesigned without changing Notes in inbox. Owner asked.
