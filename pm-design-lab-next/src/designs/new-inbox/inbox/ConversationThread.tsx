@@ -5,6 +5,7 @@ import type { LucideIcon } from 'lucide-react'
 import { PmAvatar, PmButton } from '@/ds'
 import { agents, candidateProfile } from '@/mock'
 import { cx } from '@/lib/cx'
+import { newLineShortcut } from '@/lib/newLineShortcut'
 import { ChannelBadge } from './ChannelBadge'
 import { ChannelPicker } from './ChannelPicker'
 import { MessageBubble } from './MessageBubble'
@@ -316,8 +317,9 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
                 placeholder={isEmail ? 'Write description here' : `Write a message to ${recipient}`}
                 className="block w-full resize-none bg-transparent px-4 py-3 text-sm text-gray-900 outline-none disabled:opacity-40"
                 onKeyDown={(e) => {
-                  // Enter (no modifiers) sends in chat/SMS/note; email keeps Enter for new lines
-                  if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || isEmail) return
+                  // Cmd/Ctrl+Enter = new line. Enter alone sends in chat/SMS; email keeps Enter for new lines
+                  if (newLineShortcut(e)) return
+                  if (e.key !== 'Enter' || e.shiftKey || e.altKey || isEmail) return
                   e.preventDefault()
                   submit()
                 }}
@@ -327,7 +329,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
                 <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Templates"><Zap size={16} /></button>
                 {isEmail && <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Insert link"><Link size={16} /></button>}
                 <PmButton size="sm" variant="secondary" className="ml-auto"><Check size={15} />Wrap-up</PmButton>
-                <PmButton size="sm" variant="secondary" disabled={!canSend} onClick={submit}>Send <Send size={14} /></PmButton>
+                <PmButton size="sm" variant={canSend ? 'primary' : 'secondary'} disabled={!canSend} onClick={submit}>Send <Send size={14} /></PmButton>
               </div>
             </>
           )}

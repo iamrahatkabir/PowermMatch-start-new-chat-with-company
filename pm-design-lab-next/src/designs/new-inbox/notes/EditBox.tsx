@@ -1,7 +1,8 @@
 'use client'
-// Inline edit box for a note or reply: text area + Cancel / Save. Enter saves, Shift+Enter new line, Esc cancels.
+// Inline edit box for a note or reply: text area + Cancel / Save. Enter saves, Shift+Enter or Cmd/Ctrl+Enter new line, Esc cancels.
 import { useState } from 'react'
 import { PmButton } from '@/ds'
+import { newLineShortcut } from '@/lib/newLineShortcut'
 
 type Props = {
   initial: string
@@ -22,6 +23,7 @@ export function EditBox({ initial, onSave, onCancel }: Props) {
         onFocus={(e) => e.currentTarget.setSelectionRange(value.length, value.length)}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {
+          if (newLineShortcut(e)) return
           if (e.key === 'Escape') { e.preventDefault(); onCancel() }
           if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); save() }
         }}

@@ -1,11 +1,12 @@
 'use client'
 // The Note tab's composer: light yellow writing area, typing "@" opens a scrollable list of agents above the @,
-// Save note (Enter also saves, Shift+Enter = new line).
+// Save note (Enter also saves, Shift+Enter or Cmd/Ctrl+Enter = new line).
 // variant 'reply' = the Thread panel's box: white, bordered, "Reply…", Send button.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Building2, Link, Paperclip, Send } from 'lucide-react'
 import { PmAvatar, PmButton } from '@/ds'
 import { cx } from '@/lib/cx'
+import { newLineShortcut } from '@/lib/newLineShortcut'
 import type { Agent, NoteTag } from '@/mock/inbox-types'
 import { caretPosition, mentionQuery, mentionsIn, tagsIn } from './mentions'
 
@@ -138,6 +139,7 @@ export function NoteComposer({ value, onChange, onSave, colleagues, entities = [
         onChange={(e) => { onChange(e.target.value); setCursor(e.target.selectionStart); setActive(0); setClosed(false) }}
         onSelect={(e) => setCursor(e.currentTarget.selectionStart)}
         onKeyDown={(e) => {
+          if (newLineShortcut(e)) return
           if (showList && categorized && e.key === 'Escape') { e.preventDefault(); setClosed(true); return }
           if (matches.length) {
             if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => (a + 1) % matches.length); return }
@@ -146,7 +148,7 @@ export function NoteComposer({ value, onChange, onSave, colleagues, entities = [
             if (e.key === 'Escape') { e.preventDefault(); setClosed(true); return }
           }
           if (e.key === 'Escape' && onEscape) { e.preventDefault(); onEscape(); return }
-          if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); save() }
+          if (e.key === 'Enter' && !e.shiftKey && !e.altKey) { e.preventDefault(); save() }
         }}
       />
       <div className={cx('flex items-center gap-1 px-3 pb-3 text-gray-600', disabled && 'opacity-40')}>

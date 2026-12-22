@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- **New inbox, keyboard (A, B):** Cmd+Enter / Ctrl+Enter adds a new line in all input boxes (chat, SMS, email, notes, thread replies); new helper `src/lib/newLineShortcut.ts`. In the email Thread panel it used to send; Emails still does (optional prop `modEnterNewLine`). Owner asked.
+- **New inbox, Send button (A, B):** disabled while there is no text, primary yellow once there is (chat, SMS, email and the email Thread panel's reply box). The shared email panel has an optional `primarySend` prop, so Emails is unchanged. Owner asked.
 - **New inbox, chat list (A, B):** each row now shows the newest message of the conversation, with its channel icon; emails show their subject (James Adam: "Question about the company car"). Updates when something is sent. New `inbox/latestMessage.ts`; the shared `ConversationList` has an optional `rowPreview` prop, so other inbox designs are unchanged. Owner asked.
 - **New inbox, version B:** same as A, but the channel under each message is only icon and text, no badge. A keeps the gray badge. Owner asked.
 - **New inbox, channel badge:** the small icon under each chat, SMS, email and note is now a gray badge with icon and channel name (`inbox/ChannelBadge.tsx`). Owner asked.

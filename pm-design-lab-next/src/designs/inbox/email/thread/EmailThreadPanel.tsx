@@ -12,6 +12,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { Paperclip, Reply, Send, X } from 'lucide-react'
 import { PmAvatar, PmButton } from '@/ds'
 import { cx } from '@/lib/cx'
+import { newLineShortcut } from '@/lib/newLineShortcut'
 import { EmailAttachments } from '../EmailAttachments'
 import { ImagePreview } from '../ImagePreview'
 import { FileChips } from '../simple/FileChips'
@@ -27,6 +28,10 @@ type Props = {
   root: ThreadPanelEmail
   replies?: ThreadPanelEmail[]
   disabled?: boolean
+  /** Send turns yellow (primary) once there is text (New inbox); default: always secondary */
+  primarySend?: boolean
+  /** Cmd/Ctrl+Enter adds a new line (New inbox); default: it sends the reply */
+  modEnterNewLine?: boolean
   onClose?: () => void
   onSend?: (reply: { body: string; attachments: Attachment[] }) => void
   onDownload?: (file: Attachment) => void
@@ -36,7 +41,7 @@ const Linkified = ({ text }: { text?: string }) => linkify(text).map((p, i) => (
   ? <a key={i} href={href(p.t)} target="_blank" rel="noopener" className="underline underline-offset-2">{p.t}</a>
   : <Fragment key={i}>{p.t}</Fragment>))
 
-export function EmailThreadPanel({ root, replies = [], disabled, onClose, onSend, onDownload }: Props) {
+export function EmailThreadPanel({ root, replies = [], disabled, primarySend, modEnterNewLine, onClose, onSend, onDownload }: Props) {
   const [body, setBody] = useState('')
   const [attachments, setAttachments] = useState<Attachment[]>([])
   const fileInput = useRef<HTMLInputElement>(null)
@@ -166,6 +171,7 @@ export function EmailThreadPanel({ root, replies = [], disabled, onClose, onSend
             className="block w-full resize-none bg-transparent px-3 pt-3 text-sm leading-6 text-gray-900 outline-none"
             onChange={(e) => setBody(e.target.value)}
             onKeyDown={(e) => {
+              if (modEnterNewLine && newLineShortcut(e)) return
               if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
                 e.preventDefault()
                 submit()
@@ -176,7 +182,7 @@ export function EmailThreadPanel({ root, replies = [], disabled, onClose, onSend
           <div className="flex items-center gap-1 px-2 pb-2 text-gray-500">
             <input ref={fileInput} type="file" multiple className="hidden" onChange={(e) => { addFiles(e.target.files!); e.target.value = '' }} />
             <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Attach files" onClick={() => fileInput.current!.click()}><Paperclip size={16} /></button>
-            <PmButton size="sm" variant="secondary" className="ml-auto" disabled={!canSend} onClick={submit}>Send <Send size={14} /></PmButton>
+            <PmButton size="sm" variant={primarySend && canSend ? 'primary' : 'secondary'} className="ml-auto" disabled={!canSend} onClick={submit}>Send <Send size={14} /></PmButton>
           </div>
           {dragging && (
             <div className="pointer-events-none absolute inset-1 flex items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-white/90 text-sm font-medium text-gray-700">

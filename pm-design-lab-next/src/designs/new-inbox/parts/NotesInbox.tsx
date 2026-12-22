@@ -26,6 +26,8 @@ import { guessNoteType } from '../notes/noteTypes'
 
 const me = agents.find((a) => a.id === 'ls')!
 let replyId = 0
+// Email Thread panel that works like the main input: Send turns primary once there is text, Cmd/Ctrl+Enter = new line
+const EmailThread = () => <EmailThreadSide primarySend modEnterNewLine />
 
 /** channelStyle: how the channel shows under each message (A gray badge, B only icon and text) */
 export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelStyle }) {
@@ -136,7 +138,7 @@ export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelS
         // Emails version A: replies live in a Thread panel on the right
         emailComponent={EmailThreadRoot}
         groupReplies
-        threadPanel={EmailThreadSide}
+        threadPanel={EmailThread}
         raiseComposer={!!editId}
         // Context bar name → the notes profile designs (company → company profile, candidate / applicant → applicant profile)
         profileHref={(kind) => kind === 'unknown' ? undefined : profileUrl(kind)}
