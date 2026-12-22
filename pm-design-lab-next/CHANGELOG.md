@@ -2,6 +2,10 @@
 
 ## 2026-12-22
 
+- **New inbox, filter bar (A, B):** the chosen channels show as small white chips with an X on a gray bar (chips and Clear filter 12px), instead of the "Showing: …" text; all of them always show, lined up with the avatar above. Owner's reference screenshot.
+- **New inbox, call pop-up (A, B):** the arrow on a call or voicemail card opens a pop-up with the recording, summary and full transcript (new `inbox/CallDialog.tsx`, owner's Figma). Sample transcripts in `src/mock/new-inbox.ts`. Owner asked.
+- **New inbox, calls and voicemail (A, B):** James Adam's conversation now starts with an outbound call, an inbound call and a voicemail, each with a player and summary (new `inbox/CallCard.tsx`, owner's Figma). The old voicemail further down is moved up here. Owner asked.
+- **New inbox, channel filter (A, B):** filter icon in the conversation header to show only some channels (Chat, Email, SMS, Note, Calls), with a "Showing: …" bar and one-click Clear filter. New `inbox/ChannelFilter.tsx` + `inbox/filterLogic.ts`. Owner asked.
 - **Notes icon:** the owner's own icon (`PmNoteIcon` in `src/ds/`) replaces the Lucide note icons everywhere: channel dropdown / tabs, under notes, note Thread panel, chat list (New inbox, Notes in inbox, Inbox, Emails). Owner asked.
 - **New inbox, default channel (A, B):** the input now opens on Chat instead of Note, in every conversation. Owner asked (for now).
 - **New inbox, menus (A, B):** no border stays on the channel button, 3 dots or note type badge after closing their menu with the mouse; keyboard users still get the focus ring. New hook `src/lib/useMenuFocus.ts`. Owner asked.

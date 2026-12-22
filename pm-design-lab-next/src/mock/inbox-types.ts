@@ -48,6 +48,9 @@ export type Conversation = {
 export type Attachment = { id: string; name: string; size: number; url?: string; status?: 'expired' | 'blocked' }
 
 /** One item in a conversation thread. Which fields are set depends on `type`. */
+/** One turn in a call's or voicemail's transcript. in = the contact, out = our agent; speaker = first name */
+export type TranscriptLine = { dir: 'in' | 'out'; speaker: string; text: string }
+
 export type ThreadItem = {
   id: string
   type: 'system' | 'message' | 'call' | 'voicemail' | 'missed' | 'event'
@@ -72,6 +75,7 @@ export type ThreadItem = {
   position?: string
   progress?: number
   summary?: string
+  transcript?: TranscriptLine[]
   icon?: string
   // internal notes (channel 'note'): names @mentioned in the text
   mentions?: string[]

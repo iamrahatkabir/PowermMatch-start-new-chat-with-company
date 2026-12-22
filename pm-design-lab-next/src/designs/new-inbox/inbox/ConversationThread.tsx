@@ -1,17 +1,19 @@
 'use client'
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { Archive, Check, ChevronDown, ChevronRight, Link, Mail, MessageCircle, MessageSquareText, Paperclip, Phone, Reply, X, PhoneMissed, PhoneOutgoing, Send, User, Voicemail, Zap } from 'lucide-react'
+import { Archive, Check, ChevronDown, Link, Mail, MessageCircle, MessageSquareText, Paperclip, Phone, Reply, X, PhoneMissed, PhoneOutgoing, Send, User, Voicemail, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { PmAvatar, PmButton, PmNoteIcon } from '@/ds'
 import { agents, candidateProfile } from '@/mock'
 import { cx } from '@/lib/cx'
 import { newLineShortcut } from '@/lib/newLineShortcut'
 import { ChannelBadge } from './ChannelBadge'
+import { ActiveFilterBar, ChannelFilter, ClearFilterButton } from './ChannelFilter'
+import { emptyText, filterKeyOf, matchesFilter, type FilterKey } from './filterLogic'
+import { CallCard } from './CallCard'
 import { ChannelPicker } from './ChannelPicker'
 import { MessageBubble } from './MessageBubble'
 import { MoreMenu } from './MoreMenu'
 import { useInbox } from '@/designs/inbox/parts/useInbox'
-import { AudioPlayer } from '@/designs/inbox/parts/AudioPlayer'
 import { EntityAvatar } from '@/designs/inbox/start-chat/ui/EntityAvatar'
 import { EmailMessage } from '@/designs/inbox/email/EmailMessage'
 import { fakeDownload } from '@/designs/inbox/parts/fakeDownload'
@@ -63,6 +65,11 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
   const recipient = (isCompany ? currentContact?.name : selected.name)?.split(' ')[0]
 
   const [tab, setTab] = useState(() => defaultTab ?? tabFor[selected.channel] ?? 'chat')
+  // Channel filter: only these channels are shown (empty = everything)
+  const [filter, setFilter] = useState<FilterKey[]>([])
+  const visible = thread.filter((m) => !groups?.isReply.has(m.id) && matchesFilter(m, filter))
+  // The recording that plays (one at a time)
+  const [playingId, setPlayingId] = useState<string | null>(null)
   const [draft, setDraft] = useState('')
   const [subject, setSubject] = useState('')
   const [replyTo, setReplyTo] = useState<ThreadItem | null>(null) // email being replied to
@@ -125,15 +132,27 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
   const lastLength = useRef(thread.length)
   useEffect(() => {
     if (lastLength.current === thread.length) return
+    const added = thread.length > lastLength.current ? thread.at(-1) : undefined
     lastLength.current = thread.length
+    // Something new in a hidden channel: add that channel to the filter, so it can be seen
+    const key = added && filterKeyOf(added)
+    if (key) setFilter((f) => (f.length && !f.includes(key) ? [...f, key] : f))
     scroller.current?.scrollTo({ top: scroller.current!.scrollHeight, behavior: 'smooth' })
   }, [thread.length])
+  // Filter changed → newest message that matches
+  useEffect(() => {
+    setPlayingId(null)
+    scroller.current?.scrollTo({ top: scroller.current!.scrollHeight })
+  }, [filter])
   // Conversation changed (and on mount) → composer on its channel, start at the newest message
   const lastSelectedId = useRef<string | null>(null)
   useEffect(() => {
     if (lastSelectedId.current !== null) {
       setTab(defaultTab ?? tabFor[selected.channel] ?? 'chat')
       setReplyTo(null)
+      setFilter([])
+      setPlayingId(null)
+      lastLength.current = thread.length // another conversation, not a new message
     }
     lastSelectedId.current = selected.id
     scroller.current?.scrollTo({ top: scroller.current!.scrollHeight })
@@ -157,6 +176,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
           <ChevronDown size={16} className="text-gray-500" />
         </button>
         <div className="flex items-center gap-1 text-gray-600">
+          <ChannelFilter value={filter} onChange={setFilter} />
           {/* Follow up = the yellow star on the conversation's row in the chat list */}
           <MoreMenu followUp={selected.starred} onFollowUpChange={(v) => update(() => { selected.starred = v })} />
           <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Call" onClick={() => call()}><Phone size={18} /></button>
@@ -173,10 +193,17 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
         </div>
       )}
 
+      <ActiveFilterBar value={filter} onChange={setFilter} />
+
       {/* Messages */}
       <div ref={scroller} className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6">
-        {thread.map((m) => {
-          if (groups?.isReply.has(m.id)) return null
+        {filter.length > 0 && !visible.length && (
+          <div className="flex flex-1 flex-col items-center justify-center gap-2 text-center text-sm text-gray-500">
+            <p>{emptyText(filter)}</p>
+            <ClearFilterButton onClick={() => setFilter([])} />
+          </div>
+        )}
+        {visible.map((m) => {
           if (m.type === 'system') {
             return (
               <div key={m.id} className="flex items-center gap-3 text-xs text-gray-400">
@@ -251,22 +278,21 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
             )
           }
 
-          const CardIcon = m.type === 'call' ? PhoneOutgoing : Voicemail
+          // Calls and voicemails. A call without a direction counts as outbound
           return (
-            <div key={m.id} className={cx('flex w-full max-w-[560px] flex-col gap-1.5', m.type === 'call' && 'items-end self-end')}>
-              <div className={cx('w-full rounded-2xl p-4', m.type === 'call' ? 'bg-info-25' : 'bg-gray-50')}>
-                <button type="button" className="mb-3 flex w-full items-center gap-2 text-sm text-gray-900">
-                  <CardIcon size={18} className="text-gray-600" />{m.title}
-                  <ChevronRight size={16} className="ml-auto text-gray-500" />
-                </button>
-                <AudioPlayer position={m.position} duration={m.duration} progress={m.progress} />
-                <p className="mt-3 text-[13px] leading-5 text-gray-700">{m.summary}</p>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                {m.authorPhoto && <PmAvatar name={m.author} src={m.authorPhoto} size={16} />}
-                {m.author && <>{m.author} • </>}{m.time}
-              </div>
-            </div>
+            <CallCard
+              key={m.id}
+              kind={m.type === 'voicemail' ? 'voicemail' : m.dir === 'in' ? 'inbound' : 'outbound'}
+              duration={m.duration ?? '00:00'}
+              position={m.position}
+              summary={m.summary}
+              time={m.time}
+              author={m.author}
+              authorPhoto={m.authorPhoto ?? (m.dir === 'in' ? selected.photo : undefined)}
+              transcript={m.transcript}
+              playing={playingId === m.id}
+              onPlayingChange={(on) => setPlayingId(on ? m.id : null)}
+            />
           )
         })}
       </div>
