@@ -5,6 +5,7 @@ import type { LucideIcon } from 'lucide-react'
 import { PmAvatar, PmButton } from '@/ds'
 import { agents, candidateProfile } from '@/mock'
 import { cx } from '@/lib/cx'
+import { ChannelPicker } from './ChannelPicker'
 import { useInbox } from '@/designs/inbox/parts/useInbox'
 import { AudioPlayer } from '@/designs/inbox/parts/AudioPlayer'
 import { EntityAvatar } from '@/designs/inbox/start-chat/ui/EntityAvatar'
@@ -255,23 +256,9 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
       {/* Composer */}
       <div className="shrink-0 px-6 pb-6">
         <div className={cx('relative rounded-2xl border border-gray-200 bg-white', raiseComposer && 'z-50')}>
-          {/* While lifted (editing), tabs are visible but can't be switched */}
-          <div className={cx('flex gap-1 border-b border-gray-100 px-3', raiseComposer && 'pointer-events-none')}>
-            {tabs.map((t) => (
-              <button
-                key={t.key}
-                type="button"
-                className={cx(
-                  'flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[13px]',
-                  locked && t.key !== 'note'
-                    ? t.key === tab ? 'border-gray-400 font-medium text-gray-500' : 'border-transparent text-gray-400'
-                    : t.key === tab ? 'border-gray-900 font-medium text-gray-900' : cx('border-transparent', locked ? 'text-gray-700' : 'text-gray-500'),
-                )}
-                onClick={() => setTab(t.key)}
-              >
-                <t.icon size={15} />{t.label}
-              </button>
-            ))}
+          {/* Channel dropdown instead of tabs; same surface as the input (yellow for a note). Can't be switched while lifted (editing) */}
+          <div className={cx('flex rounded-t-2xl px-2 pt-2', tab === 'note' && renderNoteComposer && 'bg-brand-bg')}>
+            <ChannelPicker channels={tabs} value={tab} onChange={setTab} disabled={raiseComposer} />
           </div>
           {locked && tab !== 'note' ? (
             renderLockedComposer!({ assignToMe })

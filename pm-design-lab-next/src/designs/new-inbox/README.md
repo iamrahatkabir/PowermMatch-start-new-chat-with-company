@@ -5,7 +5,8 @@ Copy of **Notes in inbox** (`notes-inbox/`, 21.12.2026) in the PowerMatch Platfo
 - **No notes to start with** (21.12.2026): the seeded notes are removed (James Adam keeps only his voicemail). Notes can still be written in the Note tab; they are stored under their own key, so they don't show in Notes in inbox or the profile designs.
 
 - Own copy of the notes UI (`notes/`) and prototype (`parts/NotesInbox.tsx`).
-- Own copy of the composer: `inbox/ConversationThread.tsx` (Chat / Email / SMS / Note tabs + input) and `inbox/InboxLayout.tsx` that uses it. Everything else (list, panels, store `useInbox`) still comes from `inbox/parts`.
+- Channel dropdown (Chat / Email / SMS / Note) at the top left of the input, instead of tabs: `inbox/ChannelPicker.tsx` (`channels`, `value`, `onChange`, `disabled`).
+- Own copy of the composer: `inbox/ConversationThread.tsx` (channel dropdown + input) and `inbox/InboxLayout.tsx` that uses it. Everything else (list, panels, store `useInbox`) still comes from `inbox/parts`.
 
 Below: the original Notes in inbox README.
 

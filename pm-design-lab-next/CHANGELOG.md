@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-22
+
+- **New inbox, input field (A–D):** the Chat / Email / SMS / Note tabs are now one dropdown at the top left of the input (`inbox/ChannelPicker.tsx`), same icons; everything else is unchanged. Owner's reference screenshot.
+
 ## 2026-12-21
 
 - **Gallery:** new designs (with a `created` date) now show at the top of their section, newest first; New inbox is now first in PowerMatch Platform. Default for every new design. Owner asked.
