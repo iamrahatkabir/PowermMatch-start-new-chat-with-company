@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { Archive, Check, ChevronDown, ChevronRight, Ellipsis, Link, Mail, MessageCircle, MessageSquareText, Paperclip, Phone, Reply, X, PhoneMissed, PhoneOutgoing, Send, StickyNote, User, Voicemail, Zap } from 'lucide-react'
+import { Archive, Check, ChevronDown, ChevronRight, Link, Mail, MessageCircle, MessageSquareText, Paperclip, Phone, Reply, X, PhoneMissed, PhoneOutgoing, Send, StickyNote, User, Voicemail, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { PmAvatar, PmButton } from '@/ds'
 import { agents, candidateProfile } from '@/mock'
@@ -9,6 +9,7 @@ import { newLineShortcut } from '@/lib/newLineShortcut'
 import { ChannelBadge } from './ChannelBadge'
 import { ChannelPicker } from './ChannelPicker'
 import { MessageBubble } from './MessageBubble'
+import { MoreMenu } from './MoreMenu'
 import { useInbox } from '@/designs/inbox/parts/useInbox'
 import { AudioPlayer } from '@/designs/inbox/parts/AudioPlayer'
 import { EntityAvatar } from '@/designs/inbox/start-chat/ui/EntityAvatar'
@@ -156,7 +157,8 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
           <ChevronDown size={16} className="text-gray-500" />
         </button>
         <div className="flex items-center gap-1 text-gray-600">
-          <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="More"><Ellipsis size={18} /></button>
+          {/* Follow up = the yellow star on the conversation's row in the chat list */}
+          <MoreMenu followUp={selected.starred} onFollowUpChange={(v) => update(() => { selected.starred = v })} />
           <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Call" onClick={() => call()}><Phone size={18} /></button>
           <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Archive"><Archive size={18} /></button>
         </div>

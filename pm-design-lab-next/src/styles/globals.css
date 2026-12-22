@@ -112,6 +112,12 @@
 }
 
 /* Input text weight used in production (Inter at wght 335) */
+/* Hides the scrollbars of everything inside; scrolling keeps working */
+@utility no-scrollbars {
+  & * { scrollbar-width: none; }
+  & *::-webkit-scrollbar { display: none; }
+}
+
 @utility input-text {
   font-variation-settings: "wght" 335;
 }

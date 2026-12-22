@@ -2,6 +2,9 @@
 
 ## 2026-12-22
 
+- **New inbox, menus (A, B):** no border stays on the channel button, 3 dots or note type badge after closing their menu with the mouse; keyboard users still get the focus ring. New hook `src/lib/useMenuFocus.ts`. Owner asked.
+- **New inbox, 3-dot menu (A, B):** the header's 3 dots open a menu with Mark as follow up (yellow star in the chat list, can be removed again) and Block contract (red, no action yet). New `inbox/MoreMenu.tsx`. Owner's Figma.
+- **New inbox, scrollbars (A, B):** hidden in the chat list, conversation, right panel and input; scrolling still works (new utility class `no-scrollbars` in `globals.css`). Owner asked.
 - **New inbox, keyboard (A, B):** Cmd+Enter / Ctrl+Enter adds a new line in all input boxes (chat, SMS, email, notes, thread replies); new helper `src/lib/newLineShortcut.ts`. In the email Thread panel it used to send; Emails still does (optional prop `modEnterNewLine`). Owner asked.
 - **New inbox, Send button (A, B):** disabled while there is no text, primary yellow once there is (chat, SMS, email and the email Thread panel's reply box). The shared email panel has an optional `primarySend` prop, so Emails is unchanged. Owner asked.
 - **New inbox, chat list (A, B):** each row now shows the newest message of the conversation, with its channel icon; emails show their subject (James Adam: "Question about the company car"). Updates when something is sent. New `inbox/latestMessage.ts`; the shared `ConversationList` has an optional `rowPreview` prop, so other inbox designs are unchanged. Owner asked.

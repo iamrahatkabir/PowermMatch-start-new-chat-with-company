@@ -46,7 +46,7 @@ export function InboxLayout({ navCollapsed = true, emailComponent, groupReplies,
       {state.view === 'inbox-notifications' ? (
         <NotificationSettingsView />
       ) : (
-        <div className="flex h-full bg-white">
+        <div className="no-scrollbars flex h-full bg-white">
           {/* Rows show the newest message; a call that is ringing right now keeps its own row */}
           <ConversationList menu={menu} rowPreview={(c) => (c.state === 'waiting' ? null : latestMessage(state.threads[c.id]))} />
           <ConversationThread {...(emailComponent ? { emailComponent } : {})} groupReplies={groupReplies} renderEmailComposer={renderEmailComposer} defaultTab={defaultTab} renderNote={renderNote} renderNoteComposer={renderNoteComposer} renderLockedComposer={renderLockedComposer} raiseComposer={raiseComposer} />

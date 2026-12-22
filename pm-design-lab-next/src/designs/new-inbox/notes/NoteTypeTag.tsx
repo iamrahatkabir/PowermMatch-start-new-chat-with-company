@@ -4,6 +4,7 @@
 // Uses shadcn DropdownMenu.
 import { Check, ChevronDown } from 'lucide-react'
 import { cx } from '@/lib/cx'
+import { useMenuFocus } from '@/lib/useMenuFocus'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { NOTE_TYPES, type NoteType } from './noteTypes'
 
@@ -47,8 +48,9 @@ export function NoteTypeTag({ type, detecting, onChange, emptyLabel = 'Add type'
 
 // The list of types (used by the tag and by the composer's picker)
 export function NoteTypeMenu({ value, onChange, align = 'end' }: { value?: NoteType | null; onChange: (t: NoteType) => void; align?: 'start' | 'end' }) {
+  const menuFocus = useMenuFocus()
   return (
-    <DropdownMenuContent align={align} className="w-44">
+    <DropdownMenuContent {...menuFocus} align={align} className="w-44">
       {NOTE_TYPES.map((x) => (
         <DropdownMenuItem key={x.key} onSelect={() => onChange(x.key)} className="text-sm text-gray-900">
           {x.label}
