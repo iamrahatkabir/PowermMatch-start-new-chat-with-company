@@ -1,16 +1,17 @@
 'use client'
-// Prototype for every Notes in inbox version: plugs the notes UI (notes/) into the prototype inbox (reused from
-// the inbox design). noteTypes: 'ai' (A: AI tags the note after posting, author can change it),
-// 'ai-top' (B: same as A, nothing to set while writing; the badge sits inside the note at the bottom right),
-// 'manual' (C: agent picks the type from a dropdown before saving), 'chips' (D: four type chips next to Save note, one must be picked), none = no types.
+// Prototype for New inbox: plugs the notes UI (notes/, AI sets the note type after posting) and Emails version A into the
+// prototype inbox, with this design's own input field (inbox/).
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
-import { agents, clientCompanies, contactDirectory, noteColleagues, notesThread, taggableEntities } from '@/mock'
-import type { NoteTag, NoteType, ThreadItem } from '@/mock'
+import { agents, allChannelsThread, clientCompanies, contactDirectory, emailThreadSamples, noteColleagues, taggableEntities } from '@/mock'
+import type { NoteTag, ThreadItem } from '@/mock'
 import type { InboxState } from '@/designs/inbox/parts/useInbox'
 import { InboxProvider, useCreateInbox } from '@/designs/inbox/parts/useInbox'
+import { ChannelStyleContext, type ChannelStyle } from '../inbox/ChannelBadge'
 import { InboxLayout } from '../inbox/InboxLayout'
+import { EmailThreadRoot } from '@/designs/inbox/email/thread/EmailThreadRoot'
+import { EmailThreadSide } from '@/designs/emails/parts/EmailThreadSide'
 import { StartChatSections } from '@/designs/inbox/start-chat/StartChatSections'
 import { NoteBubble } from '../notes/NoteBubble'
 import { NoteComposer } from '../notes/NoteComposer'
@@ -20,24 +21,22 @@ import { mentionsIn, noteTime, tagsIn } from '../notes/mentions'
 import { profileUrl } from '../notes/profileUrl'
 import { newNoteId, sharedNotes } from '../notes/sharedNotes'
 import { NoteTypeTag } from '../notes/NoteTypeTag'
-import { NoteTypePicker } from '../notes/NoteTypePicker'
-import { NoteTypeChips } from '../notes/NoteTypeChips'
 import { EditingBar } from '../notes/EditingBar'
-import { guessNoteType, type NoteTypeMode } from '../notes/noteTypes'
+import { guessNoteType } from '../notes/noteTypes'
 
 const me = agents.find((a) => a.id === 'ls')!
 let replyId = 0
 
-type Props = { noteTypes?: NoteTypeMode }
-
-export function NotesInbox({ noteTypes }: Props) {
+/** channelStyle: how the channel shows under each message (A gray badge, B only icon and text) */
+export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelStyle }) {
   const inbox = useCreateInbox({
     selectedId: 'cv-james',
     menuOpen: false,
     init: (s) => {
-      // No chat messages and no notes: James Adam only has his voicemail (the notes from Notes in inbox are removed here)
-      for (const id of Object.keys(s.threads)) s.threads[id] = []
-      s.threads['cv-james'] = structuredClone(notesThread).filter((x) => x.channel !== 'note')
+      // James Adam has every channel in one conversation (chat, notes, voicemail, SMS, email); the others keep only their emails
+      for (const id of Object.keys(s.threads)) s.threads[id] = s.threads[id].filter((m) => m.subject)
+      s.threads['cv-dianne'].push(...structuredClone(emailThreadSamples)) // sample email replies, as in Emails version A
+      s.threads['cv-james'] = structuredClone(allChannelsThread)
       const james = s.conversations.find((c) => c.id === 'cv-james')
       if (james) { james.assigneeId = null; james.callback = null }
     },
@@ -103,34 +102,41 @@ export function NotesInbox({ noteTypes }: Props) {
   const [editText, setEditText] = useState('')
   const [composerFocus, setComposerFocus] = useState(0)
   const cancelEdit = () => { setEditId(null); setEditText('') }
-  const [draftType, setDraftType] = useState<NoteType | null>(null) // C, D: type picked in the composer
   // Note whose Thread panel is open (id in the open conversation) + a counter to focus its Reply box
   const [threadNoteId, setThreadNoteId] = useState<string | null>(null)
   const [threadFocus, setThreadFocus] = useState(0)
 
   const openThread = (m: ThreadItem, focus: boolean) => {
     setThreadNoteId(m.id)
+    inbox.update((s) => { s.emailThreadId = null })
     if (m.unread) inbox.update(() => { m.unread = false }) // opening the thread marks it read
     if (focus) setThreadFocus((k) => k + 1)
   }
+  // One Thread panel at a time: opening an email thread closes the note thread (and openThread does the reverse)
+  const emailThreadId = inbox.state.emailThreadId
+  useEffect(() => { if (emailThreadId) setThreadNoteId(null) }, [emailThreadId])
   // Read on every InboxLayout render, so it always sees the current store state
   const findNote = (): ThreadItem | undefined =>
     threadNoteId ? inbox.state.threads[inbox.state.selectedId]?.find((m) => m.id === threadNoteId) : undefined
 
-  // Note type badge (under the note and in its Thread panel). Only the author can change it (fixes an AI mistake in A)
-  const typeBadge = (m: ThreadItem) => noteTypes && (
+  // Note type badge (under the note and in its Thread panel). Only the author can change it (fixes an AI mistake)
+  const typeBadge = (m: ThreadItem) => (
     <NoteTypeTag
       type={m.noteType}
-      detecting={(noteTypes === 'ai' || noteTypes === 'ai-top') && m.noteTypeBy === 'ai' && !m.noteType}
-      onYellow={noteTypes === 'ai-top'}
+      detecting={m.noteTypeBy === 'ai' && !m.noteType}
       onChange={m.author !== me.name ? undefined : (t) => { inbox.update(() => { m.noteType = t; m.noteTypeBy = 'agent' }); publish(m.id) }}
     />
   )
 
   return (
+    <ChannelStyleContext.Provider value={channelStyle}>
     <InboxProvider store={inbox}>
       <InboxLayout
         defaultTab="note"
+        // Emails version A: replies live in a Thread panel on the right
+        emailComponent={EmailThreadRoot}
+        groupReplies
+        threadPanel={EmailThreadSide}
         raiseComposer={!!editId}
         // Context bar name → the notes profile designs (company → company profile, candidate / applicant → applicant profile)
         profileHref={(kind) => kind === 'unknown' ? undefined : profileUrl(kind)}
@@ -160,8 +166,7 @@ export function NotesInbox({ noteTypes }: Props) {
             // Only the note's author can edit or delete it
             raised={m.id === editId}
             onEditClick={m.author !== me.name ? undefined : () => { openNoteTab(); setEditId(m.id); setEditText(m.text ?? ''); setComposerFocus((k) => k + 1) }}
-            meta={noteTypes !== 'ai-top' && typeBadge(m)}
-            corner={noteTypes === 'ai-top' && typeBadge(m)}
+            meta={typeBadge(m)}
             onDelete={m.author !== me.name ? undefined : () => {
               // Deleting removes it from the origin and every tagged conversation
               inbox.update((s) => { for (const id of Object.keys(s.threads)) s.threads[id] = s.threads[id].filter((x) => x.id !== m.id) })
@@ -186,13 +191,6 @@ export function NotesInbox({ noteTypes }: Props) {
             header={editId && <EditingBar onCancel={cancelEdit} />}
             saveLabel={editId ? 'Save changes' : undefined}
             onEscape={editId ? cancelEdit : undefined}
-            tools={editId ? null :
-              noteTypes === 'manual' ? <NoteTypePicker value={draftType} onChange={setDraftType} />
-              : noteTypes === 'chips' ? <NoteTypeChips value={draftType} onChange={setDraftType} />
-              : null
-            }
-            saveBlocked={!editId && (noteTypes === 'manual' || noteTypes === 'chips') && !draftType}
-            saveBlockedHint="Choose a note type first"
             onSave={(text, mentions) => {
               if (editId) {
                 inbox.update((s) => {
@@ -206,23 +204,19 @@ export function NotesInbox({ noteTypes }: Props) {
               const id = newNoteId('note')
               const origin = inbox.state.selectedId
               const tagged = { tags: readTags(text, origin), originId: origin }
-              if (noteTypes === 'manual' || noteTypes === 'chips') saveNote(text, { id, mentions, ...tagged, time: noteTime(), noteType: draftType, noteTypeBy: 'agent' })
-              else if (noteTypes === 'ai' || noteTypes === 'ai-top') {
-                saveNote(text, { id, mentions, ...tagged, time: noteTime(), noteType: null, noteTypeBy: 'ai' })
-                // Fake AI: the type appears a moment after posting
-                setTimeout(() => {
-                  inbox.update((s) => {
-                    const n = Object.values(s.threads).flat().find((x) => x.id === id)
-                    if (n && !n.noteType) n.noteType = guessNoteType(text)
-                  })
-                  publish(id)
-                }, 1500)
-              } else saveNote(text, { id, mentions, ...tagged, time: noteTime() })
+              saveNote(text, { id, mentions, ...tagged, time: noteTime(), noteType: null, noteTypeBy: 'ai' })
+              // Fake AI: the type appears a moment after posting
+              setTimeout(() => {
+                inbox.update((s) => {
+                  const n = Object.values(s.threads).flat().find((x) => x.id === id)
+                  if (n && !n.noteType) n.noteType = guessNoteType(text)
+                })
+                publish(id)
+              }, 1500)
               // Copy the new note into every tagged conversation
               inbox.update((s) => { const n = s.threads[origin]?.find((x) => x.id === id); if (n) syncTags(s, n) })
               publish(id)
               setDraft('')
-              setDraftType(null)
             }}
           />
           </div>
@@ -242,8 +236,7 @@ export function NotesInbox({ noteTypes }: Props) {
               focusKey={threadFocus}
               onClose={() => setThreadNoteId(null)}
               currentUser={me.name}
-              noteMeta={noteTypes !== 'ai-top' && typeBadge(note)}
-              noteCorner={noteTypes === 'ai-top' && typeBadge(note)}
+              noteMeta={typeBadge(note)}
               onEditReply={(id, text) => inbox.update(() => {
                 const r = note.noteReplies?.find((x) => x.id === id)
                 if (r) { r.text = text; r.mentions = mentionsIn(text, noteColleagues.map((c) => c.name)) }
@@ -259,6 +252,7 @@ export function NotesInbox({ noteTypes }: Props) {
         }}
       />
     </InboxProvider>
+    </ChannelStyleContext.Provider>
   )
 }
 

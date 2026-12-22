@@ -2,6 +2,13 @@
 
 ## 2026-12-22
 
+- **New inbox, chat list (A, B):** each row now shows the newest message of the conversation, with its channel icon; emails show their subject (James Adam: "Question about the company car"). Updates when something is sent. New `inbox/latestMessage.ts`; the shared `ConversationList` has an optional `rowPreview` prop, so other inbox designs are unchanged. Owner asked.
+- **New inbox, version B:** same as A, but the channel under each message is only icon and text, no badge. A keeps the gray badge. Owner asked.
+- **New inbox, channel badge:** the small icon under each chat, SMS, email and note is now a gray badge with icon and channel name (`inbox/ChannelBadge.tsx`). Owner asked.
+- **New inbox, channel labels:** tried coloured channel labels above every message, then undone; the small gray icon under each message is back. Owner asked.
+- **New inbox, all channels in one conversation:** James Adam now has chat, notes, voicemail, SMS and email together (new mock `src/mock/new-inbox.ts`). Chat and SMS messages use a new bubble from the owner's Figma (`inbox/MessageBubble.tsx`). Owner asked.
+- **New inbox, notes:** only version A is kept (AI note type, as in Notes in inbox A); B, C and D are removed here. Notes in inbox still has all four. Owner asked.
+- **New inbox, emails (A–D):** emails now work like Emails version A: only the first email shows, replies open in the Thread panel. Conversations keep their sample emails (e.g. Dianne Russell). Owner asked.
 - **New inbox, input field (A–D):** the Chat / Email / SMS / Note tabs are now one dropdown at the top left of the input (`inbox/ChannelPicker.tsx`), same icons; everything else is unchanged. Owner's reference screenshot.
 
 ## 2026-12-21

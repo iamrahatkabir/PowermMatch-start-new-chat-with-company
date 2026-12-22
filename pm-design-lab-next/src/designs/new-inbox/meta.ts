@@ -6,10 +6,8 @@ const meta: DesignMeta = {
   created: '21.12.2026',
   question: '',
   variants: {
-    A: 'AI note type',
-    B: 'AI note type v2',
-    C: 'Manual note type',
-    D: 'Manual note type v2',
+    A: 'Channel badge',
+    B: 'Channel icon and text',
   },
 }
 

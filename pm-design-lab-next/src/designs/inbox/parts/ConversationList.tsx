@@ -1,17 +1,19 @@
 'use client'
 import { useEffect, type ReactNode } from 'react'
-import { ArrowUpNarrowWide, Building2, ChevronDown, Mail, MessageCircle, MessageSquareText, Phone, PhoneMissed, Plus, Star, User, UserPlus, Voicemail } from 'lucide-react'
+import { ArrowUpNarrowWide, Building2, ChevronDown, Mail, MessageCircle, MessageSquareText, Phone, PhoneMissed, Plus, Star, StickyNote, User, UserPlus, Voicemail } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { CONVERSATION_KIND } from '@/mock'
+import type { Conversation } from '@/mock'
 import { cx } from '@/lib/cx'
 import { companyById, useInbox } from './useInbox'
 import { EntityAvatar } from '../start-chat/ui/EntityAvatar'
 
 const kindIcon: Record<string, LucideIcon> = { candidate: User, applicant: UserPlus, company: Building2 }
-const channelIcon: Record<string, LucideIcon> = { call: Phone, missed: PhoneMissed, email: Mail, chat: MessageCircle, sms: MessageSquareText, voicemail: Voicemail }
+const channelIcon: Record<string, LucideIcon> = { call: Phone, missed: PhoneMissed, email: Mail, chat: MessageCircle, sms: MessageSquareText, voicemail: Voicemail, note: StickyNote }
 
 // menu = the "Start new conversation" menu (node), shown while state.menuOpen
-export function ConversationList({ menu }: { menu?: ReactNode }) {
+// rowPreview = optional: icon + text for a row (e.g. the newest message); null keeps the conversation's own channel and preview
+export function ConversationList({ menu, rowPreview }: { menu?: ReactNode; rowPreview?: (c: Conversation) => Pick<Conversation, 'channel' | 'preview'> | null }) {
   const { state, select, update } = useInbox()
 
   useEffect(() => {
@@ -47,7 +49,8 @@ export function ConversationList({ menu }: { menu?: ReactNode }) {
       <ul className="flex-1 overflow-y-auto">
         {state.conversations.map((c) => {
           const KindIcon = kindIcon[c.kind]
-          const ChannelIcon = channelIcon[c.channel]
+          const { channel, preview } = rowPreview?.(c) ?? c
+          const ChannelIcon = channelIcon[channel]
           return (
             <li
               key={c.id}
@@ -74,8 +77,8 @@ export function ConversationList({ menu }: { menu?: ReactNode }) {
                   </span>
                 </span>
                 <span className={cx('mt-1 flex items-center gap-1.5 text-[13px]', c.callback ? 'text-error-700' : 'text-gray-600')}>
-                  {ChannelIcon && <ChannelIcon size={14} className={cx('shrink-0', c.channel === 'missed' && 'text-error-500')} />}
-                  <span className="truncate">{c.callback ? 'Missed call • Callback requested' : c.preview}</span>
+                  {ChannelIcon && <ChannelIcon size={14} className={cx('shrink-0', channel === 'missed' && 'text-error-500')} />}
+                  <span className="truncate">{c.callback ? 'Missed call • Callback requested' : preview}</span>
                   {c.starred && <Star size={14} className="ml-auto shrink-0 fill-warning-500 text-warning-500" />}
                   {!!c.unread && <span className={cx('shrink-0 rounded-full bg-error-50 px-1.5 text-xs font-medium leading-5 text-error-500', !c.starred && 'ml-auto')}>{c.unread}</span>}
                 </span>

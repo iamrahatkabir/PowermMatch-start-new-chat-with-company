@@ -1,7 +1,7 @@
 'use client'
-// New inbox — version B, AI note type v2: AI sets the type after posting (nothing to set while writing); the badge sits inside the note at the bottom right. The prototype is parts/NotesInbox.tsx; the UI is in notes/.
+// New inbox — version B: same as A, but the channel shows as only icon and text, no badge. The prototype is parts/NotesInbox.tsx.
 import { NotesInbox } from './parts/NotesInbox'
 
 export default function VariantB() {
-  return <NotesInbox noteTypes="ai-top" />
+  return <NotesInbox channelStyle="plain" />
 }

@@ -4,6 +4,7 @@ import { PmAppShell } from '@/ds'
 import { useInbox } from '@/designs/inbox/parts/useInbox'
 import { ConversationList } from '@/designs/inbox/parts/ConversationList'
 import { ConversationThread, type ConversationThreadProps } from './ConversationThread'
+import { latestMessage } from './latestMessage'
 import { CandidatePanel } from '@/designs/inbox/parts/CandidatePanel'
 import { CompanyPanel } from '@/designs/inbox/parts/CompanyPanel'
 import { NotificationSettingsView } from '@/designs/inbox/parts/NotificationSettingsView'
@@ -46,7 +47,8 @@ export function InboxLayout({ navCollapsed = true, emailComponent, groupReplies,
         <NotificationSettingsView />
       ) : (
         <div className="flex h-full bg-white">
-          <ConversationList menu={menu} />
+          {/* Rows show the newest message; a call that is ringing right now keeps its own row */}
+          <ConversationList menu={menu} rowPreview={(c) => (c.state === 'waiting' ? null : latestMessage(state.threads[c.id]))} />
           <ConversationThread {...(emailComponent ? { emailComponent } : {})} groupReplies={groupReplies} renderEmailComposer={renderEmailComposer} defaultTab={defaultTab} renderNote={renderNote} renderNoteComposer={renderNoteComposer} renderLockedComposer={renderLockedComposer} raiseComposer={raiseComposer} />
           {side ? side : ThreadPanel && state.emailThreadId ? <ThreadPanel /> : selected.kind === 'company' ? <CompanyPanel profileHref={profileHref?.('company')} /> : <CandidatePanel profileHref={profileHref?.(selected.kind)} />}
         </div>

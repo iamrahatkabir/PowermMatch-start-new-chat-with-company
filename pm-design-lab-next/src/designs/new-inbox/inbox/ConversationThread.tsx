@@ -5,7 +5,9 @@ import type { LucideIcon } from 'lucide-react'
 import { PmAvatar, PmButton } from '@/ds'
 import { agents, candidateProfile } from '@/mock'
 import { cx } from '@/lib/cx'
+import { ChannelBadge } from './ChannelBadge'
 import { ChannelPicker } from './ChannelPicker'
+import { MessageBubble } from './MessageBubble'
 import { useInbox } from '@/designs/inbox/parts/useInbox'
 import { AudioPlayer } from '@/designs/inbox/parts/AudioPlayer'
 import { EntityAvatar } from '@/designs/inbox/start-chat/ui/EntityAvatar'
@@ -199,33 +201,46 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
             return <div key={m.id} className="flex flex-col">{renderNote(m, { openNoteTab: () => setTab('note') })}</div>
           }
 
-          // Emails are full width minus a 48px gap on the opposite side; chat/SMS bubbles stay at 70%
+          // Chat and SMS. Incoming shows only the time; company conversations also name the contact who wrote
+          if (m.type === 'message' && !m.subject) {
+            return (
+              <MessageBubble
+                key={m.id}
+                text={m.text}
+                dir={m.dir}
+                icon={channelIcon[m.channel!] ?? MessageCircle}
+                channelLabel={tabs.find((t) => t.key === m.channel)?.label ?? 'Chat'}
+                time={m.time}
+                author={m.dir === 'out' || isCompany ? m.author : undefined}
+                authorPhoto={m.authorPhoto}
+                bySystem={m.bySystem}
+              />
+            )
+          }
+
+          // Emails are full width minus a 48px gap on the opposite side
           if (m.type === 'message') {
             const ChannelIcon = channelIcon[m.channel!] ?? MessageCircle
             return (
-              <div key={m.id} className={cx('flex flex-col gap-1.5', m.dir === 'out' ? 'items-end self-end' : 'items-start', m.subject ? 'w-[calc(100%-48px)]' : 'max-w-[70%]')}>
-                {m.subject ? (
-                  <EmailComponent
-                    subject={m.subject}
-                    body={m.text}
-                    dir={m.dir}
-                    from={m.from}
-                    to={m.to}
-                    quoted={m.quoted}
-                    attachments={m.attachments}
-                    failed={m.failed}
-                    sending={m.sending}
-                    {...threadProps(m)}
-                    onOpenThread={() => update((s) => { s.emailThreadId = m.id })}
-                    onReply={() => startReply(m)}
-                    onDownload={fakeDownload}
-                    onRetry={() => retry(m)}
-                  />
-                ) : (
-                  <div className={cx('whitespace-pre-line rounded-2xl px-4 py-3 text-sm leading-6 text-gray-900', m.dir === 'out' ? 'bg-info-25' : 'bg-gray-50')}>{m.text}</div>
-                )}
+              <div key={m.id} className={cx('flex flex-col gap-1.5', 'w-[calc(100%-48px)]', m.dir === 'out' ? 'items-end self-end' : 'items-start')}>
+                <EmailComponent
+                  subject={m.subject!}
+                  body={m.text}
+                  dir={m.dir}
+                  from={m.from}
+                  to={m.to}
+                  quoted={m.quoted}
+                  attachments={m.attachments}
+                  failed={m.failed}
+                  sending={m.sending}
+                  {...threadProps(m)}
+                  onOpenThread={() => update((s) => { s.emailThreadId = m.id })}
+                  onReply={() => startReply(m)}
+                  onDownload={fakeDownload}
+                  onRetry={() => retry(m)}
+                />
                 <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                  <ChannelIcon size={13} />
+                  <ChannelBadge icon={ChannelIcon} label={tabs.find((t) => t.key === m.channel)?.label ?? 'Email'} />
                   {m.bySystem ? <Zap size={13} /> : m.authorPhoto ? <PmAvatar name={m.author} src={m.authorPhoto} size={16} /> : null}
                   {m.author} • {m.time}
                 </div>
