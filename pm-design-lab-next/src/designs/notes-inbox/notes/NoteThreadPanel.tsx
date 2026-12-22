@@ -3,8 +3,8 @@
 // edit moves the reply text into the Reply box and lifts the reply above a dark overlay),
 // and a Reply box at the bottom. Reply on a reply shows "Replying to …" above the box; the sent reply quotes it. Replaces the contact panel while open.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { NotepadText, Pencil, Reply, Trash2, X } from 'lucide-react'
-import { PmAvatar } from '@/ds'
+import { Pencil, Reply, Trash2, X } from 'lucide-react'
+import { PmAvatar, PmNoteIcon } from '@/ds'
 import { cx } from '@/lib/cx'
 import type { Agent, NoteReply, NoteReplyQuote } from '@/mock/inbox-types'
 import { EditingBar } from './EditingBar'
@@ -86,7 +86,7 @@ export function NoteThreadPanel({ note, replies, colleagues, onClose, onSendRepl
           {noteCorner && <div className="mt-1.5 flex justify-end whitespace-normal">{noteCorner}</div>}
         </div>
         <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-gray-500">
-          <NotepadText size={12} className="shrink-0" />
+          <PmNoteIcon size={12} className="shrink-0" />
           {note.authorPhoto && <span className="shrink-0"><PmAvatar name={note.author} src={note.authorPhoto} size={14} /></span>}
           {/* Author • time gets cut with "…" so a long type badge never breaks */}
           <span className="min-w-0 truncate">{note.author} • {note.time}</span>

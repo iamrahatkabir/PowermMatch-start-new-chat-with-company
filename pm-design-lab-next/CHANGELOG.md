@@ -2,6 +2,8 @@
 
 ## 2026-12-22
 
+- **Notes icon:** the owner's own icon (`PmNoteIcon` in `src/ds/`) replaces the Lucide note icons everywhere: channel dropdown / tabs, under notes, note Thread panel, chat list (New inbox, Notes in inbox, Inbox, Emails). Owner asked.
+- **New inbox, default channel (A, B):** the input now opens on Chat instead of Note, in every conversation. Owner asked (for now).
 - **New inbox, menus (A, B):** no border stays on the channel button, 3 dots or note type badge after closing their menu with the mouse; keyboard users still get the focus ring. New hook `src/lib/useMenuFocus.ts`. Owner asked.
 - **New inbox, 3-dot menu (A, B):** the header's 3 dots open a menu with Mark as follow up (yellow star in the chat list, can be removed again) and Block contract (red, no action yet). New `inbox/MoreMenu.tsx`. Owner's Figma.
 - **New inbox, scrollbars (A, B):** hidden in the chat list, conversation, right panel and input; scrolling still works (new utility class `no-scrollbars` in `globals.css`). Owner asked.

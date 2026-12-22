@@ -2,8 +2,8 @@
 // An internal note in the conversation: light yellow bubble on the right, @mentions in blue, text cut to 2 lines + "See more",
 // edit + delete icons on hover (left of the bubble; edit turns the bubble into a text box), a Reply link or (when it has replies) a replies row: avatars · "5 replies" · "Last reply 14:31", and "Note badge · avatar · author • time" underneath.
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, NotepadText, Pencil, Reply, Tag, Trash2 } from 'lucide-react'
-import { PmAvatar } from '@/ds'
+import { ArrowUpRight, Pencil, Reply, Tag, Trash2 } from 'lucide-react'
+import { PmAvatar, PmNoteIcon } from '@/ds'
 import type { NoteReply } from '@/mock/inbox-types'
 import { cx } from '@/lib/cx'
 import { ChannelBadge } from '../inbox/ChannelBadge'
@@ -97,7 +97,7 @@ export function NoteBubble({ text, mentions = [], author, authorPhoto, time, rep
       </div>
       </div>
       <div className={cx('flex max-w-full items-center gap-1.5 text-xs', raised ? 'text-gray-200' : 'text-gray-500')}>
-        <ChannelBadge icon={NotepadText} label="Note" />
+        <ChannelBadge icon={PmNoteIcon} label="Note" />
         {authorPhoto && <span className="shrink-0"><PmAvatar name={author} src={authorPhoto} size={16} /></span>}
         {/* Long names are cut with … so the time and type badge stay on one line */}
         <span className="min-w-0 truncate">{author}</span>

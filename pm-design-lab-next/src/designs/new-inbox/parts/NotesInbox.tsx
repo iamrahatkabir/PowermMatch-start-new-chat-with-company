@@ -134,7 +134,7 @@ export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelS
     <ChannelStyleContext.Provider value={channelStyle}>
     <InboxProvider store={inbox}>
       <InboxLayout
-        defaultTab="note"
+        defaultTab="chat"
         // Emails version A: replies live in a Thread panel on the right
         emailComponent={EmailThreadRoot}
         groupReplies

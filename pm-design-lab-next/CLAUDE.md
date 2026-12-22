@@ -75,6 +75,7 @@ Controlled inputs use `value` + `onChange(value)`; named slots are props that ta
 | `PmSectionHeader` | `icon`, `title`, `subtitle`, `actions` |
 | `PmIconTile` | `icon`, `tone` brand·gray, `size` |
 | `PmIcon` | `name`, `size` (default 20) |
+| `PmNoteIcon` | The notes icon (owner's). Use it for every note, never a Lucide note icon. Same props as a Lucide icon (`size`, `className`) |
 | `PmAppHeader` / `PmSidebar` / `PmTopBar` / `PmLogo` | used inside `PmAppShell`; use them directly only for custom layouts |
 
 Mock data (`@/mock`) — each status map is `{ key: { tone, label } }`, ready for `PmStatusPill`:

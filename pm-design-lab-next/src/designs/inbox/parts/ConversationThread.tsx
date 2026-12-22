@@ -1,8 +1,8 @@
 'use client'
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { Archive, Check, ChevronDown, ChevronRight, Ellipsis, Link, Mail, MessageCircle, MessageSquareText, Paperclip, Phone, Reply, X, PhoneMissed, PhoneOutgoing, Send, StickyNote, User, Voicemail, Zap } from 'lucide-react'
+import { Archive, Check, ChevronDown, ChevronRight, Ellipsis, Link, Mail, MessageCircle, MessageSquareText, Paperclip, Phone, Reply, X, PhoneMissed, PhoneOutgoing, Send, User, Voicemail, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { PmAvatar, PmButton } from '@/ds'
+import { PmAvatar, PmButton, PmNoteIcon } from '@/ds'
 import { agents, candidateProfile } from '@/mock'
 import { cx } from '@/lib/cx'
 import { useInbox } from './useInbox'
@@ -37,7 +37,7 @@ const tabs = [
   { key: 'chat', label: 'Chat', icon: MessageCircle },
   { key: 'email', label: 'Email', icon: Mail },
   { key: 'sms', label: 'SMS', icon: MessageSquareText },
-  { key: 'note', label: 'Note', icon: StickyNote },
+  { key: 'note', label: 'Note', icon: PmNoteIcon },
 ]
 const channelIcon: Record<string, LucideIcon> = { chat: MessageCircle, email: Mail, sms: MessageSquareText, call: Phone, missed: Phone, voicemail: Voicemail }
 const me = agents.find((a) => a.id === 'ls')!

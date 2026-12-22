@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, type ReactNode } from 'react'
-import { ArrowUpNarrowWide, Building2, ChevronDown, Mail, MessageCircle, MessageSquareText, Phone, PhoneMissed, Plus, Star, StickyNote, User, UserPlus, Voicemail } from 'lucide-react'
+import { ArrowUpNarrowWide, Building2, ChevronDown, Mail, MessageCircle, MessageSquareText, Phone, PhoneMissed, Plus, Star, User, UserPlus, Voicemail } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { PmNoteIcon } from '@/ds'
 import { CONVERSATION_KIND } from '@/mock'
 import type { Conversation } from '@/mock'
 import { cx } from '@/lib/cx'
@@ -9,7 +10,7 @@ import { companyById, useInbox } from './useInbox'
 import { EntityAvatar } from '../start-chat/ui/EntityAvatar'
 
 const kindIcon: Record<string, LucideIcon> = { candidate: User, applicant: UserPlus, company: Building2 }
-const channelIcon: Record<string, LucideIcon> = { call: Phone, missed: PhoneMissed, email: Mail, chat: MessageCircle, sms: MessageSquareText, voicemail: Voicemail, note: StickyNote }
+const channelIcon: Record<string, LucideIcon> = { call: Phone, missed: PhoneMissed, email: Mail, chat: MessageCircle, sms: MessageSquareText, voicemail: Voicemail, note: PmNoteIcon }
 
 // menu = the "Start new conversation" menu (node), shown while state.menuOpen
 // rowPreview = optional: icon + text for a row (e.g. the newest message); null keeps the conversation's own channel and preview
