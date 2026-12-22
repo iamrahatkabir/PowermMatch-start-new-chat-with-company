@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- **New inbox, replies in an unassigned chat (A, B):** the email Thread panel now shows a clear message, "Assign this chat to yourself to reply", instead of a faded reply box. The shared email panel has an optional `disabledMessage` prop, so Emails is unchanged. Owner asked.
 - **New inbox, filter bar (A, B):** the chosen channels show as small white chips with an X on a gray bar (chips and Clear filter 12px), instead of the "Showing: …" text; all of them always show, lined up with the avatar above. Owner's reference screenshot.
 - **New inbox, call pop-up (A, B):** the arrow on a call or voicemail card opens a pop-up with the recording, summary and full transcript (new `inbox/CallDialog.tsx`, owner's Figma). Sample transcripts in `src/mock/new-inbox.ts`. Owner asked.
 - **New inbox, calls and voicemail (A, B):** James Adam's conversation now starts with an outbound call, an inbound call and a voicemail, each with a player and summary (new `inbox/CallCard.tsx`, owner's Figma). The old voicemail further down is moved up here. Owner asked.

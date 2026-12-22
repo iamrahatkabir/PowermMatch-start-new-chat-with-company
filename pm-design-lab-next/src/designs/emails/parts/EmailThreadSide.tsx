@@ -1,7 +1,7 @@
 'use client'
 // PROTOTYPE ONLY: connects the Thread panel (../inbox/email/thread/EmailThreadPanel.jsx) to the fake inbox.
 // Finds the open email and its replies, and sends a reply as a new email "RE: <subject>" in the conversation.
-import { useMemo } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import { agents, candidateProfile } from '@/mock'
 import { useInbox } from '../../inbox/parts/useInbox'
 import { fakeDownload } from '../../inbox/parts/fakeDownload'
@@ -12,7 +12,7 @@ import type { Attachment, ThreadItem } from '@/mock'
 
 const me = agents.find((a) => a.id === 'ls')
 
-export function EmailThreadSide({ primarySend, modEnterNewLine }: { primarySend?: boolean; modEnterNewLine?: boolean }) {
+export function EmailThreadSide({ primarySend, modEnterNewLine, disabledMessage }: { primarySend?: boolean; modEnterNewLine?: boolean; disabledMessage?: ReactNode }) {
   const { state, selected, send, update } = useInbox()
   const items = state.threads[selected.id]
   const rootMsg = items.find((m) => m.id === state.emailThreadId)
@@ -40,6 +40,7 @@ export function EmailThreadSide({ primarySend, modEnterNewLine }: { primarySend?
       root={root}
       replies={replies}
       disabled={!selected.assignedToMe}
+      disabledMessage={disabledMessage}
       primarySend={primarySend}
       modEnterNewLine={modEnterNewLine}
       onClose={() => update((s) => { s.emailThreadId = null })}

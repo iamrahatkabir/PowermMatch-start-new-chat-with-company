@@ -18,7 +18,7 @@ import { ImagePreview } from '../ImagePreview'
 import { FileChips } from '../simple/FileChips'
 import { isAvailable, isImage } from '../attachments'
 import { href, linkify, toAttachment } from '../simple/compose'
-import type { DragEvent } from 'react'
+import type { DragEvent, ReactNode } from 'react'
 import type { Attachment, ThreadItem } from '@/mock/inbox-types'
 
 /** An email as the panel shows it: a thread item with its text as `body`. */
@@ -28,6 +28,8 @@ type Props = {
   root: ThreadPanelEmail
   replies?: ThreadPanelEmail[]
   disabled?: boolean
+  /** Shown instead of the reply box while `disabled` (New inbox); default: the reply box, faded */
+  disabledMessage?: ReactNode
   /** Send turns yellow (primary) once there is text (New inbox); default: always secondary */
   primarySend?: boolean
   /** Cmd/Ctrl+Enter adds a new line (New inbox); default: it sends the reply */
@@ -41,13 +43,14 @@ const Linkified = ({ text }: { text?: string }) => linkify(text).map((p, i) => (
   ? <a key={i} href={href(p.t)} target="_blank" rel="noopener" className="underline underline-offset-2">{p.t}</a>
   : <Fragment key={i}>{p.t}</Fragment>))
 
-export function EmailThreadPanel({ root, replies = [], disabled, primarySend, modEnterNewLine, onClose, onSend, onDownload }: Props) {
+export function EmailThreadPanel({ root, replies = [], disabled, disabledMessage, primarySend, modEnterNewLine, onClose, onSend, onDownload }: Props) {
   const [body, setBody] = useState('')
   const [attachments, setAttachments] = useState<Attachment[]>([])
   const fileInput = useRef<HTMLInputElement>(null)
   const textarea = useRef<HTMLTextAreaElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const [dragging, setDragging] = useState(false)
+  const locked = disabled && !!disabledMessage
   const canSend = !disabled && body.trim()
 
   // Image preview across the whole thread
@@ -145,11 +148,11 @@ export function EmailThreadPanel({ root, replies = [], disabled, primarySend, mo
                   />
                 )}
               </div>
-              <button
+              {!locked && <button
                 type="button"
                 className="absolute -top-2 right-0 hidden items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-0.5 text-xs font-medium text-gray-700 shadow-xs hover:bg-gray-50 group-hover:flex"
                 onClick={focusReply}
-              ><Reply size={13} />Reply</button>
+              ><Reply size={13} />Reply</button>}
             </div>
           ))}
         </div>
@@ -157,7 +160,7 @@ export function EmailThreadPanel({ root, replies = [], disabled, primarySend, mo
 
       {/* Reply box */}
       <div className="shrink-0 p-4">
-        <div
+        {locked ? disabledMessage : <div
           className={cx('relative rounded-2xl border border-gray-200 bg-white', disabled && 'pointer-events-none opacity-40')}
           onDragOver={(e) => { e.preventDefault(); setDragging(true) }}
           onDragLeave={(e) => { if (e.target === e.currentTarget) setDragging(false) }}
@@ -189,7 +192,7 @@ export function EmailThreadPanel({ root, replies = [], disabled, primarySend, mo
               Drop files to attach
             </div>
           )}
-        </div>
+        </div>}
       </div>
 
       {preview && (

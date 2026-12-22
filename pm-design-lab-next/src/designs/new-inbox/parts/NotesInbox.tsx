@@ -8,6 +8,7 @@ import { agents, allChannelsThread, clientCompanies, contactDirectory, emailThre
 import type { NoteTag, ThreadItem } from '@/mock'
 import type { InboxState } from '@/designs/inbox/parts/useInbox'
 import { InboxProvider, useCreateInbox } from '@/designs/inbox/parts/useInbox'
+import { AssignFirstMessage } from '../inbox/AssignFirstMessage'
 import { ChannelStyleContext, type ChannelStyle } from '../inbox/ChannelBadge'
 import { InboxLayout } from '../inbox/InboxLayout'
 import { EmailThreadRoot } from '@/designs/inbox/email/thread/EmailThreadRoot'
@@ -26,8 +27,9 @@ import { guessNoteType } from '../notes/noteTypes'
 
 const me = agents.find((a) => a.id === 'ls')!
 let replyId = 0
-// Email Thread panel that works like the main input: Send turns primary once there is text, Cmd/Ctrl+Enter = new line
-const EmailThread = () => <EmailThreadSide primarySend modEnterNewLine />
+// Email Thread panel that works like the main input: Send turns primary once there is text, Cmd/Ctrl+Enter = new line.
+// Not assigned to you: a message instead of the reply box
+const EmailThread = () => <EmailThreadSide primarySend modEnterNewLine disabledMessage={<AssignFirstMessage />} />
 
 /** channelStyle: how the channel shows under each message (A gray badge, B only icon and text) */
 export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelStyle }) {
