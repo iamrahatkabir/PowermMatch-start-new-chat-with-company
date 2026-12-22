@@ -1,14 +1,14 @@
 'use client'
 // Channel filter for a conversation: ChannelFilter = icon button in the header with a menu (tick one or more),
 // ActiveFilterBar = thin bar under the header while a filter is on: a removable chip per channel and Clear filter.
-import { ListFilter, Mail, MessageCircle, MessageSquareText, Phone, X, type LucideIcon } from 'lucide-react'
+import { ListFilter, Mail, MessageCircle, MessageSquareText, Phone, Voicemail, X, type LucideIcon } from 'lucide-react'
 import { PmNoteIcon } from '@/ds'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cx } from '@/lib/cx'
 import { useMenuFocus } from '@/lib/useMenuFocus'
 import { FILTERS, toggleFilter, type FilterKey } from './filterLogic'
 
-const icons: Record<FilterKey, LucideIcon> = { chat: MessageCircle, email: Mail, sms: MessageSquareText, note: PmNoteIcon, call: Phone }
+const icons: Record<FilterKey, LucideIcon> = { chat: MessageCircle, email: Mail, sms: MessageSquareText, note: PmNoteIcon, call: Phone, voicemail: Voicemail }
 
 type Props = {
   /** Channels shown; empty = everything */

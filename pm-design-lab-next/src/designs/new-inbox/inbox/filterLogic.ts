@@ -1,7 +1,7 @@
 // Logic for the channel filter in a conversation (no React). An empty filter shows everything.
 import type { ThreadItem } from '@/mock'
 
-export type FilterKey = 'chat' | 'email' | 'sms' | 'note' | 'call'
+export type FilterKey = 'chat' | 'email' | 'sms' | 'note' | 'call' | 'voicemail'
 
 /** Filter options in menu order. plural is used in the empty state ("No emails or SMS in this conversation"). */
 export const FILTERS: { key: FilterKey; label: string; plural: string }[] = [
@@ -10,11 +10,13 @@ export const FILTERS: { key: FilterKey; label: string; plural: string }[] = [
   { key: 'sms', label: 'SMS', plural: 'SMS' },
   { key: 'note', label: 'Note', plural: 'notes' },
   { key: 'call', label: 'Calls', plural: 'calls' },
+  { key: 'voicemail', label: 'Voicemails', plural: 'voicemails' },
 ]
 
-/** Which filter an item belongs to. Calls also covers voicemails and missed calls; system lines belong to none. */
+/** Which filter an item belongs to. Calls also covers missed calls; system lines belong to none. */
 export function filterKeyOf(m: ThreadItem): FilterKey | null {
   if (m.type === 'system') return null
+  if (m.type === 'voicemail') return 'voicemail'
   if (m.type !== 'message') return 'call'
   return FILTERS.find((f) => f.key === m.channel)?.key ?? 'chat'
 }
