@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23
+
+- **New inbox, one version:** version A (gray channel badge) is removed; the icon and text version, before B, is now the only one and is called A. `ChannelBadge.tsx` is now `ChannelLabel.tsx`. Owner asked.
+- **New inbox, note placeholder (A, B):** now "Notes are only visible to you and your colleagues. Use @ to mention." Owner asked.
+- **New inbox, email tab (A, B):** the Subject line now also shows while the chat isn't assigned to you, as in Emails. Owner asked.
+- **New inbox, input field (A, B):** back to the Chat / Email / SMS / Note tabs instead of the channel dropdown (`inbox/ChannelPicker.tsx` removed). Everything else added since stays. Owner asked.
+
 ## 2026-12-22
 
 - **New inbox, replies in an unassigned chat (A, B):** the email Thread panel now shows a clear message, "Assign this chat to yourself to reply", instead of a faded reply box. The shared email panel has an optional `disabledMessage` prop, so Emails is unchanged. Owner asked.

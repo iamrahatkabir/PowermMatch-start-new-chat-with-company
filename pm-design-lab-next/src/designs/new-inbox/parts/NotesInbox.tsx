@@ -9,7 +9,6 @@ import type { NoteTag, ThreadItem } from '@/mock'
 import type { InboxState } from '@/designs/inbox/parts/useInbox'
 import { InboxProvider, useCreateInbox } from '@/designs/inbox/parts/useInbox'
 import { AssignFirstMessage } from '../inbox/AssignFirstMessage'
-import { ChannelStyleContext, type ChannelStyle } from '../inbox/ChannelBadge'
 import { InboxLayout } from '../inbox/InboxLayout'
 import { EmailThreadRoot } from '@/designs/inbox/email/thread/EmailThreadRoot'
 import { EmailThreadSide } from '@/designs/emails/parts/EmailThreadSide'
@@ -31,8 +30,7 @@ let replyId = 0
 // Not assigned to you: a message instead of the reply box
 const EmailThread = () => <EmailThreadSide primarySend modEnterNewLine disabledMessage={<AssignFirstMessage />} />
 
-/** channelStyle: how the channel shows under each message (A gray badge, B only icon and text) */
-export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelStyle }) {
+export function NotesInbox() {
   const inbox = useCreateInbox({
     selectedId: 'cv-james',
     menuOpen: false,
@@ -133,7 +131,6 @@ export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelS
   )
 
   return (
-    <ChannelStyleContext.Provider value={channelStyle}>
     <InboxProvider store={inbox}>
       <InboxLayout
         defaultTab="chat"
@@ -226,7 +223,7 @@ export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelS
           </div>
           </>
         )}
-        renderLockedComposer={({ assignToMe }) => <AssignToJoin onAssign={assignToMe} />}
+        renderLockedComposer={({ assignToMe, isEmail }) => <AssignToJoin onAssign={assignToMe} withSubject={isEmail} />}
         renderSidePanel={() => {
           const note = findNote()
           if (!note) return null
@@ -256,7 +253,6 @@ export function NotesInbox({ channelStyle = 'badge' }: { channelStyle?: ChannelS
         }}
       />
     </InboxProvider>
-    </ChannelStyleContext.Provider>
   )
 }
 

@@ -4,13 +4,13 @@
 import { Zap, type LucideIcon } from 'lucide-react'
 import { PmAvatar } from '@/ds'
 import { cx } from '@/lib/cx'
-import { ChannelBadge } from './ChannelBadge'
+import { ChannelLabel } from './ChannelLabel'
 import { href, linkify } from '@/designs/inbox/email/simple/compose'
 
 type Props = {
   text?: string
   dir?: 'in' | 'out'
-  /** Channel icon (chat or SMS), same as in the channel dropdown */
+  /** Channel icon (chat or SMS), same as in the input tabs */
   icon: LucideIcon
   channelLabel: string
   time?: string
@@ -34,7 +34,7 @@ export function MessageBubble({ text = '', dir = 'in', icon, channelLabel, time,
           : p.t))}
       </div>
       <div className="flex max-w-full items-center gap-1.5 text-xs text-gray-500">
-        <ChannelBadge icon={icon} label={channelLabel} />
+        <ChannelLabel icon={icon} label={channelLabel} />
         {bySystem ? <Zap size={13} className="shrink-0" /> : author && authorPhoto ? <PmAvatar name={author} src={authorPhoto} size={16} className="shrink-0" /> : null}
         {author && <><span className="min-w-0 truncate">{author}</span><span>•</span></>}
         <span className="shrink-0">{time}</span>

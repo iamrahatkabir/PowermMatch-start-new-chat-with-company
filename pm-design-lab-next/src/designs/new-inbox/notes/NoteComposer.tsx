@@ -134,7 +134,7 @@ export function NoteComposer({ value, onChange, onSave, colleagues, entities = [
         value={value}
         rows={isReply ? 4 : 3}
         disabled={disabled}
-        placeholder={placeholder ?? (isReply ? 'Reply…' : 'Use @ to mention your colleagues on note')}
+        placeholder={placeholder ?? (isReply ? 'Reply…' : 'Notes are only visible to you and your colleagues. Use @ to mention.')}
         className="block w-full resize-none bg-transparent px-4 py-3 text-sm text-gray-900 outline-none placeholder:text-gray-500 disabled:opacity-40"
         onChange={(e) => { onChange(e.target.value); setCursor(e.target.selectionStart); setActive(0); setClosed(false) }}
         onSelect={(e) => setCursor(e.currentTarget.selectionStart)}

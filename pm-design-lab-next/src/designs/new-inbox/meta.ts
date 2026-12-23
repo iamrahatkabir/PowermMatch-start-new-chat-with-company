@@ -6,8 +6,7 @@ const meta: DesignMeta = {
   created: '21.12.2026',
   question: '',
   variants: {
-    A: 'Channel badge',
-    B: 'Channel icon and text',
+    A: 'All channels in one inbox',
   },
 }
 

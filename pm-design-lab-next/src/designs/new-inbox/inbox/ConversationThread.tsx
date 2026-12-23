@@ -6,11 +6,10 @@ import { PmAvatar, PmButton, PmNoteIcon } from '@/ds'
 import { agents, candidateProfile } from '@/mock'
 import { cx } from '@/lib/cx'
 import { newLineShortcut } from '@/lib/newLineShortcut'
-import { ChannelBadge } from './ChannelBadge'
+import { ChannelLabel } from './ChannelLabel'
 import { ActiveFilterBar, ChannelFilter, ClearFilterButton } from './ChannelFilter'
 import { emptyText, filterKeyOf, matchesFilter, type FilterKey } from './filterLogic'
 import { CallCard } from './CallCard'
-import { ChannelPicker } from './ChannelPicker'
 import { MessageBubble } from './MessageBubble'
 import { MoreMenu } from './MoreMenu'
 import { useInbox } from '@/designs/inbox/parts/useInbox'
@@ -32,7 +31,7 @@ export type ConversationThreadProps = {
   /** Replaces the Note tab composer. Notes can be saved without being assigned. */
   renderNoteComposer?: (p: { saveNote: (text: string, extra?: Partial<ThreadItem>) => void }) => ReactNode
   /** Replaces the Chat/Email/SMS composer (and the overlay) while the conversation isn't assigned to you. The Note tab stays usable. */
-  renderLockedComposer?: (p: { assignToMe: () => void }) => ReactNode
+  renderLockedComposer?: (p: { assignToMe: () => void; isEmail: boolean }) => ReactNode
   /** Lifts the whole composer card (tabs + input) above a page overlay (z-50), e.g. while editing a note */
   raiseComposer?: boolean
 }
@@ -270,7 +269,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
                   onRetry={() => retry(m)}
                 />
                 <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                  <ChannelBadge icon={ChannelIcon} label={tabs.find((t) => t.key === m.channel)?.label ?? 'Email'} />
+                  <ChannelLabel icon={ChannelIcon} label={tabs.find((t) => t.key === m.channel)?.label ?? 'Email'} />
                   {m.bySystem ? <Zap size={13} /> : m.authorPhoto ? <PmAvatar name={m.author} src={m.authorPhoto} size={16} /> : null}
                   {m.author} • {m.time}
                 </div>
@@ -300,12 +299,26 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailMessa
       {/* Composer */}
       <div className="shrink-0 px-6 pb-6">
         <div className={cx('relative rounded-2xl border border-gray-200 bg-white', raiseComposer && 'z-50')}>
-          {/* Channel dropdown instead of tabs; same surface as the input (yellow for a note). Can't be switched while lifted (editing) */}
-          <div className={cx('flex rounded-t-2xl px-2 pt-2', tab === 'note' && renderNoteComposer && 'bg-brand-bg')}>
-            <ChannelPicker channels={tabs} value={tab} onChange={setTab} disabled={raiseComposer} />
+          {/* While lifted (editing), tabs are visible but can't be switched */}
+          <div className={cx('flex gap-1 border-b border-gray-100 px-3', raiseComposer && 'pointer-events-none')}>
+            {tabs.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                className={cx(
+                  'flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[13px]',
+                  locked && t.key !== 'note'
+                    ? t.key === tab ? 'border-gray-400 font-medium text-gray-500' : 'border-transparent text-gray-400'
+                    : t.key === tab ? 'border-gray-900 font-medium text-gray-900' : cx('border-transparent', locked ? 'text-gray-700' : 'text-gray-500'),
+                )}
+                onClick={() => setTab(t.key)}
+              >
+                <t.icon size={15} />{t.label}
+              </button>
+            ))}
           </div>
           {locked && tab !== 'note' ? (
-            renderLockedComposer!({ assignToMe })
+            renderLockedComposer!({ assignToMe, isEmail })
           ) : tab === 'note' && renderNoteComposer ? (
             renderNoteComposer({ saveNote: (text, extra) => send(text, 'note', undefined, extra) })
           ) : isEmail && renderEmailComposer ? (

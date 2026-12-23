@@ -6,7 +6,7 @@ import { ArrowUpRight, Pencil, Reply, Tag, Trash2 } from 'lucide-react'
 import { PmAvatar, PmNoteIcon } from '@/ds'
 import type { NoteReply } from '@/mock/inbox-types'
 import { cx } from '@/lib/cx'
-import { ChannelBadge } from '../inbox/ChannelBadge'
+import { ChannelLabel } from '../inbox/ChannelLabel'
 import { EditBox } from './EditBox'
 import { ClampedText } from './ClampedText'
 
@@ -97,7 +97,7 @@ export function NoteBubble({ text, mentions = [], author, authorPhoto, time, rep
       </div>
       </div>
       <div className={cx('flex max-w-full items-center gap-1.5 text-xs', raised ? 'text-gray-200' : 'text-gray-500')}>
-        <ChannelBadge icon={PmNoteIcon} label="Note" />
+        <ChannelLabel icon={PmNoteIcon} label="Note" />
         {authorPhoto && <span className="shrink-0"><PmAvatar name={author} src={authorPhoto} size={16} /></span>}
         {/* Long names are cut with … so the time and type badge stay on one line */}
         <span className="min-w-0 truncate">{author}</span>
