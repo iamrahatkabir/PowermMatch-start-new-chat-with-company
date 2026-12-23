@@ -29,7 +29,7 @@ export function DesignPage({ slug }: { slug: string }) {
   const [slot, setSlot] = useState<HTMLSpanElement | null>(null)
   const keys = design?.keys ?? []
   const v = params.get('v') ?? ''
-  const current = keys.includes(v) ? v : keys[0]
+  const current = keys.includes(v) ? v : design?.defaultVersion ?? keys[0]
 
   const go = useCallback((k: string) => {
     const q = new URLSearchParams(params.toString())

@@ -29,7 +29,7 @@ export function HomePage() {
               <div className="grid gap-3 sm:grid-cols-2">
                 {items.map((d) => (
                   // Just the name; the versions are in the toolbar once the design is open (starts on the first one)
-                  <Link key={d.slug} href={`/d/${d.slug}?v=${d.keys[0] ?? 'A'}`} className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:bg-gray-50">
+                  <Link key={d.slug} href={`/d/${d.slug}?v=${d.defaultVersion ?? d.keys[0] ?? 'A'}`} className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:bg-gray-50">
                     <span className="min-w-0 truncate text-base font-semibold text-gray-900">{d.title}</span>
                     {d.created && <span className="shrink-0 whitespace-nowrap text-xs text-gray-500">Created {d.created}</span>}
                     <span className="flex-1" />

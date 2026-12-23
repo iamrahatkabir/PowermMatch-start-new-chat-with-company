@@ -8,8 +8,8 @@ const meta: DesignMeta = {
     A: 'Reward page',
     B: 'Reward pop-up',
   },
-  // A is kept but not shown (owner chose B); remove this line to bring it back
-  hidden: ['A'],
+  // A is final (owner's choice). B is kept but not shown; remove this line to bring it back
+  hidden: ['B'],
 }
 
 export default meta

@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- **Profile Completion Final:** A (reward page) is the final version and the only one shown. B (reward pop-up) is kept but hidden. Owner asked.
+- **Profile Completion Final:** version A is shown in the toolbar again; B stays the default (new `defaultVersion` setting in `meta.ts`). Owner asked.
 - **Profile Completion Final:** B (reward pop-up) is now the default and only version shown. A is kept but hidden (new `hidden` setting in `meta.ts`). Owner asked.
 - **Profile Completion** renamed **Profile Completion Final**, dated 23.12.2026 and moved to the top of the gallery (link unchanged). Owner asked.
 - **New inbox, one version:** version A (gray channel badge) is removed; the icon and text version, before B, is now the only one and is called A. `ChannelBadge.tsx` is now `ChannelLabel.tsx`. Owner asked.
