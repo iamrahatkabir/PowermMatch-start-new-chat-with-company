@@ -2,6 +2,10 @@
 
 ## 2026-12-23
 
+- **Inbox V2, blue of our messages:** a bit lighter (`bubbleColor` in `inbox/MessageRow.tsx`; chat, SMS, email, calls). Owner asked.
+- **Inbox V2, emails, notes and calls:** same look as the new chats (photo outside, icon and time inside, ours blue); the note type badge moved inside the note. New `inbox/MessageRow.tsx` and `inbox/EmailCard.tsx` (own copy); `ChannelLabel.tsx` removed. Automatic messages show the PowerMatch symbol. Owner asked.
+- **Inbox V2, chat and SMS look:** photo outside the bubble, channel icon and time inside it, stronger blue with "Sent" for outgoing, messages in a row from the same sender grouped (new `inbox/chatGroups.ts`). Emails, notes and calls only moved in to line up. Owner's reference screenshot.
+- **New design Inbox V2** (`src/designs/inbox-v2/`, PowerMatch Platform): a copy of New inbox with its own notes storage, for improving the inbox. New inbox is unchanged. Owner asked.
 - **Profile Completion Final:** A (reward page) is the final version and the only one shown. B (reward pop-up) is kept but hidden. Owner asked.
 - **Profile Completion Final:** version A is shown in the toolbar again; B stays the default (new `defaultVersion` setting in `meta.ts`). Owner asked.
 - **Profile Completion Final:** B (reward pop-up) is now the default and only version shown. A is kept but hidden (new `hidden` setting in `meta.ts`). Owner asked.
