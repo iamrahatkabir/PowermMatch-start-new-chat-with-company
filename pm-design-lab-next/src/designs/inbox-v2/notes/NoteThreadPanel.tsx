@@ -33,9 +33,11 @@ type Props = {
   className?: string
   /** Tagged companies / candidates on the note: name → open their profile */
   noteLinks?: Record<string, () => void>
+  /** Shown instead of the Reply box; replies can then only be read (blocked chat) */
+  disabledMessage?: ReactNode
 }
 
-export function NoteThreadPanel({ note, replies, colleagues, onClose, onSendReply, focusKey, currentUser, onEditReply, onDeleteReply, noteMeta, noteCorner, className, noteLinks }: Props) {
+export function NoteThreadPanel({ note, replies, colleagues, onClose, onSendReply, focusKey, currentUser, onEditReply, onDeleteReply, noteMeta, noteCorner, className, noteLinks, disabledMessage }: Props) {
   const [draft, setDraft] = useState('')
   const [quote, setQuote] = useState<NoteReplyQuote | null>(null)
   // Editing a reply happens in the Reply box: its text moves there, the reply is lifted above a dark overlay
@@ -117,7 +119,7 @@ export function NoteThreadPanel({ note, replies, colleagues, onClose, onSendRepl
                   <MentionText text={r.text} mentions={r.mentions} />
                 </p>
               </div>
-              {!editingId && (
+              {!editingId && !disabledMessage && (
                 <div className="absolute -top-2 right-0 hidden items-center rounded-lg border border-gray-200 bg-white p-0.5 shadow-sm group-hover:flex">
                   {mine && onEditReply && (
                     <button type="button" className="flex size-6 items-center justify-center rounded-md text-gray-500 hover:bg-gray-50 hover:text-gray-700" title="Edit reply" onClick={() => startEdit(r)}><Pencil size={13} /></button>
@@ -138,7 +140,7 @@ export function NoteThreadPanel({ note, replies, colleagues, onClose, onSendRepl
 
       {/* Edit mode: overlay over everything except the reply being edited and the Reply box (click it to cancel) */}
       {editingId && <div className="fixed inset-0 z-40 bg-gray-900/70" onClick={cancelEdit} />}
-      <div className={cx('shrink-0 p-4', quote && 'border-t border-gray-200')}>
+      {disabledMessage ? <div className="shrink-0 p-4">{disabledMessage}</div> : <div className={cx('shrink-0 p-4', quote && 'border-t border-gray-200')}>
         {quote && (
           <div className="relative mb-3">
             <Quote quote={quote} label={`Replying to ${quote.author}`} className="bg-info-25 pr-7" />
@@ -161,7 +163,7 @@ export function NoteThreadPanel({ note, replies, colleagues, onClose, onSendRepl
           }}
         />
         </div>
-      </div>
+      </div>}
     </aside>
   )
 }

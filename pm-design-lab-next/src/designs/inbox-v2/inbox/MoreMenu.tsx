@@ -1,5 +1,6 @@
 'use client'
-// 3-dot menu in the conversation header (Figma 13050:53639): Mark as follow up · Block contract.
+// 3-dot menu in the conversation header (Figma 13050:53639): Mark as follow up · Block chat
+// ("Block contract" in the Figma). A blocked chat shows Unblock chat instead.
 import { Ban, Ellipsis, Star } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cx } from '@/lib/cx'
@@ -9,13 +10,13 @@ type Props = {
   /** Marked as follow up: filled yellow star, and the item removes the mark */
   followUp?: boolean
   onFollowUpChange: (followUp: boolean) => void
-  /** Not in the Figma yet what happens after this; without it the menu only closes */
-  onBlock?: () => void
+  blocked?: boolean
+  onBlockedChange: (blocked: boolean) => void
 }
 
 const item = 'mx-1.5 my-px gap-2 rounded-md px-2.5 py-[9px] text-sm leading-5'
 
-export function MoreMenu({ followUp, onFollowUpChange, onBlock }: Props) {
+export function MoreMenu({ followUp, onFollowUpChange, blocked, onBlockedChange }: Props) {
   const menuFocus = useMenuFocus()
   return (
     <DropdownMenu>
@@ -32,9 +33,15 @@ export function MoreMenu({ followUp, onFollowUpChange, onBlock }: Props) {
           {followUp ? 'Remove follow up' : 'Mark as follow up'}
         </DropdownMenuItem>
         <DropdownMenuSeparator className="m-0 bg-gray-200" />
-        <DropdownMenuItem variant="destructive" className={cx(item, 'data-[variant=destructive]:focus:bg-error-50')} onSelect={() => onBlock?.()}>
-          <Ban size={16} />Block contract
-        </DropdownMenuItem>
+        {blocked ? (
+          <DropdownMenuItem className={cx(item, 'text-gray-900 focus:bg-gray-50')} onSelect={() => onBlockedChange(false)}>
+            <Ban size={16} />Unblock chat
+          </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem variant="destructive" className={cx(item, 'data-[variant=destructive]:focus:bg-error-50')} onSelect={() => onBlockedChange(true)}>
+            <Ban size={16} />Block chat
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   )

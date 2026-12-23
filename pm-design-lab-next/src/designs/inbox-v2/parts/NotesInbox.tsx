@@ -1,14 +1,15 @@
 'use client'
 // Prototype for Inbox V2: plugs the notes UI (notes/, AI sets the note type after posting) and Emails version A into the
 // prototype inbox, with this design's own input field (inbox/).
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { agents, allChannelsThread, clientCompanies, contactDirectory, emailThreadSamples, noteColleagues, taggableEntities } from '@/mock'
 import type { NoteTag, ThreadItem } from '@/mock'
 import type { InboxState } from '@/designs/inbox/parts/useInbox'
-import { InboxProvider, useCreateInbox } from '@/designs/inbox/parts/useInbox'
+import { InboxProvider, useCreateInbox, useInbox } from '@/designs/inbox/parts/useInbox'
 import { AssignFirstMessage } from '../inbox/AssignFirstMessage'
+import { BlockedReply } from '../inbox/BlockedComposer'
 import { InboxLayout } from '../inbox/InboxLayout'
 import { EmailThreadSide } from '@/designs/emails/parts/EmailThreadSide'
 import { StartChatSections } from '@/designs/inbox/start-chat/StartChatSections'
@@ -27,7 +28,11 @@ const me = agents.find((a) => a.id === 'ls')!
 let replyId = 0
 // Email Thread panel that works like the main input: Send turns primary once there is text, Cmd/Ctrl+Enter = new line.
 // Not assigned to you: a message instead of the reply box
-const EmailThread = () => <EmailThreadSide primarySend modEnterNewLine disabledMessage={<AssignFirstMessage />} />
+// (blocked chats too)
+function EmailThread() {
+  const blocked = useInbox().selected.blocked
+  return <EmailThreadSide primarySend modEnterNewLine disabled={blocked} disabledMessage={blocked ? <BlockedReply /> : <AssignFirstMessage />} />
+}
 
 export function NotesInbox() {
   const inbox = useCreateInbox({
@@ -45,6 +50,8 @@ export function NotesInbox() {
       if (james) { james.assigneeId = null; james.callback = null }
     },
   })
+  // Re-render on every inbox change (e.g. opening an email thread closes the note thread below)
+  useSyncExternalStore(inbox.subscribe, inbox.getVersion, inbox.getVersion)
   // Tagged notes saved earlier (here or on a profile page) come back into their conversations
   useEffect(() => {
     inbox.update((s) => {
@@ -123,13 +130,16 @@ export function NotesInbox() {
   const findNote = (): ThreadItem | undefined =>
     threadNoteId ? inbox.state.threads[inbox.state.selectedId]?.find((m) => m.id === threadNoteId) : undefined
 
+  // Blocked chat: notes can only be read (no reply, edit, delete or type change)
+  const isBlocked = () => !!inbox.selected.blocked
+
   // Note type badge (under the note and in its Thread panel). Only the author can change it (fixes an AI mistake)
   const typeBadge = (m: ThreadItem, onYellow?: boolean) => (
     <NoteTypeTag
       onYellow={onYellow}
       type={m.noteType}
       detecting={m.noteTypeBy === 'ai' && !m.noteType}
-      onChange={m.author !== me.name ? undefined : (t) => { inbox.update(() => { m.noteType = t; m.noteTypeBy = 'agent' }); publish(m.id) }}
+      onChange={m.author !== me.name || isBlocked() ? undefined : (t) => { inbox.update(() => { m.noteType = t; m.noteTypeBy = 'agent' }); publish(m.id) }}
     />
   )
 
@@ -164,13 +174,13 @@ export function NotesInbox() {
             time={m.time}
             replies={m.noteReplies}
             unread={m.unread}
-            onReply={m.canReply === false ? undefined : () => openThread(m, true)}
+            onReply={m.canReply === false || isBlocked() ? undefined : () => openThread(m, true)}
             onOpenReplies={() => openThread(m, false)}
             // Only the note's author can edit or delete it
             raised={m.id === editId}
-            onEditClick={m.author !== me.name ? undefined : () => { openNoteTab(); setEditId(m.id); setEditText(m.text ?? ''); setComposerFocus((k) => k + 1) }}
+            onEditClick={m.author !== me.name || isBlocked() ? undefined : () => { openNoteTab(); setEditId(m.id); setEditText(m.text ?? ''); setComposerFocus((k) => k + 1) }}
             meta={typeBadge(m, true)}
-            onDelete={m.author !== me.name ? undefined : () => {
+            onDelete={m.author !== me.name || isBlocked() ? undefined : () => {
               // Deleting removes it from the origin and every tagged conversation
               inbox.update((s) => { for (const id of Object.keys(s.threads)) s.threads[id] = s.threads[id].filter((x) => x.id !== m.id) })
               sharedNotes.remove(m.id)
@@ -237,6 +247,7 @@ export function NotesInbox() {
               replies={note.noteReplies ?? []}
               colleagues={noteColleagues}
               focusKey={threadFocus}
+              disabledMessage={isBlocked() ? <BlockedReply /> : undefined}
               onClose={() => setThreadNoteId(null)}
               currentUser={me.name}
               noteMeta={typeBadge(note)}

@@ -9,6 +9,8 @@ import { newLineShortcut } from '@/lib/newLineShortcut'
 import { ActiveFilterBar, ChannelFilter, ClearFilterButton } from './ChannelFilter'
 import { emptyText, filterKeyOf, matchesFilter, type FilterKey } from './filterLogic'
 import { CallCard } from './CallCard'
+import { BlockedComposer } from './BlockedComposer'
+import { noteTime } from '../notes/mentions'
 import { EmailCard, type EmailCardProps } from './EmailCard'
 import { MessageBubble } from './MessageBubble'
 import { MessageMeta, MessageRow, bubbleColor } from './MessageRow'
@@ -133,6 +135,17 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
     setTimeout(() => update(() => { m.sending = false }), 1200)
   }
 
+  // Blocking (or unblocking) adds a divider to the conversation; the input is replaced while blocked
+  function setBlocked(blocked: boolean) {
+    setFilter([]) // a channel filter hides dividers
+    setReplyTo(null)
+    update((s) => {
+      selected.blocked = blocked
+      if (blocked) { selected.callback = null; selected.state = undefined } // no more callback alert or ringing call
+      s.threads[selected.id].push({ id: `block-${Date.now()}`, type: 'system', text: `${me.name} ${blocked ? 'blocked' : 'unblocked'} this chat • ${noteTime()}` })
+    })
+  }
+
   function submit() {
     if (!canSend) return
     send(draft.trim(), tab, isEmail ? replySubject ?? subject.trim() : undefined)
@@ -191,8 +204,8 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
         <div className="flex items-center gap-1 text-gray-600">
           <ChannelFilter value={filter} onChange={setFilter} />
           {/* Follow up = the yellow star on the conversation's row in the chat list */}
-          <MoreMenu followUp={selected.starred} onFollowUpChange={(v) => update(() => { selected.starred = v })} />
-          <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Call" onClick={() => call()}><Phone size={18} /></button>
+          <MoreMenu followUp={selected.starred} onFollowUpChange={(v) => update(() => { selected.starred = v })} blocked={selected.blocked} onBlockedChange={setBlocked} />
+          <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50 disabled:pointer-events-none disabled:text-gray-300" title="Call" disabled={selected.blocked} onClick={() => call()}><Phone size={18} /></button>
           <button type="button" className="flex size-8 items-center justify-center rounded-lg hover:bg-gray-50" title="Archive"><Archive size={18} /></button>
         </div>
       </div>
@@ -282,6 +295,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
                     onReply={() => startReply(m)}
                     onDownload={fakeDownload}
                     onRetry={() => retry(m)}
+                    canReply={!selected.blocked}
                     footer={<MessageMeta out={out} icon={Mail} label="Email" author={!out && isCompany ? m.author : undefined} sent={out} time={m.time} />}
                   />
                 </div>
@@ -311,7 +325,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
 
       {/* Composer */}
       <div className="shrink-0 px-6 pb-6">
-        <div className={cx('relative rounded-2xl border border-gray-200 bg-white', raiseComposer && 'z-50')}>
+        {selected.blocked ? <BlockedComposer /> : <div className={cx('relative rounded-2xl border border-gray-200 bg-white', raiseComposer && 'z-50')}>
           {/* While lifted (editing), tabs are visible but can't be switched */}
           <div className={cx('flex gap-1 border-b border-gray-100 px-3', raiseComposer && 'pointer-events-none')}>
             {tabs.map((t) => (
@@ -394,7 +408,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
               <p className="text-sm text-gray-700">Click the button to assign this conversation to yourself.</p>
             </div>
           )}
-        </div>
+        </div>}
       </div>
     </section>
   )

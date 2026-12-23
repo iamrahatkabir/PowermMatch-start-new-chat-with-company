@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- **Inbox V2, fix:** clicking an email's replies while a note thread is open now switches the side panel to the email (New inbox still has this bug).
+- **Inbox V2, blocked chat:** 3 dots → Block chat (was "Block contract") adds a divider and replaces the input with "This chat is blocked", without tabs or buttons; Unblock chat is in the same menu. Calls, replies and note changes are off while blocked. New `inbox/BlockedComposer.tsx`; shared `EmailThreadSide` got an optional `disabled` prop. Owner asked.
 - **Inbox V2, blue of our messages:** a bit lighter (`bubbleColor` in `inbox/MessageRow.tsx`; chat, SMS, email, calls). Owner asked.
 - **Inbox V2, emails, notes and calls:** same look as the new chats (photo outside, icon and time inside, ours blue); the note type badge moved inside the note. New `inbox/MessageRow.tsx` and `inbox/EmailCard.tsx` (own copy); `ChannelLabel.tsx` removed. Automatic messages show the PowerMatch symbol. Owner asked.
 - **Inbox V2, chat and SMS look:** photo outside the bubble, channel icon and time inside it, stronger blue with "Sent" for outgoing, messages in a row from the same sender grouped (new `inbox/chatGroups.ts`). Emails, notes and calls only moved in to line up. Owner's reference screenshot.

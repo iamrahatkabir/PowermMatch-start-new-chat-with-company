@@ -12,7 +12,8 @@ import type { Attachment, ThreadItem } from '@/mock'
 
 const me = agents.find((a) => a.id === 'ls')
 
-export function EmailThreadSide({ primarySend, modEnterNewLine, disabledMessage }: { primarySend?: boolean; modEnterNewLine?: boolean; disabledMessage?: ReactNode }) {
+// disabled = no replies even when the chat is assigned to you (blocked chats, Inbox V2)
+export function EmailThreadSide({ primarySend, modEnterNewLine, disabled, disabledMessage }: { disabled?: boolean; primarySend?: boolean; modEnterNewLine?: boolean; disabledMessage?: ReactNode }) {
   const { state, selected, send, update } = useInbox()
   const items = state.threads[selected.id]
   const rootMsg = items.find((m) => m.id === state.emailThreadId)
@@ -39,7 +40,7 @@ export function EmailThreadSide({ primarySend, modEnterNewLine, disabledMessage 
     <EmailThreadPanel
       root={root}
       replies={replies}
-      disabled={!selected.assignedToMe}
+      disabled={disabled || !selected.assignedToMe}
       disabledMessage={disabledMessage}
       primarySend={primarySend}
       modEnterNewLine={modEnterNewLine}

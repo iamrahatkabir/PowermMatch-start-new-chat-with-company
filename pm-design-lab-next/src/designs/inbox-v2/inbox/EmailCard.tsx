@@ -23,10 +23,10 @@ import type { MouseEvent, ReactNode } from 'react'
 import type { EmailInThreadProps } from '@/designs/inbox/email/types'
 import { bubbleColor } from './MessageRow'
 
-export type EmailCardProps = EmailInThreadProps & { footer?: ReactNode }
+export type EmailCardProps = EmailInThreadProps & { footer?: ReactNode; /** false = no Reply link (blocked chat); existing replies can still be read */ canReply?: boolean }
 
 // Extra props the thread passes for the full EmailMessage (quoted, failed…) are ignored
-export function EmailCard({ subject, body = '', dir = 'in', from, to, attachments = [], replies = [], onOpenThread, onDownload, footer }: EmailCardProps) {
+export function EmailCard({ subject, body = '', dir = 'in', from, to, attachments = [], replies = [], onOpenThread, onDownload, footer, canReply = true }: EmailCardProps) {
   const parts = linkify(body)
   const images = attachments.filter((a) => isImage(a) && isAvailable(a))
   const [previewIndex, setPreviewIndex] = useState<number | null>(null)
@@ -77,7 +77,7 @@ export function EmailCard({ subject, body = '', dir = 'in', from, to, attachment
       )}
 
       {/* No replies yet: Reply link (same as the notes empty state) */}
-      {!replies.length && (
+      {!replies.length && canReply && (
         <button type="button" className="mt-2 flex items-center gap-1 text-[13px] font-medium text-info-700 hover:underline" onClick={() => onOpenThread?.()}>
           <Reply size={14} />Reply
         </button>

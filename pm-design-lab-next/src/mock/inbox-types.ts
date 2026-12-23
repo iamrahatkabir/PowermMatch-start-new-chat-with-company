@@ -40,6 +40,7 @@ export type Conversation = {
   assignedToMe?: boolean
   assigneeId?: string | null // null = Unassigned
   starred?: boolean
+  blocked?: boolean // no messages, calls or notes until it is unblocked (Inbox V2)
   state?: 'waiting'
   callback?: { missedAt: string } | null
 }

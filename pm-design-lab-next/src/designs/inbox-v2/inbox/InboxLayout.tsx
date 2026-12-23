@@ -48,8 +48,8 @@ export function InboxLayout({ navCollapsed = true, emailComponent, groupReplies,
         <NotificationSettingsView />
       ) : (
         <div className="no-scrollbars flex h-full bg-white">
-          {/* Rows show the newest message; a call that is ringing right now keeps its own row */}
-          <ConversationList menu={menu} rowPreview={(c) => (c.state === 'waiting' ? null : latestMessage(state.threads[c.id]))} />
+          {/* Rows show the newest message; a call that is ringing right now keeps its own row; a blocked chat says Blocked */}
+          <ConversationList menu={menu} rowPreview={(c) => (c.blocked ? { channel: 'blocked', preview: 'Blocked' } : c.state === 'waiting' ? null : latestMessage(state.threads[c.id]))} />
           <ConversationThread {...(emailComponent ? { emailComponent } : {})} groupReplies={groupReplies} renderEmailComposer={renderEmailComposer} defaultTab={defaultTab} renderNote={renderNote} renderNoteComposer={renderNoteComposer} renderLockedComposer={renderLockedComposer} raiseComposer={raiseComposer} />
           {side ? side : ThreadPanel && state.emailThreadId ? <ThreadPanel /> : selected.kind === 'company' ? <CompanyPanel profileHref={profileHref?.('company')} /> : <CandidatePanel profileHref={profileHref?.(selected.kind)} />}
         </div>
