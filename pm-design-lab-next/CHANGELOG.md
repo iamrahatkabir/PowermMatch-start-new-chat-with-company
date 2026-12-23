@@ -2,6 +2,8 @@
 
 ## 2026-12-23
 
+- **Profile Completion Final:** B (reward pop-up) is now the default and only version shown. A is kept but hidden (new `hidden` setting in `meta.ts`). Owner asked.
+- **Profile Completion** renamed **Profile Completion Final**, dated 23.12.2026 and moved to the top of the gallery (link unchanged). Owner asked.
 - **New inbox, one version:** version A (gray channel badge) is removed; the icon and text version, before B, is now the only one and is called A. `ChannelBadge.tsx` is now `ChannelLabel.tsx`. Owner asked.
 - **New inbox, note placeholder (A, B):** now "Notes are only visible to you and your colleagues. Use @ to mention." Owner asked.
 - **New inbox, email tab (A, B):** the Subject line now also shows while the chat isn't assigned to you, as in Emails. Owner asked.

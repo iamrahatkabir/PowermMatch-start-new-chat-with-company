@@ -6,6 +6,8 @@ export type DesignMeta = {
   title: string
   question: string
   variants: Record<string, string>
+  /** Version letters kept in the code but not shown: no toolbar button, and ?v=<letter> opens the first shown version. */
+  hidden?: string[]
   /** Gallery position: lower comes first. Designs without it follow, A–Z by slug. */
   order?: number
   /** Gallery category (src/lab/categories.ts). Missing = the first category. */

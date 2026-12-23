@@ -1,6 +1,6 @@
 # Profile Web View V2
 
-> Now part of **Profile Completion** (`../README.md`), shown side by side; the version files and `parts/FullScreenPreview.tsx` mentioned below were replaced by `../A.tsx`, `../B.tsx` and `../parts/SideBySide.tsx`.
+> Now part of **Profile Completion Final** (`../README.md`), shown side by side; the version files and `parts/FullScreenPreview.tsx` mentioned below were replaced by `../A.tsx`, `../B.tsx` and `../parts/SideBySide.tsx`.
 
 Copied from Profile Completion Web View on 07.12.2026 to iterate on. It has its **own copy** of the flow (`flow/`, `parts/FullScreenPreview.tsx`), so changes here don't touch the original. Images are still shared from `public/profile-completion/`.
 

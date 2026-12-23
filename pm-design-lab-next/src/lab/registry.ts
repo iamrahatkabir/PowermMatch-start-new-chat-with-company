@@ -11,7 +11,7 @@ function dayNum(d?: string): number {
 }
 
 export const designs: Design[] = generated
-  .map(({ slug, meta, keys, variants }) => ({ slug, ...meta, keys, components: variants }))
+  .map(({ slug, meta, keys, variants }) => ({ slug, ...meta, keys: keys.filter((k) => !meta.hidden?.includes(k)), components: variants }))
   // New designs (meta.created) on top, newest first; then meta.order (lowest on top); then the rest A–Z by title
   .sort((a, b) => dayNum(b.created) - dayNum(a.created) || (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title))
 

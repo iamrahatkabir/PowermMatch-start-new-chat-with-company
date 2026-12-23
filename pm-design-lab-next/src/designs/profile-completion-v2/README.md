@@ -1,6 +1,8 @@
-# Profile Completion
+# Profile Completion Final
 
 Profile creation from the **Create profile button**, with the phone (390) and the desktop page (1440) side by side, scaled to fit the window. Made 09.12.2026 by merging Profile Mobile View V2 and Profile Web View V2 (those two designs are gone; their code lives here).
+
+**B is the version in use.** A is kept but hidden (`hidden: ['A']` in `meta.ts`; remove that line to show it again).
 
 | Version | File | What it is |
 |---|---|---|
