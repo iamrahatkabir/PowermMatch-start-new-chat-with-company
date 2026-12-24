@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- **Inbox V2, new version C, Block state:** opens on a chat that is already blocked (same design as Block chat in A and B). Owner asked.
 - **Inbox V2, conversations dropdown (A, B):** an Archive option was tried and taken out again. Owner asked.
 - **Inbox V2, conversations dropdown (A, B):** opens and filters the chat list; same eight options and look as the live product. Counts, groups, Follow up and Blocked were tried and taken out (owner: exactly as the screenshot). New `inbox/ViewMenu.tsx`, `inbox/conversationViews.ts`, own copy of `ConversationList.tsx`.
 - **Inbox V2, new version B:** all messages (chat, SMS, email, notes, calls) on the left, with the sender's name before the time. A stays left and right. Owner asked.

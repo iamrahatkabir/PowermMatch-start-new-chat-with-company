@@ -35,8 +35,14 @@ function EmailThread() {
   return <EmailThreadSide primarySend modEnterNewLine disabled={blocked} disabledMessage={blocked ? <BlockedReply /> : <AssignFirstMessage />} />
 }
 
-/** align: 'sides' = version A, 'left' = version B (every message on the left, with the sender's name) */
-export function NotesInbox({ align = 'sides' }: { align?: MessageAlign }) {
+type Props = {
+  /** 'sides' = version A, 'left' = version B (every message on the left, with the sender's name) */
+  align?: MessageAlign
+  /** Version C: the open chat (James Adam) is already blocked */
+  startBlocked?: boolean
+}
+
+export function NotesInbox({ align = 'sides', startBlocked }: Props) {
   const inbox = useCreateInbox({
     selectedId: 'cv-james',
     menuOpen: false,
@@ -50,6 +56,10 @@ export function NotesInbox({ align = 'sides' }: { align?: MessageAlign }) {
       s.threads['cv-james'].splice(at + 1, 0, { ...structuredClone(s.threads['cv-james'][at]), id: 'm7b', time: '22 Mar 11:35', text: 'If not, just send me a time that suits you better.' })
       const james = s.conversations.find((c) => c.id === 'cv-james')
       if (james) { james.assigneeId = null; james.callback = null }
+      if (james && startBlocked) {
+        james.blocked = true
+        s.threads['cv-james'].push({ id: 'block-start', type: 'system', text: `${me.name} blocked this chat • 24 Mar 14:05` })
+      }
       // For the chat list's dropdown: who has which chat, and some that need disposition
       for (const c of s.conversations) {
         if (c.assignedToMe) c.assigneeId = me.id

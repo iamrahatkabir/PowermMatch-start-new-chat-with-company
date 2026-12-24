@@ -8,6 +8,7 @@ const meta: DesignMeta = {
   variants: {
     A: 'Left and right',
     B: 'All on the left',
+    C: 'Block state',
   },
 }
 
