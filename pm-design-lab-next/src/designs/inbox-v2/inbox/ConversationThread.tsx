@@ -68,7 +68,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
 
   // Photo next to a message, email or call: our agent, the PowerMatch mark for automatic messages, or the contact. Hover shows the name
   const avatarOf = (m: ThreadItem) => (
-    <span className="flex" title={m.bySystem ? 'Sent automatically' : m.author}>
+    <span className="flex" title={m.bySystem ? 'Sent automatically' : m.author ?? selected.name}>
       {m.bySystem ? (
         <span className="flex size-7 items-center justify-center rounded-full border border-gray-200 bg-white"><img src="/brand/logo-symbol.svg" alt="PowerMatch" className="size-4 object-contain" /></span>
       ) : m.dir === 'out' ? (
@@ -247,7 +247,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
                     {m.type === 'missed' ? <PhoneMissed size={18} className="shrink-0 text-error-500" /> : <PhoneOutgoing size={18} className="shrink-0 text-gray-600" />}
                     {m.text}
                   </div>
-                  <MessageMeta out={out} sender={m.author ?? selected.name} time={m.time} />
+                  <MessageMeta out={out} time={m.time} />
                 </div>
               </MessageRow>
             )
@@ -257,7 +257,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
             return <div key={m.id} className="flex flex-col">{renderNote(m, { openNoteTab: () => setTab('note') })}</div>
           }
 
-          // Chat and SMS. Company conversations also name the contact who wrote
+          // Chat and SMS
           if (m.type === 'message' && !m.subject) {
             return (
               <MessageBubble
@@ -267,8 +267,6 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
                 icon={channelIcon[m.channel!] ?? MessageCircle}
                 channelLabel={tabs.find((t) => t.key === m.channel)?.label ?? 'Chat'}
                 time={m.time}
-                author={m.dir !== 'out' && isCompany ? m.author : undefined}
-                sender={m.author ?? selected.name}
                 avatar={avatarOf(m)}
                 {...groupPlace(visible, i)}
               />
@@ -297,7 +295,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
                     onDownload={fakeDownload}
                     onRetry={() => retry(m)}
                     canReply={!selected.blocked}
-                    footer={<MessageMeta out={out} icon={Mail} label="Email" author={!out && isCompany ? m.author : undefined} sender={m.author ?? selected.name} sent={out} time={m.time} />}
+                    footer={<MessageMeta out={out} icon={Mail} label="Email" time={m.time} />}
                   />
                 </div>
               </MessageRow>

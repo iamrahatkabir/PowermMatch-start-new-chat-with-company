@@ -2,6 +2,7 @@
 
 ## 2026-12-24
 
+- **Inbox V2, channel names (A, B, C):** the line in each message shows the channel name again, as in New inbox (Chat, SMS, Email, Note), then the time; "Sent" and the sender names are gone. Owner asked.
 - **Inbox V2, new version C, Block state:** opens on a chat that is already blocked (same design as Block chat in A and B). Owner asked.
 - **Inbox V2, conversations dropdown (A, B):** an Archive option was tried and taken out again. Owner asked.
 - **Inbox V2, conversations dropdown (A, B):** opens and filters the chat list; same eight options and look as the live product. Counts, groups, Follow up and Blocked were tried and taken out (owner: exactly as the screenshot). New `inbox/ViewMenu.tsx`, `inbox/conversationViews.ts`, own copy of `ConversationList.tsx`.

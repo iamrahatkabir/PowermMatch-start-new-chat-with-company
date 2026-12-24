@@ -96,7 +96,7 @@ export function NoteBubble({ text, mentions = [], author, authorPhoto, time, rep
             {corner && <div className="ml-auto shrink-0">{corner}</div>}
           </div>
         )}
-        {editing === null && <MessageMeta out icon={PmNoteIcon} label="Note" sender={author} time={time}>{meta && <span className="ml-0.5 shrink-0">{meta}</span>}</MessageMeta>}
+        {editing === null && <MessageMeta out icon={PmNoteIcon} label="Note" time={time}>{meta && <span className="ml-0.5 shrink-0">{meta}</span>}</MessageMeta>}
       </div>
       </div>
       <span className="flex shrink-0" title={author}><PmAvatar name={author} src={authorPhoto} size={28} /></span>

@@ -36,7 +36,7 @@ function EmailThread() {
 }
 
 type Props = {
-  /** 'sides' = version A, 'left' = version B (every message on the left, with the sender's name) */
+  /** 'sides' = version A, 'left' = version B (every message on the left) */
   align?: MessageAlign
   /** Version C: the open chat (James Adam) is already blocked */
   startBlocked?: boolean
