@@ -100,7 +100,7 @@ export function CallCard({ kind, duration, position = '00:00', summary, time, au
         </div>
         {player}
         {summary && <p className="text-xs leading-[18px] text-gray-900 [overflow-wrap:anywhere]">{summary}</p>}
-        <MessageMeta out={out} time={time} className="mt-0" />
+        <MessageMeta out={out} sender={author} time={time} className="mt-0" />
       </div>
       <CallDialog open={open} onOpenChange={setOpen} title={label} icon={Icon} time={time} caller={author ? { name: author, photo: authorPhoto } : undefined} player={player} summary={summary} transcript={transcript} />
     </MessageRow>

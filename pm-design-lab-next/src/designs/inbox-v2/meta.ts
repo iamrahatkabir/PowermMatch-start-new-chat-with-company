@@ -6,7 +6,8 @@ const meta: DesignMeta = {
   created: '23.12.2026',
   question: '',
   variants: {
-    A: 'All channels in one inbox',
+    A: 'Left and right',
+    B: 'All on the left',
   },
 }
 

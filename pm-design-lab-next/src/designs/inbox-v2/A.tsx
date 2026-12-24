@@ -1,5 +1,5 @@
 'use client'
-// Inbox V2: the only version. The prototype is parts/NotesInbox.tsx.
+// Inbox V2, version A: our messages on the right, theirs on the left. The prototype is parts/NotesInbox.tsx.
 import { NotesInbox } from './parts/NotesInbox'
 
 export default function VariantA() {

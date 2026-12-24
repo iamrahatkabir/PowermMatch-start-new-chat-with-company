@@ -2,7 +2,7 @@
 import type { ComponentType, ReactNode } from 'react'
 import { PmAppShell } from '@/ds'
 import { useInbox } from '@/designs/inbox/parts/useInbox'
-import { ConversationList } from '@/designs/inbox/parts/ConversationList'
+import { ConversationList } from './ConversationList'
 import { ConversationThread, type ConversationThreadProps } from './ConversationThread'
 import { latestMessage } from './latestMessage'
 import { CandidatePanel } from '@/designs/inbox/parts/CandidatePanel'

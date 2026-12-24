@@ -6,7 +6,7 @@ import { ArrowUpRight, Pencil, Reply, Tag, Trash2 } from 'lucide-react'
 import { PmAvatar, PmNoteIcon } from '@/ds'
 import type { NoteReply } from '@/mock/inbox-types'
 import { cx } from '@/lib/cx'
-import { MessageMeta } from '../inbox/MessageRow'
+import { MessageMeta, useOnRight } from '../inbox/MessageRow'
 import { EditBox } from './EditBox'
 import { ClampedText } from './ClampedText'
 
@@ -45,11 +45,12 @@ type Props = {
 export function NoteBubble({ text, mentions = [], author, authorPhoto, time, replies = [], unread, onReply, onOpenReplies, onEdit, onEditClick, onDelete, meta, corner, raised, links, origin, highlight }: Props) {
   const [editing, setEditing] = useState<string | null>(null)
   const root = useRef<HTMLDivElement>(null)
+  const right = useOnRight(true) // false = everything left aligned: photo on the left, hover icons on the right
   useEffect(() => { if (raised || highlight) root.current?.scrollIntoView({ block: raised ? 'nearest' : 'center', behavior: 'smooth' }) }, [raised, highlight])
   return (
-    <div ref={root} className={cx('group flex max-w-[calc(70%+38px)] flex-col items-end gap-1.5 self-end', editing !== null && 'w-full', raised && 'pointer-events-none relative z-50')}>
+    <div ref={root} className={cx('group flex max-w-[calc(70%+38px)] flex-col gap-1.5', right ? 'items-end self-end' : 'items-start self-start', editing !== null && 'w-full', raised && 'pointer-events-none relative z-50')}>
       {origin && (
-        <div className="mr-[38px] flex max-w-[calc(100%-38px)] items-center gap-1.5 text-xs text-gray-500">
+        <div className={cx('flex max-w-[calc(100%-38px)] items-center gap-1.5 text-xs text-gray-500', right ? 'mr-[38px]' : 'ml-[38px]')}>
           <Tag size={12} className="shrink-0" />
           <span className="min-w-0 truncate">Tagged from {origin.name}</span>
           <button type="button" className="flex shrink-0 items-center gap-0.5 whitespace-nowrap font-medium text-info-500 hover:text-info-700" onClick={origin.onGo}>
@@ -57,8 +58,8 @@ export function NoteBubble({ text, mentions = [], author, authorPhoto, time, rep
           </button>
         </div>
       )}
-      <div className="flex w-full items-end justify-end gap-2.5">
-      <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
+      <div className={cx('flex w-full items-end justify-end gap-2.5', !right && 'flex-row-reverse')}>
+      <div className={cx('flex min-w-0 flex-1 items-center justify-end gap-2', !right && 'flex-row-reverse')}>
         {editing === null && !raised && (onEdit || onEditClick || onDelete) && (
           <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
             {(onEdit || onEditClick) && (
@@ -95,7 +96,7 @@ export function NoteBubble({ text, mentions = [], author, authorPhoto, time, rep
             {corner && <div className="ml-auto shrink-0">{corner}</div>}
           </div>
         )}
-        {editing === null && <MessageMeta out icon={PmNoteIcon} label="Note" time={time}>{meta && <span className="ml-0.5 shrink-0">{meta}</span>}</MessageMeta>}
+        {editing === null && <MessageMeta out icon={PmNoteIcon} label="Note" sender={author} time={time}>{meta && <span className="ml-0.5 shrink-0">{meta}</span>}</MessageMeta>}
       </div>
       </div>
       <span className="flex shrink-0" title={author}><PmAvatar name={author} src={authorPhoto} size={28} /></span>

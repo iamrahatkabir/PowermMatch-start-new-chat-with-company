@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24
+
+- **Inbox V2, conversations dropdown (A, B):** new last option Archive, with two sample chats that show only there. Owner asked.
+- **Inbox V2, conversations dropdown (A, B):** opens and filters the chat list; same eight options and look as the live product. Counts, groups, Follow up and Blocked were tried and taken out (owner: exactly as the screenshot). New `inbox/ViewMenu.tsx`, `inbox/conversationViews.ts`, own copy of `ConversationList.tsx`.
+- **Inbox V2, new version B:** all messages (chat, SMS, email, notes, calls) on the left, with the sender's name before the time. A stays left and right. Owner asked.
+
 ## 2026-12-23
 
 - **Inbox V2, fix:** clicking an email's replies while a note thread is open now switches the side panel to the email (New inbox still has this bug).

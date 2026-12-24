@@ -11,6 +11,7 @@ import { InboxProvider, useCreateInbox, useInbox } from '@/designs/inbox/parts/u
 import { AssignFirstMessage } from '../inbox/AssignFirstMessage'
 import { BlockedReply } from '../inbox/BlockedComposer'
 import { InboxLayout } from '../inbox/InboxLayout'
+import { MessageAlignContext, type MessageAlign } from '../inbox/MessageRow'
 import { EmailThreadSide } from '@/designs/emails/parts/EmailThreadSide'
 import { StartChatSections } from '@/designs/inbox/start-chat/StartChatSections'
 import { NoteBubble } from '../notes/NoteBubble'
@@ -34,7 +35,8 @@ function EmailThread() {
   return <EmailThreadSide primarySend modEnterNewLine disabled={blocked} disabledMessage={blocked ? <BlockedReply /> : <AssignFirstMessage />} />
 }
 
-export function NotesInbox() {
+/** align: 'sides' = version A, 'left' = version B (every message on the left, with the sender's name) */
+export function NotesInbox({ align = 'sides' }: { align?: MessageAlign }) {
   const inbox = useCreateInbox({
     selectedId: 'cv-james',
     menuOpen: false,
@@ -48,6 +50,21 @@ export function NotesInbox() {
       s.threads['cv-james'].splice(at + 1, 0, { ...structuredClone(s.threads['cv-james'][at]), id: 'm7b', time: '22 Mar 11:35', text: 'If not, just send me a time that suits you better.' })
       const james = s.conversations.find((c) => c.id === 'cv-james')
       if (james) { james.assigneeId = null; james.callback = null }
+      // Sample chats for Archive
+      const archived = [
+        { id: 'cv-esther', kind: 'candidate', name: 'Esther Howard', channel: 'chat', preview: 'Thank you for your help', time: '3 w' },
+        { id: 'cv-robert', kind: 'applicant', name: 'Robert Fox', channel: 'sms', preview: 'I have found another job', time: '5 w' },
+      ] as const
+      for (const c of archived) {
+        s.conversations.push({ ...c, unread: 0, archived: true, assignedToMe: true, assigneeId: me.id })
+        s.threads[c.id] = [{ id: `${c.id}-1`, type: 'message', dir: 'in', channel: c.channel, author: c.name, time: '28 Nov 10:12', text: c.preview }]
+      }
+      // For the chat list's dropdown: who has which chat, and some that need disposition
+      for (const c of s.conversations) {
+        if (c.assignedToMe) c.assigneeId = me.id
+        if (['cv-jenny', 'cv-eleanor', 'cv-unknown'].includes(c.id)) c.assigneeId = null
+        if (['cv-courtney', 'cv-guy'].includes(c.id)) c.needsDisposition = true
+      }
     },
   })
   // Re-render on every inbox change (e.g. opening an email thread closes the note thread below)
@@ -144,6 +161,7 @@ export function NotesInbox() {
   )
 
   return (
+    <MessageAlignContext.Provider value={align}>
     <InboxProvider store={inbox}>
       <InboxLayout
         defaultTab="chat"
@@ -266,6 +284,7 @@ export function NotesInbox() {
         }}
       />
     </InboxProvider>
+    </MessageAlignContext.Provider>
   )
 }
 

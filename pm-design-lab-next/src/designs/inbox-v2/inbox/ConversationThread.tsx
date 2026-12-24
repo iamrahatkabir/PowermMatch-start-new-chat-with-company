@@ -247,7 +247,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
                     {m.type === 'missed' ? <PhoneMissed size={18} className="shrink-0 text-error-500" /> : <PhoneOutgoing size={18} className="shrink-0 text-gray-600" />}
                     {m.text}
                   </div>
-                  <MessageMeta out={out} time={m.time} />
+                  <MessageMeta out={out} sender={m.author ?? selected.name} time={m.time} />
                 </div>
               </MessageRow>
             )
@@ -268,6 +268,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
                 channelLabel={tabs.find((t) => t.key === m.channel)?.label ?? 'Chat'}
                 time={m.time}
                 author={m.dir !== 'out' && isCompany ? m.author : undefined}
+                sender={m.author ?? selected.name}
                 avatar={avatarOf(m)}
                 {...groupPlace(visible, i)}
               />
@@ -296,7 +297,7 @@ export function ConversationThread({ emailComponent: EmailComponent = EmailCard,
                     onDownload={fakeDownload}
                     onRetry={() => retry(m)}
                     canReply={!selected.blocked}
-                    footer={<MessageMeta out={out} icon={Mail} label="Email" author={!out && isCompany ? m.author : undefined} sent={out} time={m.time} />}
+                    footer={<MessageMeta out={out} icon={Mail} label="Email" author={!out && isCompany ? m.author : undefined} sender={m.author ?? selected.name} sent={out} time={m.time} />}
                   />
                 </div>
               </MessageRow>
