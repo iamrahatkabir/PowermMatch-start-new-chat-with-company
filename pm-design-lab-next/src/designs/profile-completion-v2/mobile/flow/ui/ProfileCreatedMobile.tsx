@@ -5,7 +5,7 @@
 import { cx } from '@/lib/cx'
 import { asset } from '../data'
 import type { StepView } from '../types'
-import { Handshake } from 'lucide-react'
+import { ExternalLink, Handshake } from 'lucide-react'
 import { Bell, Check } from './icons'
 import { BenefitsList } from './BenefitsList'
 
@@ -65,7 +65,7 @@ const COIN = asset('benefits/coin-star.png')
 
 /** Light rays behind the coin: white beams fading out from the center, turning slowly */
 const RAYS = {
-  backgroundImage: 'repeating-conic-gradient(from 0deg, rgba(255,255,255,.75) 0deg 7deg, transparent 7deg 22.5deg)',
+  backgroundImage: 'repeating-conic-gradient(from 0deg, rgba(255,255,255,.38) 0deg 7deg, transparent 7deg 22.5deg)',
   WebkitMaskImage: 'radial-gradient(circle, #000 16%, rgba(0,0,0,.45) 36%, transparent 56%)',
   maskImage: 'radial-gradient(circle, #000 16%, rgba(0,0,0,.45) 36%, transparent 56%)',
   animation: 'pmSpin 24s linear infinite',
@@ -112,7 +112,7 @@ export function ProfileCreatedMobile({ done, logo, onRedeem }: Props) {
               <span className="pointer-events-none absolute top-1/2 left-1/2 size-[420px] -translate-x-1/2 -translate-y-1/2" aria-hidden>
                 <span className="absolute inset-0 rounded-full" style={RAYS} />
               </span>
-              <span className="pointer-events-none absolute top-1/2 left-1/2 size-[170px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 blur-2xl" aria-hidden />
+              <span className="pointer-events-none absolute top-1/2 left-1/2 size-[170px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/40 blur-2xl" aria-hidden />
               <img src={COIN} alt="" className="relative size-[120px] object-contain" style={{ animation: 'pmPop .6s cubic-bezier(.3,1.6,.5,1) both' }} />
             </div>
             <span className="line-clamp-2 max-w-[320px] text-[28px] leading-[34px] font-bold tracking-[-0.01em] break-words text-balance">
@@ -160,7 +160,7 @@ export function ProfileCreatedMobile({ done, logo, onRedeem }: Props) {
       </div>
 
       <div className="flex flex-none flex-col gap-2 border-t border-gray-200 px-5 pt-4 pb-6">
-        <button onClick={onRedeem} className="flex h-[52px] cursor-pointer items-center justify-center rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">Redeem coins in the app</button>
+        <button onClick={onRedeem} className="flex h-[52px] cursor-pointer items-center justify-center gap-2 rounded-[10px] border-0 bg-brand text-base leading-5 font-semibold whitespace-nowrap text-gray-900 hover:bg-brand-dark">Redeem coins in the app<ExternalLink size={20} className="flex-none" aria-hidden /></button>
       </div>
     </div>
   )
