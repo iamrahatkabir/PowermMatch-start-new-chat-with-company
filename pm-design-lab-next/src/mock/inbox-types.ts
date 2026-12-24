@@ -41,7 +41,6 @@ export type Conversation = {
   assigneeId?: string | null // null = Unassigned
   starred?: boolean
   needsDisposition?: boolean // finished, but its outcome isn't registered yet (Inbox V2)
-  archived?: boolean // only shown under Archive (Inbox V2)
   blocked?: boolean // no messages, calls or notes until it is unblocked (Inbox V2)
   state?: 'waiting'
   callback?: { missedAt: string } | null

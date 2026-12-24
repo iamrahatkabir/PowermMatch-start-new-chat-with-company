@@ -10,7 +10,7 @@ import { cx } from '@/lib/cx'
 import { companyById, useInbox } from '@/designs/inbox/parts/useInbox'
 import { EntityAvatar } from '@/designs/inbox/start-chat/ui/EntityAvatar'
 import { ViewMenu } from './ViewMenu'
-import { inView, viewOf, type ViewKey } from './conversationViews'
+import { viewOf, type ViewKey } from './conversationViews'
 
 const me = agents.find((a) => a.id === 'ls')!
 
@@ -24,7 +24,7 @@ export function ConversationList({ menu, rowPreview }: { menu?: ReactNode; rowPr
   const [view, setView] = useState<ViewKey>('all')
   // The chat you opened from this view stays in it until you open another one, also when it no longer fits (e.g. now read)
   const [keptId, setKeptId] = useState<string | null>(null)
-  const shown = state.conversations.filter((c) => inView(view, c, me.id) || c.id === keptId)
+  const shown = state.conversations.filter((c) => viewOf(view).match(c, me.id) || c.id === keptId)
   const changeView = (v: ViewKey) => { setView(v); setKeptId(null) }
 
   // A chat opened from somewhere else (new conversation, Go to note) that isn't in this view: show all

@@ -50,15 +50,6 @@ export function NotesInbox({ align = 'sides' }: { align?: MessageAlign }) {
       s.threads['cv-james'].splice(at + 1, 0, { ...structuredClone(s.threads['cv-james'][at]), id: 'm7b', time: '22 Mar 11:35', text: 'If not, just send me a time that suits you better.' })
       const james = s.conversations.find((c) => c.id === 'cv-james')
       if (james) { james.assigneeId = null; james.callback = null }
-      // Sample chats for Archive
-      const archived = [
-        { id: 'cv-esther', kind: 'candidate', name: 'Esther Howard', channel: 'chat', preview: 'Thank you for your help', time: '3 w' },
-        { id: 'cv-robert', kind: 'applicant', name: 'Robert Fox', channel: 'sms', preview: 'I have found another job', time: '5 w' },
-      ] as const
-      for (const c of archived) {
-        s.conversations.push({ ...c, unread: 0, archived: true, assignedToMe: true, assigneeId: me.id })
-        s.threads[c.id] = [{ id: `${c.id}-1`, type: 'message', dir: 'in', channel: c.channel, author: c.name, time: '28 Nov 10:12', text: c.preview }]
-      }
       // For the chat list's dropdown: who has which chat, and some that need disposition
       for (const c of s.conversations) {
         if (c.assignedToMe) c.assigneeId = me.id
