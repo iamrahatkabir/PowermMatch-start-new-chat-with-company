@@ -1,29 +1,46 @@
 import { format, isSameYear, parseISO } from 'date-fns'
-import type { PayrollFilter, PayrollRange, PayrollRow, PayrollSort } from './types'
+import type { PayrollFilter, PayrollRange, PayrollRow, PayrollSort, ZenegyStatus } from './types'
 
-export const EMPTY_FILTER: PayrollFilter = { company: '', candidateId: '', zenegyProfile: '' }
+export const EMPTY_FILTER: PayrollFilter = { query: '', companies: [], employees: [], zenegyProfiles: [] }
 
-export const SORT_OPTIONS: { value: PayrollSort; label: string }[] = [
-  { value: 'name-asc', label: 'Name A–Z' },
-  { value: 'name-desc', label: 'Name Z–A' },
-  { value: 'total-desc', label: 'Highest Total' },
-  { value: 'total-asc', label: 'Lowest Total' },
+export const ZENEGY_OPTIONS: { value: ZenegyStatus; label: string }[] = [
+  { value: 'created', label: 'Created' },
+  { value: 'missing', label: 'Not Created' },
 ]
 
-export const isFiltered = (f: PayrollFilter) => !!(f.company || f.candidateId || f.zenegyProfile)
+// Options as in the live product (owner's screenshot)
+export const SORT_FIELDS: { value: PayrollSort['field']; label: string }[] = [
+  { value: 'employee', label: 'Employees' },
+  { value: 'workdays', label: 'Working days' },
+  { value: 'hours', label: 'Working hours' },
+  { value: 'supplement', label: 'Supplement' },
+  { value: 'total', label: 'Salary to be paid' },
+]
 
-export const filterRows = (rows: PayrollRow[], f: PayrollFilter) => rows.filter((r) =>
-  (!f.company || r.company === f.company)
-  && (!f.candidateId || r.candidate.id === f.candidateId)
-  && (!f.zenegyProfile || r.zenegyProfile === f.zenegyProfile))
+export const isFiltered = (f: PayrollFilter) => !!f.query.trim() || f.companies.length > 0 || f.employees.length > 0 || f.zenegyProfiles.length > 0
 
+export function filterRows(rows: PayrollRow[], f: PayrollFilter) {
+  const query = f.query.trim().toLowerCase()
+  return rows.filter((r) =>
+    (!query || r.candidate.name.toLowerCase().includes(query))
+    && (!f.companies.length || f.companies.includes(r.company))
+    && (!f.employees.length || f.employees.includes(r.candidate.id))
+    && (!f.zenegyProfiles.length || f.zenegyProfiles.includes(r.zenegyProfile)))
+}
+
+const compare: Record<PayrollSort['field'], (a: PayrollRow, b: PayrollRow) => number> = {
+  employee: (a, b) => a.candidate.name.localeCompare(b.candidate.name, 'da'),
+  workdays: (a, b) => a.workdays - b.workdays,
+  hours: (a, b) => a.workMinutes - b.workMinutes,
+  supplement: (a, b) => a.supplement - b.supplement,
+  total: (a, b) => a.total - b.total,
+}
+
+/** null = the order the rows came in */
 export function sortRows(rows: PayrollRow[], sort: PayrollSort | null) {
   if (!sort) return rows
-  const [key, direction] = sort.split('-')
-  const by = key === 'name'
-    ? (a: PayrollRow, b: PayrollRow) => a.candidate.name.localeCompare(b.candidate.name, 'da')
-    : (a: PayrollRow, b: PayrollRow) => a.total - b.total
-  return [...rows].sort((a, b) => (direction === 'asc' ? by(a, b) : by(b, a)))
+  const by = compare[sort.field]
+  return [...rows].sort((a, b) => (sort.direction === 'asc' ? by(a, b) : by(b, a)))
 }
 
 /** 25865 → 25.865,00 */

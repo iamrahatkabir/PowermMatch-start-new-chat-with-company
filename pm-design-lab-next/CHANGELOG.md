@@ -2,6 +2,11 @@
 
 ## 2026-12-28
 
+- **Payroll v3, sort:** no sort option is selected by default. Owner asked.
+- **Payroll v3, sort:** same options as the live product (Employees, Working days, Working hours, Supplement, Salary to be paid; Ascending / Descending). New `payroll/SortMenu.tsx`. Owner's screenshot.
+- **Payroll v3, filters:** a filter button's border is solid, and dashed only while that filter is applied. Owner asked.
+- **Payroll v3, filters:** Employee is back as its own checkbox filter, next to Company. Owner asked.
+- **Payroll v3, filters:** now like the Knowledge base filter in the owner's Figma: search field, checkbox filters (Company, Zenegy Profile), Clear filter, removable chips, Sort on the right. Applies at once; the Candidate dropdown and Search button are gone. Owner asked.
 - **Payroll v3:** the page is built from the owner's Figma (period, totals, filters with Search, sort, table with checkboxes). New mock `src/mock/payroll.ts`, images in `public/payroll-v3/`. Owner asked.
 - **New design Payroll v3** (`src/designs/payroll-v3/`, PowerMatch Platform): blank page for now, only the app header and menu. A first design (review and send) was tried and removed. Owner asked.
 

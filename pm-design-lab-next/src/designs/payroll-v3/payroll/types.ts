@@ -17,10 +17,10 @@ export type PayrollRow = {
 
 export type PayrollSummary = { candidates: number; hours: number; mileageKm: number; paymentDkk: number }
 
-/** Empty string = not filtered */
-export type PayrollFilter = { company: string; candidateId: string; zenegyProfile: '' | ZenegyStatus }
+/** Empty = not filtered. Several choices in one filter mean "any of these" */
+export type PayrollFilter = { query: string; companies: string[]; /** Candidate ids */ employees: string[]; zenegyProfiles: ZenegyStatus[] }
 
-export type PayrollSort = 'name-asc' | 'name-desc' | 'total-desc' | 'total-asc'
+export type PayrollSort = { field: 'employee' | 'workdays' | 'hours' | 'supplement' | 'total'; direction: 'asc' | 'desc' }
 
 /** ISO dates (yyyy-mm-dd), both included */
 export type PayrollRange = { from: string; to: string }
