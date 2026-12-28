@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { PmButton } from '@/ds'
-import { EMPTY_FILTER, filterRows, isFiltered, sortRows } from './logic'
+import { DEFAULT_SORT, EMPTY_FILTER, filterRows, isFiltered, sortRows } from './logic'
 import { PayrollFilters } from './PayrollFilters'
 import { PayrollTable } from './PayrollTable'
 import { PeriodPicker } from './PeriodPicker'
@@ -17,7 +17,7 @@ type Props = {
 
 export function PayrollPage({ range, onRangeChange, summary, rows }: Props) {
   const [filter, setFilter] = useState<PayrollFilter>(EMPTY_FILTER)
-  const [sort, setSort] = useState<PayrollSort | null>(null)
+  const [sort, setSort] = useState<PayrollSort>(DEFAULT_SORT)
   const [selected, setSelected] = useState<string[]>([])
 
   const shown = sortRows(filterRows(rows, filter), sort)

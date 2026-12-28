@@ -20,7 +20,9 @@ export type PayrollSummary = { candidates: number; hours: number; mileageKm: num
 /** Empty = not filtered. Several choices in one filter mean "any of these" */
 export type PayrollFilter = { query: string; companies: string[]; /** Candidate ids */ employees: string[]; zenegyProfiles: ZenegyStatus[] }
 
-export type PayrollSort = { field: 'employee' | 'workdays' | 'hours' | 'supplement' | 'total'; direction: 'asc' | 'desc' }
+export type PayrollSortField = 'employee' | 'workdays' | 'hours' | 'supplement' | 'total'
+/** field null = not sorted; the direction is kept for when a field is chosen */
+export type PayrollSort = { field: PayrollSortField | null; direction: 'asc' | 'desc' }
 
 /** ISO dates (yyyy-mm-dd), both included */
 export type PayrollRange = { from: string; to: string }

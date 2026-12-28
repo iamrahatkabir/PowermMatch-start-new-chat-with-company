@@ -1,5 +1,5 @@
 import { format, isSameYear, parseISO } from 'date-fns'
-import type { PayrollFilter, PayrollRange, PayrollRow, PayrollSort, ZenegyStatus } from './types'
+import type { PayrollFilter, PayrollRange, PayrollRow, PayrollSort, PayrollSortField, ZenegyStatus } from './types'
 
 export const EMPTY_FILTER: PayrollFilter = { query: '', companies: [], employees: [], zenegyProfiles: [] }
 
@@ -9,7 +9,7 @@ export const ZENEGY_OPTIONS: { value: ZenegyStatus; label: string }[] = [
 ]
 
 // Options as in the live product (owner's screenshot)
-export const SORT_FIELDS: { value: PayrollSort['field']; label: string }[] = [
+export const SORT_FIELDS: { value: PayrollSortField; label: string }[] = [
   { value: 'employee', label: 'Employees' },
   { value: 'workdays', label: 'Working days' },
   { value: 'hours', label: 'Working hours' },
@@ -28,7 +28,9 @@ export function filterRows(rows: PayrollRow[], f: PayrollFilter) {
     && (!f.zenegyProfiles.length || f.zenegyProfiles.includes(r.zenegyProfile)))
 }
 
-const compare: Record<PayrollSort['field'], (a: PayrollRow, b: PayrollRow) => number> = {
+export const DEFAULT_SORT: PayrollSort = { field: null, direction: 'asc' }
+
+const compare: Record<PayrollSortField, (a: PayrollRow, b: PayrollRow) => number> = {
   employee: (a, b) => a.candidate.name.localeCompare(b.candidate.name, 'da'),
   workdays: (a, b) => a.workdays - b.workdays,
   hours: (a, b) => a.workMinutes - b.workMinutes,
@@ -36,9 +38,9 @@ const compare: Record<PayrollSort['field'], (a: PayrollRow, b: PayrollRow) => nu
   total: (a, b) => a.total - b.total,
 }
 
-/** null = the order the rows came in */
-export function sortRows(rows: PayrollRow[], sort: PayrollSort | null) {
-  if (!sort) return rows
+/** No field = the order the rows came in */
+export function sortRows(rows: PayrollRow[], sort: PayrollSort) {
+  if (!sort.field) return rows
   const by = compare[sort.field]
   return [...rows].sort((a, b) => (sort.direction === 'asc' ? by(a, b) : by(b, a)))
 }

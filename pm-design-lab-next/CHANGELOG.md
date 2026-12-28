@@ -2,7 +2,7 @@
 
 ## 2026-12-28
 
-- **Payroll v3, sort:** no sort option is selected by default. Owner asked.
+- **Payroll v3, sort:** no sort option is selected by default, direction starts on Ascending. Check marks on the right instead of radio circles; tapping a checked option unchecks it. Owner asked.
 - **Payroll v3, sort:** same options as the live product (Employees, Working days, Working hours, Supplement, Salary to be paid; Ascending / Descending). New `payroll/SortMenu.tsx`. Owner's screenshot.
 - **Payroll v3, filters:** a filter button's border is solid, and dashed only while that filter is applied. Owner asked.
 - **Payroll v3, filters:** Employee is back as its own checkbox filter, next to Company. Owner asked.
