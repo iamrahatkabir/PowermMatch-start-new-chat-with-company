@@ -2,6 +2,11 @@
 
 ## 2026-12-28
 
+- **Invoice v2, icons:** the eye and three dots in the table are stroke icons instead of filled. Owner asked.
+- **Invoice v2, sort:** the Sort menu now has Company Name, Effective Date and Amount, plus Ascending / Descending (Invoice No. and Due Date are gone). Owner asked.
+- **Invoice v2, statuses:** now Sent, Paid, Delayed and Failed, in the Status filter and the table (Draft and Overdue are gone). Owner asked.
+- **Invoice v2, filters:** same filtering as Payroll v3: search field, Company and Status checkbox filters, Clear filter, removable chips, Sort on the right; applies at once, no Search button. The filter row and sort menu are now shared (`PmFilterBar`, `PmSortMenu` in `src/ds/`); Payroll v3 uses them too and looks the same. Owner asked.
+- **New design Invoice v2** (`src/designs/invoice-v2/`, PowerMatch Platform): invoice list from the owner's Figma (search, Company, Status, sort, table) with our own header and side menu. New mock `src/mock/invoices.ts`, images in `public/invoice-v2/`. Owner asked.
 - **Payroll v3, filters:** the Company menu has a search field like Employee; both search fields are white instead of gray. Owner asked.
 - **Payroll v3, sort:** no sort option is selected by default, direction starts on Ascending. Check marks on the right instead of radio circles; tapping a checked option unchecks it. Owner asked.
 - **Payroll v3, sort:** same options as the live product (Employees, Working days, Working hours, Supplement, Salary to be paid; Ascending / Descending). New `payroll/SortMenu.tsx`. Owner's screenshot.

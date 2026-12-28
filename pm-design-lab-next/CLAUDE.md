@@ -44,6 +44,7 @@ Always design for edge cases, not just the happy path: long names, long text, ma
 - New inbox (`src/designs/new-inbox/`, PowerMatch Platform): copy of Notes in inbox (21.12.2026) for redesigning the inbox input field. One version; the channel shows under messages as icon and text (`inbox/ChannelLabel.tsx`). Notes = Notes in inbox A, emails = Emails A, channel tabs in the input (a dropdown was tried and taken out). Own copies of `notes/`, `parts/NotesInbox.tsx` and the composer (`inbox/ConversationThread.tsx` + `inbox/InboxLayout.tsx`); the rest still comes from `inbox/parts`. Change the composer here, not in `inbox/parts`. See its `README.md`.
 - Inbox V2 (`src/designs/inbox-v2/`, PowerMatch Platform): copy of New inbox (23.12.2026) for improving the inbox as a whole. Versions: A messages left and right, B all on the left, C block state (opens on a blocked chat). Same structure, own copies of `inbox/`, `notes/`, `parts/`; the contact panels and store still come from `inbox/parts` (copy a file here before changing it). See its `README.md`.
 - Payroll v3 (`src/designs/payroll-v3/`, PowerMatch Platform): monthly candidate payment, from the owner's Figma. Page `payroll/PayrollPage.tsx`, logic `payroll/logic.ts`. See its `README.md`.
+- Invoice v2 (`src/designs/invoice-v2/`, PowerMatch Platform): invoice list, from the owner's Figma. Page `invoice/InvoicePage.tsx`, logic `invoice/logic.ts`. See its `README.md`.
 - Test designs (`src/designs/test-designs/`): sandbox for trying designs only. When the owner says one is final, move it to the design it belongs to (as a version or a view there), remove it from Test designs, and note the move in the changelog. Experiments here may reuse pieces from any design but nothing else may import from test-designs. Now: A–D = copy of Notes in inbox A–D (own copy of its notes UI in `test-designs/notes-inbox/`) testing tags: companies / candidates / applicants tagged on a note show it on their profile too (see its README).
 - Profile Completion and Next Steps (`src/designs/profile-completion/`): candidate profile creation, one question per screen, phone + desktop side by side (candidate-facing, so mobile matters). A = Step by step V2, ported from the owner's HTML. Logic in `flow/useProfileFlow.ts` + `flow/flow.ts`, UI in `flow/ui/`, images in `public/profile-completion/`. See its `README.md`.
 - Profile Completion Mobile View (`profile-completion-mobile/`) and Web View (`profile-completion-web/`): one screen full screen (phone / desktop), came from the Create profile button. Both are thin wrappers around `profile-completion/parts/FullScreenPreview.tsx` (adds a "Skip to end" toolbar button → review step with demo answers; Mobile View alone shows the new "Profile created" step via `MobileScreen createdScreen`: A = page `flow/ui/ProfileCreatedMobile.tsx`, B = pop-over `flow/ui/ProfileCreatedSheet.tsx`); change the flow in `profile-completion/flow/`.
@@ -71,6 +72,8 @@ Controlled inputs use `value` + `onChange(value)`; named slots are props that ta
 | `PmStatusPill` | `tone` success·warning·error·info·neutral·brand, `dot` (default true), `bordered` (outlined style used in side panels) |
 | `PmMatchChip` | `score` (always green) |
 | `PmAvatar` | `name` (initials) or `src`, `size` (px), `palette` 0–3 |
+| `PmFilterBar` | The filter row for lists (owner's Figma): search field, checkbox filters, Clear filter, chips below. `query` + `onQueryChange`, `searchPlaceholder`, `filters: [{ label, icon, options, value: string[], onChange, searchable? }]`, `onClear`, `actions` (right side). Used by Payroll v3 and Invoice v2 |
+| `PmSortMenu` | Sort button + menu: `fields: [{ value, label }]`, `value: { field \| null, direction }` + `onChange` |
 | `PmToggle` | `checked` + `onChange(boolean)`, `label` (accessible name). Yellow when on |
 | `PmCard` | `padding` (Tailwind class, default `p-5`), `className` |
 | `PmTabs` | `value` + `onChange(key)`, `tabs: [{ key, label, count? }]` |
@@ -88,6 +91,7 @@ Mock data (`@/mock`) — each status map is `{ key: { tone, label } }`, ready fo
 - Notification settings (`src/mock/notifications.ts`): `notificationSounds`, `notificationSettings`
 - Inbox (`src/mock/inbox.ts`): `clientCompanies` (with `contacts`, `jobs`, `invoices`), `contactDirectory` (candidates/applicants), `conversations` + `CONVERSATION_KIND`, `threads` (by conversation id), `agents`, `candidateProfile`, `PROFILE_STATUS`
 - Payroll (`src/mock/payroll.ts`): `payrollPeriods`, `defaultPayrollRange`
+- Invoices (`src/mock/invoices.ts`): `invoiceList`
 - Helpers: `candidateById(id)`, `jobById(id)`, `dkk(n)`
 
 UI icons: **Lucide** (`import { Phone, Mail } from 'lucide-react'`, use `size={16|18|20}`, colored via `text-gray-600`). Join classes with `cx()` from `@/lib/cx`. This matches the current product.
