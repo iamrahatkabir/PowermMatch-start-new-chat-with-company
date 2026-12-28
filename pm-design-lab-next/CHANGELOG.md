@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-28
+
+- **Payroll v3:** the page is built from the owner's Figma (period, totals, filters with Search, sort, table with checkboxes). New mock `src/mock/payroll.ts`, images in `public/payroll-v3/`. Owner asked.
+- **New design Payroll v3** (`src/designs/payroll-v3/`, PowerMatch Platform): blank page for now, only the app header and menu. A first design (review and send) was tried and removed. Owner asked.
+
 ## 2026-12-24
 
 - **Profile Completion Final (phone):** redirect icon after the text in the "Redeem coins in the app" button. Owner asked.
