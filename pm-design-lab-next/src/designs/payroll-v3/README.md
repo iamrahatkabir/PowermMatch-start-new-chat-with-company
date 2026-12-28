@@ -4,7 +4,7 @@ Internal payroll page (desktop only), built 28.12.2026 from the owner's Figma "P
 
 ## Files
 - `payroll/PayrollPage.tsx`: the page. Props: `range`, `onRangeChange(range)`, `summary` (totals of the whole period), `rows`.
-- `payroll/PayrollTable.tsx` (`rows`, `selected`, `onSelectedChange`), `payroll/PayrollFilters.tsx` (`value`, `onChange`, `companies`, `employees`, `sort`, `onSortChange`; menus get a search field when more than 7 options), `payroll/PeriodPicker.tsx` (two-month range calendar), `payroll/CandidateAvatar.tsx`.
+- `payroll/PayrollTable.tsx` (`rows`, `selected`, `onSelectedChange`), `payroll/PayrollFilters.tsx` (`value`, `onChange`, `companies`, `employees`, `sort`, `onSortChange`; the Company and Employee menus have a white search field), `payroll/PeriodPicker.tsx` (two-month range calendar), `payroll/CandidateAvatar.tsx`.
 - `payroll/types.ts`: data shapes. `payroll/logic.ts`: filter, sort, formats.
 - `parts/PayrollPreview.tsx`: prototype only. Mock: `src/mock/payroll.ts`; images and icons from Figma: `public/payroll-v3/`.
 

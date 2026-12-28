@@ -42,8 +42,8 @@ export function PayrollFilters({ value, onChange, companies, employees, sort, on
             onChange={(e) => onChange({ ...value, query: e.target.value })}
             className="h-9 w-80 min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none placeholder:text-gray-600 focus:shadow-focus [&::-webkit-search-cancel-button]:hidden"
           />
-          <CheckboxFilter label="Company" icon={<Building2 size={20} strokeWidth={1.5} className="text-gray-600" />} options={companyOptions} value={value.companies} onChange={setCompanies} />
-          <CheckboxFilter label="Employee" icon={<img src="/payroll-v3/user.svg" width={20} height={20} alt="" />} options={employees} value={value.employees} onChange={setEmployees} />
+          <CheckboxFilter searchable label="Company" icon={<Building2 size={20} strokeWidth={1.5} className="text-gray-600" />} options={companyOptions} value={value.companies} onChange={setCompanies} />
+          <CheckboxFilter searchable label="Employee" icon={<img src="/payroll-v3/user.svg" width={20} height={20} alt="" />} options={employees} value={value.employees} onChange={setEmployees} />
           <CheckboxFilter label="Zenegy Profile" icon={<IdCard size={20} strokeWidth={1.5} className="text-gray-600" />} options={ZENEGY_OPTIONS} value={value.zenegyProfiles} onChange={setProfiles} />
           {isFiltered(value) && (
             <button type="button" className={`${button} bg-gray-50 hover:bg-gray-100`} onClick={() => onChange(EMPTY_FILTER)}>
@@ -67,8 +67,8 @@ export function PayrollFilters({ value, onChange, companies, employees, sort, on
 
 type FilterProps<T extends string> = { label: string; options: Option<T>[]; value: T[]; onChange: (value: T[]) => void }
 
-/** Button (dashed border while the filter is applied) with a checkbox list that stays open while ticking. Long lists get a search field. */
-function CheckboxFilter<T extends string>({ label, icon, options, value, onChange }: FilterProps<T> & { icon: ReactNode }) {
+/** Button (dashed border while the filter is applied) with a checkbox list that stays open while ticking. */
+function CheckboxFilter<T extends string>({ label, icon, options, value, onChange, searchable }: FilterProps<T> & { icon: ReactNode; /** search field on top of the list */ searchable?: boolean }) {
   const [open, setOpen] = useState(false)
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -77,9 +77,9 @@ function CheckboxFilter<T extends string>({ label, icon, options, value, onChang
           {icon}<span className="px-0.5">{label}</span>
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-auto max-w-[320px] min-w-[186px] border border-gray-200 p-0 shadow-lg ring-0">
-        <Command className="p-0" filter={(_, search, keywords) => (keywords?.join(' ').toLowerCase().includes(search.trim().toLowerCase()) ? 1 : 0)}>
-          {options.length > 7 && <CommandInput placeholder="Search" />}
+      <PopoverContent align="start" className={`${searchable ? 'w-[320px]' : 'w-auto max-w-[320px] min-w-[186px]'} border border-gray-200 p-0 shadow-lg ring-0`}>
+        <Command className="p-0 [&_[data-slot=input-group]]:border-gray-200 [&_[data-slot=input-group]]:bg-white" filter={(_, search, keywords) => (keywords?.join(' ').toLowerCase().includes(search.trim().toLowerCase()) ? 1 : 0)}>
+          {searchable && <CommandInput placeholder="Search" />}
           <CommandList className="px-1.5 py-1">
             <CommandEmpty>No results</CommandEmpty>
             {options.map((o) => {
