@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { GripVertical } from 'lucide-react'
 import { cx } from '@/lib/cx'
+import { PmNavContext } from '@/ds'
+import { navPageUrl } from './navPages'
 import { getDesign } from './registry'
 import { ToolbarSlotContext } from './ToolbarSlot'
 
@@ -36,6 +38,12 @@ export function DesignPage({ slug }: { slug: string }) {
     q.set('v', k)
     router.replace(`/d/${slug}?${q}`, { scroll: false })
   }, [params, router, slug])
+
+  // The platform navigation bar opens the design that belongs to the clicked item
+  const openPage = useCallback((key: string) => {
+    const url = navPageUrl(key, toolbar)
+    if (url) router.push(url)
+  }, [router, toolbar])
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -97,7 +105,7 @@ export function DesignPage({ slug }: { slug: string }) {
 
   return (
     <ToolbarSlotContext.Provider value={slot}>
-      {Variant && <Variant key={current} />}
+      {Variant && <PmNavContext.Provider value={openPage}><Variant key={`${slug}-${current}`} /></PmNavContext.Provider>}
 
       {toolbar && design.toolbar !== false && (
         <div

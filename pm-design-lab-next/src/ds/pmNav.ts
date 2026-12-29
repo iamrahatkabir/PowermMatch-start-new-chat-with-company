@@ -43,7 +43,7 @@ export const PM_NAV: NavItem[] = [
   {
     key: 'jobs', label: 'Jobs', icon: 'briefcase', children: [
       { key: 'jobs-all', label: 'Jobs', icon: 'briefcase' },
-      { key: 'jobs-applicants', label: 'Applicants', icon: 'user-search' },
+      { key: 'jobs-applicants', label: 'Candidates', icon: 'user-search' },
     ],
   },
   {

@@ -39,7 +39,11 @@ const views = ['inbox-all', 'inbox-notifications']
 export function InboxLayout({ emailComponent, groupReplies, threadPanel: ThreadPanel, menu, renderEmailComposer, defaultTab, renderNote, renderNoteComposer, renderLockedComposer, renderSidePanel, raiseComposer, profileHref }: InboxLayoutProps) {
   const { state, selected, update } = useInbox()
   const side = renderSidePanel?.()
-  const onNav = (key: string) => views.includes(key) && update((s) => { s.view = key })
+  const onNav = (key: string) => {
+    if (!views.includes(key)) return false
+    update((s) => { s.view = key })
+    return true
+  }
 
   return (
     <PmAppShell active={state.view} flush onNav={onNav}>

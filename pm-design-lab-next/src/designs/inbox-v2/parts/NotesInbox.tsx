@@ -3,7 +3,7 @@
 // prototype inbox, with this design's own input field (inbox/).
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { agents, allChannelsThread, clientCompanies, contactDirectory, emailThreadSamples, noteColleagues, taggableEntities } from '@/mock'
 import type { NoteTag, ThreadItem } from '@/mock'
 import type { InboxState } from '@/designs/inbox/parts/useInbox'
@@ -43,10 +43,12 @@ type Props = {
 }
 
 export function NotesInbox({ align = 'sides', startBlocked }: Props) {
+  const startView = useSearchParams().get('view') // the navigation bar on other designs links to the settings view
   const inbox = useCreateInbox({
     selectedId: 'cv-james',
     menuOpen: false,
     init: (s) => {
+      if (startView === 'inbox-notifications') s.view = startView
       // James Adam has every channel in one conversation (chat, notes, voicemail, SMS, email); the others keep only their emails
       for (const id of Object.keys(s.threads)) s.threads[id] = s.threads[id].filter((m) => m.subject)
       s.threads['cv-dianne'].push(...structuredClone(emailThreadSamples)) // sample email replies, as in Emails version A

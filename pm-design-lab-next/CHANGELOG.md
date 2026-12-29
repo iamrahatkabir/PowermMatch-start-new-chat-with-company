@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- **All PowerMatch Platform pages are connected:** clicking an item in the navigation bar opens its page (Inbox V2, Time Registration v2, Payroll v3, Contracts v3, Invoice v2, Employees, Companies, candidate profile, Admin Settings), from every page. Mapping in `src/lab/navPages.ts`. The company profile breadcrumb goes back to Companies. Owner asked.
+- **Navigation bar:** Jobs → Applicants is now called Candidates (nav key is still `jobs-applicants`); the breadcrumb on the Applicant/Candidate profile says Candidates too, and that page now highlights Jobs → Candidates in the menu instead of Employees. Owner asked.
 - **Companies, sort:** the Sort menu now has Company Name, Industry, Added Date and Status, plus Ascending / Descending, and opens on Added Date, Descending like Employees. Owner asked.
 - **Companies, quick filters:** Active Jobs, Has Employee and Unpaid Invoice are now checkboxes instead of buttons, so they don't look like the filter menus (`quickFilters` in `PmFilterBar`). Owner asked.
 - **Companies, Industry filter:** uses the owner's building icon (`public/brand/filters/industry.svg`). Owner asked.

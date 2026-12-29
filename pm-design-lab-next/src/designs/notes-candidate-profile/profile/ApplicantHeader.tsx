@@ -1,5 +1,5 @@
 'use client'
-// Top of the internal applicant/candidate profile: breadcrumb (Jobs icon › Applicants/Candidates › name), photo,
+// Top of the internal applicant/candidate profile: breadcrumb (Jobs icon › Candidates › name), photo,
 // name, star rating, email; on the right a status dropdown and the "Match Job" button.
 // Long names wrap; the actions never shrink.
 import { BriefcaseBusiness, Check, ChevronDown, ChevronRight, Star } from 'lucide-react'
@@ -22,7 +22,7 @@ export function ApplicantHeader({ person: p, statuses, onStatusChange, onMatchJo
       <nav className="flex items-center gap-2 text-sm text-gray-600" aria-label="Breadcrumb">
         <BriefcaseBusiness size={18} className="shrink-0 text-gray-500" />
         <ChevronRight size={14} className="shrink-0 text-gray-400" />
-        <button type="button" className="rounded-md px-1.5 py-1 hover:bg-gray-50 hover:text-gray-900" onClick={onBack}>{p.kind === 'applicant' ? 'Applicants' : 'Candidates'}</button>
+        <button type="button" className="rounded-md px-1.5 py-1 hover:bg-gray-50 hover:text-gray-900" onClick={onBack}>Candidates</button>
         <ChevronRight size={14} className="shrink-0 text-gray-400" />
         <span className="min-w-0 truncate rounded-md bg-gray-50 px-2 py-1 font-medium text-gray-700">{p.name}</span>
       </nav>

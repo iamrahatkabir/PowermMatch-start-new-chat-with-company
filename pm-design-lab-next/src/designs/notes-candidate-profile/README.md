@@ -4,13 +4,13 @@ Goal: notes on the **internal** applicant/candidate profile (agents/recruiters, 
 
 | Version | File | What it is |
 |---|---|---|
-| A | `A.tsx` | App shell (Candidates active), breadcrumb (Jobs icon › Applicants › name), photo + name + star rating + email, status dropdown + "Match Job" on the right, tabs with counts (Profile Details · Todo 4 · Notes · Activity), full-width Notes tab, Thread panel on the right. AI note type, badge at the bottom right of the card. |
+| A | `A.tsx` | App shell (Candidates active), breadcrumb (Jobs icon › Candidates › name), photo + name + star rating + email, status dropdown + "Match Job" on the right, tabs with counts (Profile Details · Todo 4 · Notes · Activity), full-width Notes tab, Thread panel on the right. AI note type, badge at the bottom right of the card. |
 
 Prototype: `parts/ApplicantNotesPage.tsx` → shared `notes-profile/parts/ProfileNotesPage.tsx` (app shell, header slot, tabs, notes, sticky Thread panel; also used by Company profile notes).
 
 ## UI (copy these)
 ```
-profile/ApplicantHeader.tsx          ← breadcrumb ("Applicants" or "Candidates" from kind), photo, name, 0–5 stars (warning-500, empty gray-200), email, status dropdown (shadcn DropdownMenu), Match Job (brand button)
+profile/ApplicantHeader.tsx          ← breadcrumb (always "Candidates"), photo, name, 0–5 stars (warning-500, empty gray-200), email, status dropdown (shadcn DropdownMenu), Match Job (brand button)
 notes-profile/profile/ProfileTabs.tsx ← tabs with optional count chip (99+ max); shared with Company profile notes
 ```
 - `ApplicantHeader` props: `person: PersonProfile`, `statuses: string[]`, `onStatusChange?(s)`, `onMatchJob?()`, `onBack?()`. Long names wrap; actions never shrink.

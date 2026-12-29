@@ -1,5 +1,6 @@
 'use client'
 // Company profile notes prototype: shared ProfileNotesPage with the company header and company tabs.
+import { useOpenPage } from '@/ds'
 import { companyProfileNotes, notesCompany } from '@/mock'
 import type { NoteTypeMode } from '@/designs/notes-inbox/notes/noteTypes'
 import { ProfileNotesPage } from '@/designs/notes-profile/parts/ProfileNotesPage'
@@ -17,5 +18,6 @@ const tabs = [
 ]
 
 export function CompanyNotesPage({ noteTypes }: { noteTypes: NoteTypeMode }) {
-  return <ProfileNotesPage active="companies" header={<CompanyHeader company={notesCompany} />} tabs={tabs} notes={companyProfileNotes} noteTypes={noteTypes} self={notesCompany.name} />
+  const openPage = useOpenPage()
+  return <ProfileNotesPage active="companies" header={<CompanyHeader company={notesCompany} onBack={() => openPage('companies')} />} tabs={tabs} notes={companyProfileNotes} noteTypes={noteTypes} self={notesCompany.name} />
 }

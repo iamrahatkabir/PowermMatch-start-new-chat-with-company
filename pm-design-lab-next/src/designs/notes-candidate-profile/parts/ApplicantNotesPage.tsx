@@ -18,7 +18,7 @@ export function ApplicantNotesPage({ noteTypes }: { noteTypes: NoteTypeMode }) {
   const [status, setStatus] = useState(notesPerson.status)
   return (
     <ProfileNotesPage
-      active="candidates"
+      active="jobs-applicants"
       header={<ApplicantHeader person={{ ...notesPerson, status }} statuses={PERSON_STATUSES} onStatusChange={setStatus} />}
       tabs={tabs}
       notes={personNotes}
