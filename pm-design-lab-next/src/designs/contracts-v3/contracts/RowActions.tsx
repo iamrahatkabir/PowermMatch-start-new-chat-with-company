@@ -43,7 +43,7 @@ export function RowActions({ contract: c, onRemind, onFillDetails, onSendSigned,
       ['trash', 'Delete', onDelete],
     ] as const
     return (
-      <div ref={panel} role="group" aria-label={`Actions for contract ${c.number}`} className="absolute inset-y-0 right-0 flex items-center gap-1 pr-3 min-[1400px]:pr-4">
+      <div ref={panel} role="group" aria-label={`Actions for contract ${c.number}`} className="absolute inset-y-0 right-0 flex items-center gap-1 pr-3 @min-[1250px]:pr-4">
         {actions.map(([icon, label, action]) => (
           <Button key={icon} variant="ghost" size="icon-lg" title={label} aria-label={`${label}, contract ${c.number}`} className="hover:bg-gray-100" onClick={() => { setOpen(false); action?.(c.id) }}><Icon name={icon} /></Button>
         ))}

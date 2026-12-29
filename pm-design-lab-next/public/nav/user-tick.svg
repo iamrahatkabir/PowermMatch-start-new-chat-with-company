@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="user-tick">
+<g id="Vector">
+<use xlink:href="#stroke0_0_1327" stroke="#667085"/>
+<use xlink:href="#stroke0_0_1327" stroke="black" stroke-opacity="0.2"/>
+<use xlink:href="#stroke0_0_1327" stroke="black" stroke-opacity="0.2"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_1327" d="M2.27334 14.6667C2.27334 12.0867 4.84 10 8 10C8.64 10 9.26001 10.0867 9.84001 10.2467M10.96 12L11.62 12.66L13.04 11.3467M11.3333 4.66667C11.3333 6.50762 9.84095 8 8 8C6.15905 8 4.66667 6.50762 4.66667 4.66667C4.66667 2.82572 6.15905 1.33333 8 1.33333C9.84095 1.33333 11.3333 2.82572 11.3333 4.66667ZM14.6667 12C14.6667 12.5 14.5267 12.9733 14.28 13.3733C14.14 13.6133 13.96 13.8267 13.7533 14C13.2867 14.42 12.6733 14.6667 12 14.6667C11.0267 14.6667 10.18 14.1467 9.71999 13.3733C9.47332 12.9733 9.33333 12.5 9.33333 12C9.33333 11.16 9.72 10.4067 10.3333 9.92C10.7933 9.55334 11.3733 9.33333 12 9.33333C13.4733 9.33333 14.6667 10.5267 14.6667 12Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+</svg>

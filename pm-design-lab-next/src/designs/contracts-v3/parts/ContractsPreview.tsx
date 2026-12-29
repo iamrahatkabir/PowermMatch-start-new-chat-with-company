@@ -8,7 +8,7 @@ import { ContractsPage } from '../contracts/ContractsPage'
 export function ContractsPreview() {
   const [contracts, setContracts] = useState(contractList)
   return (
-    <PmAppShell active="contracts" navCollapsed flush>
+    <PmAppShell active="contracts" flush>
       <ContractsPage
         contracts={contracts}
         recruiters={contractRecruiters}

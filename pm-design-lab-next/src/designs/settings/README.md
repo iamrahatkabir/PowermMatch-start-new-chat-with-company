@@ -4,9 +4,8 @@ Telephony admin settings, merged in from the separate **PowerMatch Design Lab** 
 
 | File | What it is |
 |---|---|
-| `A.jsx` | Version A preview: the settings shell with the four pages; the sidebar switches pages as views. |
-| `parts/settings-shell.jsx` | App chrome from the original: 248px sidebar + top bar (bell, Las Sabir) + grey page area. Props `view`, `onNav(view)`, children. |
-| `parts/sidebar.jsx` | Sidebar with the inert main nav and the open **Admin settings** group (Numbers & hours, Queues & wrap-up, User management, Compliance & data). |
+| `A.jsx` | Version A preview: the app shell with the four pages; the navigation bar switches pages as views. |
+| App chrome | The shared `PmAppShell` from `@/ds` (navigation bar + top header); the four pages are listed under **Admin settings** in `src/ds/pmNav.ts`. |
 | `pages/*.jsx` | The four pages (were `/settings/<page>` routes): numbers-hours (Phone numbers · Business hours · Voicemail tabs), queues-wrap-up (Queues · Wrap-up outcomes tabs), user-management, compliance-data. |
 | `screens/` | Feature components (tables, popups, business hours, voicemail, wrap-up preview). |
 | `ui/` | This design's own UI kit (modal, confirm dialog, toast, button, select, multi-select, date/time pickers, audio upload, voice recorder, icon picker…). |
@@ -16,12 +15,12 @@ Telephony admin settings, merged in from the separate **PowerMatch Design Lab** 
 - Pages are views inside one design instead of Next.js routes (`next/link` / `usePathname` → `view` + `onNav`).
 - Colours use this lab's tokens: `ink` → `gray-900`, `muted` → `gray-500`, `line` → `gray-200`, `canvas` → `gray-50`, `success`/`success-soft` → `success-500`/`success-50`, `danger`/`danger-soft` → `error-500`/`error-50`, `brand` → the lab's `brand` (#F8E965 instead of #f5e04a).
 - Font is the lab's Inter (no `next/font`).
-- Assets copied to `public/`: `powermatch-logo.svg`, `avatars/placeholder.png`.
+- Assets copied to `public/`: `avatars/placeholder.png`.
 
 ## Rules carried over
 - **"Save changes" only appears when something has changed**, on every page and popup. Use `useUnsavedChanges` (`ui/use-unsaved-changes.ts`). Changing a field back hides the button; saving shows a toast and resets the baseline.
 - Keep the first Queues & wrap-up tab named **"Queues"**.
-- Inputs and selects are 40px tall (`h-10`), table rows 52px, sidebar 248px, popups 520px wide.
+- Inputs and selects are 40px tall (`h-10`), table rows 52px, popups 520px wide.
 
 ## Where things are
 **Sample data (`data/`)**: replace these with real APIs later.
@@ -97,10 +96,9 @@ Telephony admin settings, merged in from the separate **PowerMatch Design Lab** 
   - Pending invites (no "Member since") get "Cancel invitation?" / "Yes! Cancel" and the toast "Invitation to {email} has been cancelled."
   - Members get "Remove agent?" / "Do you really want to remove **Name**?" / "Yes! Remove" and the toast "{Name} has been removed."
 - **Avatars:** everyone with a photo uses one placeholder face cropped from the mock (`public/avatars/placeholder.png`); real photos go in `public/avatars/` via `users.ts`.
-- **Logo:** `public/powermatch-logo.svg` (the real one).
 
 ## Not built yet
 - Nothing persists (no backend); every Save only updates local state.
 - Voicemail, Compliance and Business hours saves only update local state, then show a toast. Invitations aren't actually emailed.
 - Tabs seen in designs but not built: Numbers & hours → Routing settings, Outbound & smart rotation; Queues → Answer-time targets.
-- Sidebar items outside Admin settings are inert.
+- Navigation items outside Admin settings are inert.

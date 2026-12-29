@@ -1,8 +1,8 @@
 'use client'
 // Version A: the Admin settings screens, merged in from the separate "PowerMatch Design Lab" app.
-// The four pages were routes there (/settings/…); here the sidebar switches between them as views.
+// The four pages were routes there (/settings/…); here the navigation bar switches between them as views.
 import { useState, type ComponentType } from 'react'
-import { SettingsShell } from './parts/settings-shell'
+import { PmAppShell } from '@/ds'
 import NumbersAndHoursPage from './pages/numbers-hours'
 import QueuesAndWrapUpPage from './pages/queues-wrap-up'
 import UserManagementPage from './pages/user-management'
@@ -19,8 +19,8 @@ export default function VariantA() {
   const [view, setView] = useState('numbers-hours')
   const Page = pages[view]
   return (
-    <SettingsShell view={view} onNav={setView}>
+    <PmAppShell active={view} flush onNav={(key) => { if (key in pages) setView(key) }}>
       <Page key={view} />
-    </SettingsShell>
+    </PmAppShell>
   )
 }

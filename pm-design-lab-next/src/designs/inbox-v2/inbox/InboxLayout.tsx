@@ -13,7 +13,6 @@ import type { EmailComposerSlotProps } from '@/designs/inbox/email/types'
 import type { EmailCardProps } from './EmailCard'
 
 export type InboxLayoutProps = {
-  navCollapsed?: boolean
   emailComponent?: ComponentType<EmailCardProps>
   groupReplies?: boolean
   threadPanel?: ComponentType
@@ -37,13 +36,13 @@ export type InboxLayoutProps = {
 // the contact panel while an email thread is open (state.emailThreadId).
 const views = ['inbox-all', 'inbox-notifications']
 
-export function InboxLayout({ navCollapsed = true, emailComponent, groupReplies, threadPanel: ThreadPanel, menu, renderEmailComposer, defaultTab, renderNote, renderNoteComposer, renderLockedComposer, renderSidePanel, raiseComposer, profileHref }: InboxLayoutProps) {
+export function InboxLayout({ emailComponent, groupReplies, threadPanel: ThreadPanel, menu, renderEmailComposer, defaultTab, renderNote, renderNoteComposer, renderLockedComposer, renderSidePanel, raiseComposer, profileHref }: InboxLayoutProps) {
   const { state, selected, update } = useInbox()
   const side = renderSidePanel?.()
   const onNav = (key: string) => views.includes(key) && update((s) => { s.view = key })
 
   return (
-    <PmAppShell active={state.view} flush navCollapsed={navCollapsed} onNav={onNav}>
+    <PmAppShell active={state.view} flush onNav={onNav}>
       {state.view === 'inbox-notifications' ? (
         <NotificationSettingsView />
       ) : (

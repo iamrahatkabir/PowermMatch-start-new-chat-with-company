@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="contract">
+<g id="Vector">
+<use xlink:href="#stroke0_0_1368" stroke="#667085"/>
+<use xlink:href="#stroke0_0_1368" stroke="black" stroke-opacity="0.2"/>
+<use xlink:href="#stroke0_0_1368" stroke="black" stroke-opacity="0.2"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_1368" d="M12.4667 10.8333C12.6667 11.5533 13.2267 12.1133 13.9467 12.3133M14 8V4.66667C14 2.66667 13 1.33333 10.6667 1.33333H5.33333C3 1.33333 2 2.66667 2 4.66667V11.3333C2 13.3333 3 14.6667 5.33333 14.6667H8M5.33333 5.33333H10.6667M5.33333 8H8M12.8067 10.4933L10.4467 12.8534C10.3533 12.9467 10.2667 13.12 10.2467 13.2467L10.12 14.1467C10.0734 14.4733 10.3 14.7 10.6267 14.6533L11.5267 14.5267C11.6533 14.5067 11.8334 14.42 11.92 14.3267L14.28 11.9667C14.6867 11.56 14.88 11.0867 14.28 10.4867C13.6867 9.89334 13.2134 10.0867 12.8067 10.4933Z" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+</svg>

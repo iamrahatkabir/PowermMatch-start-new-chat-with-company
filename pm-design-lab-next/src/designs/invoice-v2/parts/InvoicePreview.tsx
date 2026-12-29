@@ -6,7 +6,7 @@ import { InvoicePage } from '../invoice/InvoicePage'
 // Prototype only: the page with sample invoices inside the lab's header and menu
 export function InvoicePreview() {
   return (
-    <PmAppShell active="invoicing" navCollapsed flush>
+    <PmAppShell active="invoicing" flush>
       <InvoicePage invoices={invoiceList} />
     </PmAppShell>
   )

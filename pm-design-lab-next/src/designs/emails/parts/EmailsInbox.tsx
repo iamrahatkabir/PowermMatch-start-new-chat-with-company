@@ -1,5 +1,5 @@
 'use client'
-// PROTOTYPE ONLY: the inbox with Dianne Russell's email conversation open and the sidebar expanded.
+// PROTOTYPE ONLY: the inbox with Dianne Russell's email conversation open.
 // Versions pass their email composer as renderEmailComposer (A uses the built-in one).
 import { clientCompanies, contactDirectory } from '@/mock'
 import { useCreateInbox, InboxProvider } from '../../inbox/parts/useInbox'
@@ -31,7 +31,6 @@ export function EmailsInbox({ emailComponent, groupReplies, threadPanel, extraEm
   return (
     <InboxProvider store={inbox}>
       <InboxLayout
-        navCollapsed={false}
         emailComponent={emailComponent}
         groupReplies={groupReplies}
         threadPanel={threadPanel}

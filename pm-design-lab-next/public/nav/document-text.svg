@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="document-text" clip-path="url(#clip0_0_1490)">
+<g id="Vector">
+<use xlink:href="#stroke0_0_1490" stroke="#667085"/>
+<use xlink:href="#stroke0_0_1490" stroke="black" stroke-opacity="0.2"/>
+<use xlink:href="#stroke0_0_1490" stroke="black" stroke-opacity="0.2"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1490">
+<rect width="16" height="16" fill="white"/>
+</clipPath>
+<path id="stroke0_0_1490" d="M9.33333 1.33333L14.6667 6.66667V10C14.6667 13.3333 13.3333 14.6667 10 14.6667H6C2.66667 14.6667 1.33333 13.3333 1.33333 10V6C1.33333 2.66667 2.66667 1.33333 6 1.33333H9.33333ZM14.6667 6.66667H12C10 6.66667 9.33333 6 9.33333 4V1.33333M4.66667 8.66667H8.66667M4.66667 11.3333H7.33333" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+</svg>

@@ -8,7 +8,7 @@ import { TimePage } from '../time/TimePage'
 export function TimePreview() {
   const [range, setRange] = useState(defaultTimeRange)
   return (
-    <PmAppShell active="time" navCollapsed flush>
+    <PmAppShell active="time" flush>
       <TimePage range={range} onRangeChange={setRange} {...timeInRange(range)} />
     </PmAppShell>
   )

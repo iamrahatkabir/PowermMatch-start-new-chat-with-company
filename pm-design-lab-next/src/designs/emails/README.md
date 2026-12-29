@@ -10,7 +10,7 @@ Email conversations inside the inbox: an email thread and the email composer.
 | `../inbox/email/attachments.js` | Plain-JS helpers: file type, size format, image check, status labels. **Ship this.** |
 | `../inbox/parts/fakeDownload.js` | Prototype only: makes Download save a dummy file. |
 | `../inbox/parts/ConversationThread.jsx` | Prototype thread + composer. The Email tab adds a **Subject** field, uses "Write description here", and needs both subject and body before Send. Enter adds a new line in emails (Enter sends in chat/SMS). |
-| `A.jsx` … `G.jsx` | Preview wrappers: open Dianne Russell's email conversation with the sidebar expanded (via `parts/EmailsInbox.jsx`). |
+| `A.jsx` … `G.jsx` | Preview wrappers: open Dianne Russell's email conversation (via `parts/EmailsInbox.jsx`). |
 
 ## Versions
 

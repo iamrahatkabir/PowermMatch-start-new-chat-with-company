@@ -10,7 +10,7 @@ export function PayrollPreview() {
   const periods = payrollPeriods.filter((p) => p.from >= range.from && p.from <= range.to)
   const sum = (key: 'candidates' | 'hours' | 'mileageKm' | 'paymentDkk') => periods.reduce((n, p) => n + p.summary[key], 0)
   return (
-    <PmAppShell active="payroll" navCollapsed flush>
+    <PmAppShell active="payroll" flush>
       <PayrollPage
         range={range}
         onRangeChange={setRange}

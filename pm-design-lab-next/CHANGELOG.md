@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- **Navigation bar, all PowerMatch Platform pages:** new design from the owner's Figma (new icons, Inbox items All calls / Missed calls / Emails / Chats / SMS, colored counts). Collapsed by default; hover opens it over the page, the arrow next to the logo keeps it open and pushes the page, and this is remembered on every page. Admin Settings now uses the same bar (its own copy is gone). Support and Communication left the Inbox menu; Notifications stays (not in the Figma) because it opens the notification settings. Contracts v3 and Invoice v2 tables adapt their columns when the bar is open. Items in `src/ds/pmNav.ts`, icons in `public/nav/`. Owner asked.
 - **Contracts v3, Account Type:** the filter now has Account Created and No Account Yet (the company or candidate has a red ring) instead of Company / Private. Owner asked.
 - **Contracts v3, statuses:** the Status filter has Missing Details, Not Signed and Signed, in that order (Withdrawn only has its toggle); sorting by Status uses the same order. Owner asked.
 - **Contracts v3, sort:** the Sort menu now has Creation Date, Effective Date and Status, plus Ascending / Descending (Company Name and Candidate Name are gone). Owner's screenshot.

@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="chevron-up">
+<g id="Vector">
+<use xlink:href="#stroke0_0_1323" stroke="#667085"/>
+<use xlink:href="#stroke0_0_1323" stroke="black" stroke-opacity="0.2"/>
+<use xlink:href="#stroke0_0_1323" stroke="black" stroke-opacity="0.2"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_1323" d="M12 9.33333L8.70707 6.27122C8.31818 5.90959 7.68182 5.90959 7.29293 6.27122L4 9.33333" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+</svg>
