@@ -2,6 +2,11 @@
 
 ## 2026-12-29
 
+- **Invoice v2, buttons:** Export, New Invoice, Clear Filter, the Invoice No. header and the row's eye and three dots are now shadcn buttons in PowerMatch colors; the search field (`PmFilterBar`) is the shadcn input. Owner asked.
+- **Time Registration v2, Date Filter:** any start and end day can be chosen (e.g. 11 Dec - 11 Jan); it no longer picks a whole week. Periods longer than a week show totals per weekday, and the arrows move by the length of the period. Owner asked.
+- **Time Registration v2, statuses:** the Status filter now has Approved, Rejected, Not Signed and Not Submitted (Pending and No Hours are gone). Owner asked.
+- **Time Registration v2, filters:** same filter design as Payroll v3 (Company, Employee, Status, Clear filter, chips; applies at once), Date Filter stays on the right. All buttons on the page are now shadcn in PowerMatch colors; the shared `PmFilterBar` and `PmSortMenu` use the shadcn button too (same look in Payroll v3 and Invoice v2). Owner asked.
+- **Time Registration v2 (new):** weekly hours page from the owner's screenshot: totals, Company / Employee / Status filters with Apply Filter and Reset, week arrows, Date Filter, table Monday–Sunday with driving and mood. Mock `src/mock/time.ts`.
 - **Payroll v3, filters:** the Search candidates field is gone; candidates are found through the Employee filter. In `PmFilterBar` the search field is now optional (Invoice v2 keeps its own). Owner asked.
 
 ## 2026-12-28

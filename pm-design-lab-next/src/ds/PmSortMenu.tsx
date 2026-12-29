@@ -1,5 +1,6 @@
 'use client'
 import { ArrowDown, ArrowUp } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cx } from '@/lib/cx'
 import { useMenuFocus } from '@/lib/useMenuFocus'
@@ -20,10 +21,10 @@ export function PmSortMenu<F extends string>({ fields, value, onChange }: Props<
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button type="button" title="Sort" className="flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-3 text-sm font-medium text-gray-700 outline-none hover:bg-gray-50 focus-visible:shadow-focus data-[state=open]:bg-gray-50">
+        <Button type="button" variant="outline" size="lg" title="Sort" className="gap-1 px-3 text-gray-700">
           <img src="/brand/filters/ascending.svg" width={20} height={20} alt={label ? (falling ? 'Descending' : 'Ascending') : ''} className={cx(falling && '-scale-y-100')} />
           <span className="px-0.5">{label ?? 'Sort'}</span>
-        </button>
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[220px] border border-gray-200 px-1.5 py-1 shadow-lg ring-0" {...menuFocus}>
         <DropdownMenuRadioGroup aria-label="Sort by" value={value.field ?? ''} onValueChange={(field) => onChange({ ...value, field: field === value.field ? null : (field as F) })}>

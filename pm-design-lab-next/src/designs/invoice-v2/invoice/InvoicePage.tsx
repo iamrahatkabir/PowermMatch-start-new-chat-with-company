@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { PmButton } from '@/ds'
+import { Button } from '@/components/ui/button'
 import { InvoiceFilters } from './InvoiceFilters'
 import { InvoiceTable } from './InvoiceTable'
 import { companyOptions, DEFAULT_SORT, EMPTY_FILTER, filterInvoices, isFiltered, sortInvoices } from './logic'
@@ -32,8 +32,8 @@ export function InvoicePage({ invoices, onExport, onNewInvoice, onView, onMore }
           <p className="text-sm text-gray-600">All the invoices are listed here.</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          <PmButton variant="ghost" onClick={onExport}><img src="/invoice-v2/export.svg" width={20} height={20} alt="" />Export</PmButton>
-          <PmButton onClick={onNewInvoice}><img src="/invoice-v2/plus.svg" width={20} height={20} alt="" />New Invoice</PmButton>
+          <Button variant="ghost" className="h-10 gap-2 px-4 font-semibold text-gray-600 hover:bg-gray-100" onClick={onExport}><img src="/invoice-v2/export.svg" width={20} height={20} alt="" />Export</Button>
+          <Button className="h-10 gap-2 px-4 font-semibold hover:bg-brand-dark" onClick={onNewInvoice}><img src="/invoice-v2/plus.svg" width={20} height={20} alt="" />New Invoice</Button>
         </div>
       </header>
 
@@ -44,7 +44,7 @@ export function InvoicePage({ invoices, onExport, onNewInvoice, onView, onMore }
         ) : (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 px-6 py-16 text-center">
             <p className="text-sm font-medium text-gray-900">{isFiltered(filter) ? 'No invoices match your filters' : 'No invoices yet'}</p>
-            {isFiltered(filter) && <PmButton variant="secondary" size="sm" onClick={() => changeFilter(EMPTY_FILTER)}>Clear Filter</PmButton>}
+            {isFiltered(filter) && <Button variant="outline" size="lg" className="px-3 text-gray-700" onClick={() => changeFilter(EMPTY_FILTER)}>Clear Filter</Button>}
           </div>
         )}
       </div>

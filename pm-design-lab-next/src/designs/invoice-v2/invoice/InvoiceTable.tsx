@@ -1,5 +1,6 @@
 'use client'
 import { Eye } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { cx } from '@/lib/cx'
 import { CompanyAvatar } from './CompanyAvatar'
@@ -17,7 +18,7 @@ type Props = {
 }
 
 const box = 'border-gray-300 bg-white data-checked:border-gray-600 data-checked:bg-gray-600 data-checked:text-white'
-const iconButton = 'flex size-10 shrink-0 items-center justify-center rounded-lg text-gray-600 outline-none hover:bg-gray-100 focus-visible:shadow-focus'
+const iconButton = 'size-10 text-gray-600 hover:bg-gray-100 [&_svg]:size-5!'
 // Tighter columns on small desktops (1280px), Figma's widths from 1400px
 const cell = 'px-4 min-[1400px]:px-5'
 const head = 'px-4 min-[1400px]:px-5 text-left font-medium whitespace-nowrap'
@@ -44,10 +45,10 @@ export function InvoiceTable({ invoices, selected, onSelectedChange, sort, onSor
             <th className="w-[142px] pl-6 min-[1400px]:w-[150px] text-left font-medium" aria-sort={byNumber ? (rising ? 'ascending' : 'descending') : undefined}>
               <span className="flex items-center gap-3">
                 <Checkbox className={box} aria-label="Select all invoices" checked={all} onCheckedChange={(on) => onSelectedChange(on ? invoices.map((i) => i.id) : [])} />
-                <button type="button" className="flex items-center gap-1 rounded-sm whitespace-nowrap outline-none hover:text-gray-900 focus-visible:shadow-focus" onClick={() => onSortChange({ field: 'number', direction: byNumber && !rising ? 'asc' : 'desc' })}>
+                <Button variant="ghost" className="h-auto gap-1 rounded-sm p-0 text-xs text-gray-600 hover:bg-transparent" onClick={() => onSortChange({ field: 'number', direction: byNumber && !rising ? 'asc' : 'desc' })}>
                   Invoice No.
                   <img src="/invoice-v2/arrow-down.svg" width={16} height={16} alt="" className={cx(!byNumber && 'opacity-40', rising && 'rotate-180')} />
-                </button>
+                </Button>
               </span>
             </th>
             <th className={head}>Company Name</th>
@@ -84,8 +85,8 @@ export function InvoiceTable({ invoices, selected, onSelectedChange, sort, onSor
                 <td className={cx(cell, 'whitespace-nowrap')}>{formatDate(i.dueDate)}</td>
                 <td className="px-3 min-[1400px]:px-4">
                   <div className="flex items-center gap-2">
-                    <button type="button" title="View" aria-label={`View invoice ${i.number}`} className={iconButton} onClick={() => onView?.(i.id)}><Eye size={20} strokeWidth={1.5} /></button>
-                    <button type="button" title="More" aria-label={`More actions for invoice ${i.number}`} className={iconButton} onClick={() => onMore?.(i.id)}><DotsIcon /></button>
+                    <Button variant="ghost" size="icon" title="View" aria-label={`View invoice ${i.number}`} className={iconButton} onClick={() => onView?.(i.id)}><Eye size={20} strokeWidth={1.5} /></Button>
+                    <Button variant="ghost" size="icon" title="More" aria-label={`More actions for invoice ${i.number}`} className={iconButton} onClick={() => onMore?.(i.id)}><DotsIcon /></Button>
                   </div>
                 </td>
               </tr>

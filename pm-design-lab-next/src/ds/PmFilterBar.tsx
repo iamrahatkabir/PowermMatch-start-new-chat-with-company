@@ -1,8 +1,10 @@
 'use client'
 import { useState, type ReactNode } from 'react'
+import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
+import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
 /** One checkbox filter. Several choices mean "any of these", an empty list means not filtered. */
@@ -28,7 +30,8 @@ type Props = {
   actions?: ReactNode
 }
 
-const button = 'flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-gray-700 outline-none focus-visible:shadow-focus'
+// shadcn makes icons 16px unless told otherwise
+const button = 'gap-1 px-3 text-gray-700 [&_svg]:size-5!'
 
 /** Search (optional), checkbox filters and Clear filter, with the chosen filters as chips below. Everything applies at once. */
 export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filters, onClear, actions }: Props) {
@@ -38,20 +41,20 @@ export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filt
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           {onQueryChange && (
-            <input
+            <Input
               type="search"
               aria-label={searchPlaceholder}
               placeholder={searchPlaceholder}
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
-              className="h-9 w-80 min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none placeholder:text-gray-600 focus:shadow-focus [&::-webkit-search-cancel-button]:hidden"
+              className="h-9 w-80 border-gray-200 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-600 [&::-webkit-search-cancel-button]:hidden"
             />
           )}
           {filters.map((f) => <CheckboxFilter key={f.label} {...f} />)}
           {(anyChosen || !!query.trim()) && (
-            <button type="button" className={`${button} bg-gray-50 hover:bg-gray-100`} onClick={onClear}>
+            <Button type="button" variant="ghost" size="lg" className={`${button} bg-gray-50 hover:bg-gray-100`} onClick={onClear}>
               <img src="/brand/filters/x-close.svg" width={20} height={20} alt="" /><span className="px-0.5">Clear filter</span>
-            </button>
+            </Button>
           )}
         </div>
         {actions}
@@ -72,9 +75,9 @@ function CheckboxFilter({ label, icon, options, value, onChange, searchable }: P
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <button type="button" className={`${button} border ${value.length ? 'border-dashed border-gray-300' : 'border-gray-200'} bg-white hover:bg-gray-50 data-[state=open]:bg-gray-50`}>
+        <Button type="button" variant="outline" size="lg" className={`${button} ${value.length ? 'border-dashed border-gray-300' : ''}`}>
           {icon}<span className="px-0.5">{label}</span>
-        </button>
+        </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className={`${searchable ? 'w-[320px]' : 'w-auto max-w-[320px] min-w-[186px]'} border border-gray-200 p-0 shadow-lg ring-0`}>
         <Command tabIndex={searchable ? -1 : 0} className="p-0 outline-none [&_[data-slot=input-group]]:border-gray-200 [&_[data-slot=input-group]]:bg-white" filter={(_, search, keywords) => (keywords?.join(' ').toLowerCase().includes(search.trim().toLowerCase()) ? 1 : 0)}>
@@ -105,9 +108,9 @@ function Chips({ label, options, value, onChange }: PmFilter) {
     return (
       <span key={v} className="flex max-w-60 min-w-0 items-center gap-0.5 rounded-md bg-gray-50 py-0.5 pr-[3px] pl-1.5">
         <span className="truncate" title={text}>{text}</span>
-        <button type="button" aria-label={`Remove ${text}`} className="shrink-0 rounded-[3px] p-0.5 outline-none hover:bg-gray-200 focus-visible:shadow-focus" onClick={() => onChange(value.filter((x) => x !== v))}>
+        <Button type="button" variant="ghost" aria-label={`Remove ${text}`} className="size-4 rounded-[3px] p-0 hover:bg-gray-200" onClick={() => onChange(value.filter((x) => x !== v))}>
           <img src="/brand/filters/x-close-small.svg" width={12} height={12} alt="" />
-        </button>
+        </Button>
       </span>
     )
   }
@@ -118,7 +121,7 @@ function Chips({ label, options, value, onChange }: PmFilter) {
       {value.length > 2 && (
         <HoverCard openDelay={100} closeDelay={150}>
           <HoverCardTrigger asChild>
-            <button type="button" className="shrink-0 rounded-md bg-gray-50 px-1.5 py-0.5 outline-none hover:bg-gray-100 focus-visible:shadow-focus">+{value.length - 2}</button>
+            <Button type="button" variant="ghost" className="h-[22px] rounded-md bg-gray-50 px-1.5 text-xs text-gray-600 hover:bg-gray-100">+{value.length - 2}</Button>
           </HoverCardTrigger>
           <HoverCardContent align="start" className="flex w-auto max-w-[320px] flex-wrap gap-1 p-2 text-xs font-medium text-gray-600">{value.slice(2).map(chip)}</HoverCardContent>
         </HoverCard>

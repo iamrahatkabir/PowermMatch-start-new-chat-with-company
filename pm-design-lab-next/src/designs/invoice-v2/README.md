@@ -14,5 +14,6 @@ Internal invoice list (desktop only), built 28.12.2026 from the owner's Figma "I
 - **Sort** (owner): Company Name, Effective Date, Amount + Ascending / Descending. Nothing chosen by default (newest first); tapping the checked option unchecks it. Clicking the Invoice No. header sorts by number (not in the menu).
 - Not in the Figma frame, chosen here: empty states.
 - No action yet: Export, New Invoice, the eye and the three dots (only callbacks), ticked rows.
+- **Buttons are shadcn** (`@/components/ui/button`) in PowerMatch colors (owner), not `PmButton`; the search field is the shadcn input.
 - **Icons** (owner): stroke icons only, never filled ones (the Figma's eye and three dots are filled).
 - Dates (dd-mm-yyyy) and amounts (DKK 22,871.25) are written as in the Figma.
