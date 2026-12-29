@@ -72,7 +72,7 @@ Controlled inputs use `value` + `onChange(value)`; named slots are props that ta
 | `PmStatusPill` | `tone` success·warning·error·info·neutral·brand, `dot` (default true), `bordered` (outlined style used in side panels) |
 | `PmMatchChip` | `score` (always green) |
 | `PmAvatar` | `name` (initials) or `src`, `size` (px), `palette` 0–3 |
-| `PmFilterBar` | The filter row for lists (owner's Figma): search field, checkbox filters, Clear filter, chips below. `query` + `onQueryChange`, `searchPlaceholder`, `filters: [{ label, icon, options, value: string[], onChange, searchable? }]`, `onClear`, `actions` (right side). Used by Payroll v3 and Invoice v2 |
+| `PmFilterBar` | The filter row for lists (owner's Figma): search field (optional), checkbox filters, Clear filter, chips below. `query` + `onQueryChange` + `searchPlaceholder` (leave out for no search field), `filters: [{ label, icon, options, value: string[], onChange, searchable? }]`, `onClear`, `actions` (right side). Used by Payroll v3 and Invoice v2 |
 | `PmSortMenu` | Sort button + menu: `fields: [{ value, label }]`, `value: { field \| null, direction }` + `onChange` |
 | `PmToggle` | `checked` + `onChange(boolean)`, `label` (accessible name). Yellow when on |
 | `PmCard` | `padding` (Tailwind class, default `p-5`), `className` |

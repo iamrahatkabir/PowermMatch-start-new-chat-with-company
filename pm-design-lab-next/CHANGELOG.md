@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29
+
+- **Payroll v3, filters:** the Search candidates field is gone; candidates are found through the Employee filter. In `PmFilterBar` the search field is now optional (Invoice v2 keeps its own). Owner asked.
+
 ## 2026-12-28
 
 - **Invoice v2, icons:** the eye and three dots in the table are stroke icons instead of filled. Owner asked.

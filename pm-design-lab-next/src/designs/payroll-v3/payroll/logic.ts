@@ -1,7 +1,7 @@
 import { format, isSameYear, parseISO } from 'date-fns'
 import type { PayrollFilter, PayrollRange, PayrollRow, PayrollSort, PayrollSortField, ZenegyStatus } from './types'
 
-export const EMPTY_FILTER: PayrollFilter = { query: '', companies: [], employees: [], zenegyProfiles: [] }
+export const EMPTY_FILTER: PayrollFilter = { companies: [], employees: [], zenegyProfiles: [] }
 
 export const ZENEGY_OPTIONS: { value: ZenegyStatus; label: string }[] = [
   { value: 'created', label: 'Created' },
@@ -17,13 +17,11 @@ export const SORT_FIELDS: { value: PayrollSortField; label: string }[] = [
   { value: 'total', label: 'Salary to be paid' },
 ]
 
-export const isFiltered = (f: PayrollFilter) => !!f.query.trim() || f.companies.length > 0 || f.employees.length > 0 || f.zenegyProfiles.length > 0
+export const isFiltered = (f: PayrollFilter) => f.companies.length > 0 || f.employees.length > 0 || f.zenegyProfiles.length > 0
 
 export function filterRows(rows: PayrollRow[], f: PayrollFilter) {
-  const query = f.query.trim().toLowerCase()
   return rows.filter((r) =>
-    (!query || r.candidate.name.toLowerCase().includes(query))
-    && (!f.companies.length || f.companies.includes(r.company))
+    (!f.companies.length || f.companies.includes(r.company))
     && (!f.employees.length || f.employees.includes(r.candidate.id))
     && (!f.zenegyProfiles.length || f.zenegyProfiles.includes(r.zenegyProfile)))
 }

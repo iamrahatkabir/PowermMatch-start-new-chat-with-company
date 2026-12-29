@@ -18,7 +18,7 @@ export type PayrollRow = {
 export type PayrollSummary = { candidates: number; hours: number; mileageKm: number; paymentDkk: number }
 
 /** Empty = not filtered. Several choices in one filter mean "any of these" */
-export type PayrollFilter = { query: string; companies: string[]; /** Candidate ids */ employees: string[]; zenegyProfiles: ZenegyStatus[] }
+export type PayrollFilter = { companies: string[]; /** Candidate ids */ employees: string[]; zenegyProfiles: ZenegyStatus[] }
 
 export type PayrollSortField = 'employee' | 'workdays' | 'hours' | 'supplement' | 'total'
 /** field null = not sorted; the direction is kept for when a field is chosen */

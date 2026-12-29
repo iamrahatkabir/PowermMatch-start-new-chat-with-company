@@ -17,9 +17,10 @@ export type PmFilter = {
 }
 
 type Props = {
-  query: string
-  onQueryChange: (query: string) => void
-  searchPlaceholder: string
+  /** Search field; leave out all three for a bar without one */
+  query?: string
+  onQueryChange?: (query: string) => void
+  searchPlaceholder?: string
   filters: PmFilter[]
   /** Clear filter: empty the search field and all filters */
   onClear: () => void
@@ -29,21 +30,23 @@ type Props = {
 
 const button = 'flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-3 text-sm font-medium text-gray-700 outline-none focus-visible:shadow-focus'
 
-/** Search, checkbox filters and Clear filter, with the chosen filters as chips below. Everything applies at once. */
-export function PmFilterBar({ query, onQueryChange, searchPlaceholder, filters, onClear, actions }: Props) {
+/** Search (optional), checkbox filters and Clear filter, with the chosen filters as chips below. Everything applies at once. */
+export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filters, onClear, actions }: Props) {
   const anyChosen = filters.some((f) => f.value.length > 0)
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
-          <input
-            type="search"
-            aria-label={searchPlaceholder}
-            placeholder={searchPlaceholder}
-            value={query}
-            onChange={(e) => onQueryChange(e.target.value)}
-            className="h-9 w-80 min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none placeholder:text-gray-600 focus:shadow-focus [&::-webkit-search-cancel-button]:hidden"
-          />
+          {onQueryChange && (
+            <input
+              type="search"
+              aria-label={searchPlaceholder}
+              placeholder={searchPlaceholder}
+              value={query}
+              onChange={(e) => onQueryChange(e.target.value)}
+              className="h-9 w-80 min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 outline-none placeholder:text-gray-600 focus:shadow-focus [&::-webkit-search-cancel-button]:hidden"
+            />
+          )}
           {filters.map((f) => <CheckboxFilter key={f.label} {...f} />)}
           {(anyChosen || !!query.trim()) && (
             <button type="button" className={`${button} bg-gray-50 hover:bg-gray-100`} onClick={onClear}>
