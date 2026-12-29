@@ -3,10 +3,11 @@ import { useMemo, useState } from 'react'
 import { BriefcaseBusiness, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PmLoadMore } from '@/ds'
+import { canMeasure, townOptions, type Place } from '@/lib/locations'
 import { JobFilters } from './JobFilters'
 import { JobTable } from './JobTable'
-import { BATCH_SIZE, canMeasure, companyOptions, DEFAULT_SORT, EMPTY_FILTER, filterJobs, isFiltered, sortJobs, townOptions } from './logic'
-import type { JobActions, JobFilter, JobRow, JobSort, Place } from './types'
+import { BATCH_SIZE, companyOptions, DEFAULT_SORT, EMPTY_FILTER, filterJobs, isFiltered, sortJobs } from './logic'
+import type { JobActions, JobFilter, JobRow, JobSort } from './types'
 
 type Props = {
   jobs: JobRow[]
@@ -52,7 +53,7 @@ export function JobsPage({ jobs, places = NO_PLACES, onExport, onAddJob, ...acti
       </div>
 
       <div className="flex flex-col gap-4">
-        <JobFilters value={filter} onChange={changeFilter} towns={towns} companies={companies} places={places} measurable={canMeasure(filter, jobs, places)} sort={sort} onSortChange={changeSort} />
+        <JobFilters value={filter} onChange={changeFilter} towns={towns} companies={companies} places={places} measurable={canMeasure(filter.towns, jobs, places)} sort={sort} onSortChange={changeSort} />
         {found.length ? (
           <>
             <JobTable jobs={found.slice(0, loaded)} {...actions} />
@@ -61,7 +62,7 @@ export function JobsPage({ jobs, places = NO_PLACES, onExport, onAddJob, ...acti
         ) : (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 px-6 py-16 text-center">
             <p className="text-sm font-medium text-gray-900">{noMatch ? 'No jobs match your filters' : 'No jobs yet'}</p>
-            {noMatch && filter.distance === null && canMeasure(filter, jobs, places) && <p className="-mt-2 text-sm text-gray-600">Add a distance to see jobs near this location</p>}
+            {noMatch && filter.distance.amount === null && canMeasure(filter.towns, jobs, places) && <p className="-mt-2 text-sm text-gray-600">Add a distance to see jobs near this location</p>}
             {noMatch && <Button variant="outline" size="lg" className="px-3 text-gray-700" onClick={() => changeFilter(EMPTY_FILTER)}>Clear Filter</Button>}
           </div>
         )}

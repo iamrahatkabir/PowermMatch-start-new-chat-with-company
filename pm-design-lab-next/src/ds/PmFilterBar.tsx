@@ -5,6 +5,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Input } from '@/components/ui/input'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
 /** One checkbox filter. Several choices mean "any of these", an empty list means not filtered. */
@@ -19,6 +20,8 @@ export type PmFilter = {
   searchPlaceholder?: string
   /** More choices for the searched text that are not in the list, e.g. any distance or any town; shown after the list's own matches */
   searchOptions?: (text: string) => { value: string; label: string }[]
+  /** Switch above the list between two kinds of choices, e.g. Kilometers / Minutes */
+  modes?: { options: { value: string; label: string }[]; value: string; onChange: (mode: string) => void }
   /** What is still needed before the choice has an effect; shown in the list and after the chips */
   note?: string
 }
@@ -92,7 +95,7 @@ export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filt
 }
 
 /** Button (dashed border while the filter is applied) with a checkbox list that stays open while ticking. */
-function CheckboxFilter({ label, icon, options, value, onChange, searchable, searchPlaceholder = 'Search', searchOptions, note }: PmFilter) {
+function CheckboxFilter({ label, icon, options, value, onChange, searchable, searchPlaceholder = 'Search', searchOptions, modes, note }: PmFilter) {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
   // Matched here, not by Command: it misses choices that change while typing
@@ -110,6 +113,16 @@ function CheckboxFilter({ label, icon, options, value, onChange, searchable, sea
       <PopoverContent align="start" className={`${searchable ? 'w-[320px]' : 'w-auto max-w-[320px] min-w-[186px]'} border border-gray-200 p-0 shadow-lg ring-0`}>
         <Command tabIndex={searchable ? -1 : 0} className="p-0 outline-none [&_[data-slot=input-group]]:border-gray-200 [&_[data-slot=input-group]]:bg-white" shouldFilter={false}>
           {searchable && <CommandInput placeholder={searchPlaceholder} value={search} onValueChange={setSearch} />}
+          {modes && (
+            // Enter and the arrow keys are for the switch here, not for the list
+            <div className="px-1.5 pt-1.5 pb-1" onKeyDown={(e) => e.stopPropagation()}>
+              <Tabs value={modes.value} onValueChange={(mode) => { setSearch(''); modes.onChange(mode) }}>
+                <TabsList aria-label={`${label} in`} className="w-full bg-gray-100">
+                  {modes.options.map((m) => <TabsTrigger key={m.value} value={m.value} className="text-gray-600 data-active:text-gray-900">{m.label}</TabsTrigger>)}
+                </TabsList>
+              </Tabs>
+            </div>
+          )}
           {note && <p className="border-b border-gray-200 px-3 py-2 text-xs text-gray-600">{note}</p>}
           <CommandList className="px-1.5 py-1">
             <CommandEmpty>No results</CommandEmpty>

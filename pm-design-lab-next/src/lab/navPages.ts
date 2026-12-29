@@ -14,7 +14,7 @@ const NAV_PAGES: Record<string, NavPage> = {
   candidates: { slug: 'employees' },
   companies: { slug: 'companies' },
   'jobs-all': { slug: 'jobs' },
-  'jobs-applicants': { slug: 'notes-candidate-profile' }, // no candidate list yet, so the profile
+  'jobs-applicants': { slug: 'candidates' },
   settings: { slug: 'settings' },
   'numbers-hours': settings('numbers-hours'),
   'queues-wrap-up': settings('queues-wrap-up'),

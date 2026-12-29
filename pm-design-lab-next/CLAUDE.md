@@ -47,9 +47,10 @@ Always design for edge cases, not just the happy path: long names, long text, ma
 - Invoice v2 (`src/designs/invoice-v2/`, PowerMatch Platform): invoice list, from the owner's Figma. Page `invoice/InvoicePage.tsx`, logic `invoice/logic.ts`. See its `README.md`.
 - Contracts v3 (`src/designs/contracts-v3/`, PowerMatch Platform): contract list, from the owner's Figma. Page `contracts/ContractsPage.tsx`, logic `contracts/logic.ts`. See its `README.md`.
 - Time Registration v2 (`src/designs/time-registration-v2/`, PowerMatch Platform): hours per employee per weekday, from the owner's screenshot. Page `time/TimePage.tsx`, logic `time/logic.ts`. See its `README.md`.
-- Employees (`src/designs/employees/`, PowerMatch Platform): employee list (Team → Employees), from the owner's screenshot. Page `employees/EmployeesPage.tsx`, logic `employees/logic.ts`. See its `README.md`.
-- Companies (`src/designs/companies/`, PowerMatch Platform): company list (Team → Companies), from the owner's screenshot, same style as Employees. Page `companies/CompaniesPage.tsx`, logic `companies/logic.ts`. See its `README.md`.
-- Jobs (`src/designs/jobs/`, PowerMatch Platform): job list (Jobs → Jobs), from the owner's screenshot, same style as Companies. Page `jobs/JobsPage.tsx`, logic `jobs/logic.ts`. See its `README.md`.
+- Employees inside Team (`src/designs/employees/`, PowerMatch Platform): employee list (Team → Employees), from the owner's screenshot. Page `employees/EmployeesPage.tsx`, logic `employees/logic.ts`. See its `README.md`.
+- Companies inside Team (`src/designs/companies/`, PowerMatch Platform): company list (Team → Companies), from the owner's screenshot, same style as Employees. Page `companies/CompaniesPage.tsx`, logic `companies/logic.ts`. See its `README.md`.
+- Candidates inside Jobs (`src/designs/candidates/`, PowerMatch Platform): candidate list (Jobs → Candidates), from the owner's screenshot, same style as Jobs. Page `candidates/CandidatesPage.tsx`, logic `candidates/logic.ts`. See its `README.md`.
+- Jobs inside Jobs (`src/designs/jobs/`, PowerMatch Platform): job list (Jobs → Jobs), from the owner's screenshot, same style as Companies. Page `jobs/JobsPage.tsx`, logic `jobs/logic.ts`. See its `README.md`.
 - Test designs (`src/designs/test-designs/`): sandbox for trying designs only. When the owner says one is final, move it to the design it belongs to (as a version or a view there), remove it from Test designs, and note the move in the changelog. Experiments here may reuse pieces from any design but nothing else may import from test-designs. Now: A–D = copy of Notes in inbox A–D (own copy of its notes UI in `test-designs/notes-inbox/`) testing tags: companies / candidates / applicants tagged on a note show it on their profile too (see its README).
 - Profile Completion and Next Steps (`src/designs/profile-completion/`): candidate profile creation, one question per screen, phone + desktop side by side (candidate-facing, so mobile matters). A = Step by step V2, ported from the owner's HTML. Logic in `flow/useProfileFlow.ts` + `flow/flow.ts`, UI in `flow/ui/`, images in `public/profile-completion/`. See its `README.md`.
 - Profile Completion Mobile View (`profile-completion-mobile/`) and Web View (`profile-completion-web/`): one screen full screen (phone / desktop), came from the Create profile button. Both are thin wrappers around `profile-completion/parts/FullScreenPreview.tsx` (adds a "Skip to end" toolbar button → review step with demo answers; Mobile View alone shows the new "Profile created" step via `MobileScreen createdScreen`: A = page `flow/ui/ProfileCreatedMobile.tsx`, B = pop-over `flow/ui/ProfileCreatedSheet.tsx`); change the flow in `profile-completion/flow/`.
@@ -77,9 +78,10 @@ Controlled inputs use `value` + `onChange(value)`; named slots are props that ta
 | `PmStatusPill` | `tone` success·warning·error·info·neutral·brand, `dot` (default true), `bordered` (outlined style used in side panels) |
 | `PmMatchChip` | `score` (always green) |
 | `PmAvatar` | `name` (initials) or `src`, `size` (px), `palette` 0–3 |
-| `PmFilterBar` | The filter row for lists (owner's Figma): search field (optional), checkbox filters, Clear filter, chips below. `query` + `onQueryChange` + `searchPlaceholder` (leave out for no search field), `filters: [{ label, icon, options, value: string[], onChange, searchable?, searchPlaceholder?, searchOptions?, note? }]`, `quickFilters: [{ label, value: boolean, onChange }]` (optional on/off checkboxes on a second row), `onClear`, `actions` (right side). Used by Payroll v3, Invoice v2, Time Registration v2, Contracts v3, Employees, Companies and Jobs |
+| `PmFilterBar` | The filter row for lists (owner's Figma): search field (optional), checkbox filters, Clear filter, chips below. `query` + `onQueryChange` + `searchPlaceholder` (leave out for no search field), `filters: [{ label, icon, options, value: string[], onChange, searchable?, searchPlaceholder?, searchOptions?, modes?, note? }]`, `quickFilters: [{ label, value: boolean, onChange }]` (optional on/off checkboxes on a second row), `onClear`, `actions` (right side). Used by Payroll v3, Invoice v2, Time Registration v2, Contracts v3, Employees, Companies, Jobs and Candidates |
+| `locationFilters()` | The Location and Distance filters for `PmFilterBar` (any town, street or distance can be typed; distance in kilometers or minutes); logic in `src/lib/locations.ts` (`locationTest`, `canMeasure`, `townOptions`). Used by Jobs and Candidates |
 | `PmSortMenu` | Sort button + menu: `fields: [{ value, label }]`, `value: { field \| null, direction }` + `onChange` |
-| `PmLoadMore` | Loader under a list that loads more on scroll: `onLoad`; give it a new `key` after each load. Used by Employees, Companies and Jobs |
+| `PmLoadMore` | Loader under a list that loads more on scroll: `onLoad`; give it a new `key` after each load. Used by Employees, Companies, Jobs and Candidates |
 | `PmToggle` | `checked` + `onChange(boolean)`, `label` (accessible name). Yellow when on |
 | `PmCard` | `padding` (Tailwind class, default `p-5`), `className` |
 | `PmTabs` | `value` + `onChange(key)`, `tabs: [{ key, label, count? }]` |
@@ -101,6 +103,7 @@ Mock data (`@/mock`) — each status map is `{ key: { tone, label } }`, ready fo
 - Contracts v3 (`src/mock/contracts-v3.ts`): `contractList`, `contractRecruiters`
 - Employees (`src/mock/employees.ts`): `employeeList`
 - Companies (`src/mock/companies.ts`): `companyList` (not the older, shorter `companies`)
+- Candidates (`src/mock/candidates.ts`): `candidateList` (not the older, shorter `candidates`)
 - Jobs (`src/mock/jobs.ts`): `jobList` (not the older, shorter `jobs`) · `danishPlaces` (`src/mock/places.ts`): towns with positions
 - Time registration (`src/mock/time.ts`): `timeInRange(range)`, `defaultTimeRange`
 - Helpers: `candidateById(id)`, `jobById(id)`, `dkk(n)`

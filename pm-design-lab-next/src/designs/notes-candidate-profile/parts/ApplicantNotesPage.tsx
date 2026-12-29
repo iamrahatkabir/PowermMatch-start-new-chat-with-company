@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { notesPerson, personNotes, PERSON_STATUSES } from '@/mock'
 import type { NoteTypeMode } from '@/designs/notes-inbox/notes/noteTypes'
 import { ProfileNotesPage } from '@/designs/notes-profile/parts/ProfileNotesPage'
+import { useOpenPage } from '@/ds'
 import { ApplicantHeader } from '../profile/ApplicantHeader'
 
 const tabs = [
@@ -15,11 +16,12 @@ const tabs = [
 ]
 
 export function ApplicantNotesPage({ noteTypes }: { noteTypes: NoteTypeMode }) {
+  const openPage = useOpenPage()
   const [status, setStatus] = useState(notesPerson.status)
   return (
     <ProfileNotesPage
       active="jobs-applicants"
-      header={<ApplicantHeader person={{ ...notesPerson, status }} statuses={PERSON_STATUSES} onStatusChange={setStatus} />}
+      header={<ApplicantHeader person={{ ...notesPerson, status }} statuses={PERSON_STATUSES} onStatusChange={setStatus} onBack={() => openPage('jobs-applicants')} />}
       tabs={tabs}
       notes={personNotes}
       noteTypes={noteTypes}

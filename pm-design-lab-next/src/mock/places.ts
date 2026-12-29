@@ -1,6 +1,6 @@
 // Danish towns with their (rounded) position, for searching a location that no job is in. Prototype only: the real
 // product looks places up in an address service.
-import type { Place } from '@/designs/jobs/jobs/types'
+import type { Place } from '@/lib/locations'
 
 export const danishPlaces: Place[] = [
   { name: 'København', aliases: ['Copenhagen'], position: [55.676, 12.568] }, { name: 'Frederiksberg', position: [55.678, 12.532] },

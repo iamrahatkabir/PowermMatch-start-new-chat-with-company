@@ -1,4 +1,5 @@
 // Shared PowerMatch components. Import what you need: import { PmButton, PmAvatar } from '@/ds'
+export { locationFilters } from './locationFilters'
 export { PmAppHeader } from './PmAppHeader'
 export { PmAppShell } from './PmAppShell'
 export { PmAvatar } from './PmAvatar'

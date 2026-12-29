@@ -2,6 +2,9 @@
 
 ## 2026-12-29
 
+- **Jobs and Candidates, Distance filter:** measures in kilometers or minutes (driving time), with a switch inside the same filter (`modes` in `PmFilterBar`). Typing "45 min" or "60 km" also picks the unit. Owner asked.
+- **Renamed designs:** Companies inside Team, Employees inside Team, Jobs inside Jobs (links are unchanged). Owner asked.
+- **New design Candidates inside Jobs** (`src/designs/candidates/`): candidate list from the owner's screenshot, in the same style as Jobs. New mock `src/mock/candidates.ts`. The Location and Distance filters from Jobs are now shared (`locationFilters`, `src/lib/locations.ts`). Jobs → Candidates in the menu opens it instead of the candidate profile; a name in the list opens the profile, and its breadcrumb goes back to the list. Owner asked.
 - **Jobs, Location filter:** any location can be searched and chosen, also when no job is there; the Distance filter measures from it. New mock `src/mock/places.ts`. Owner asked.
 - **Jobs, Distance filter:** no longer blocked before a location is chosen; it can be picked first, with a note to choose a location (`note` in `PmFilterBar`). Owner asked.
 - **Jobs, candidate steps:** Application Received, Telephone Screening, Presentation, Job Interview, Employee. Owner's names.
