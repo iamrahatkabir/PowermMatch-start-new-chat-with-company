@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- **Contracts v3, Account Type:** the filter now has Account Created and No Account Yet (the company or candidate has a red ring) instead of Company / Private. Owner asked.
+- **Contracts v3, statuses:** the Status filter has Missing Details, Not Signed and Signed, in that order (Withdrawn only has its toggle); sorting by Status uses the same order. Owner asked.
 - **Contracts v3, sort:** the Sort menu now has Creation Date, Effective Date and Status, plus Ascending / Descending (Company Name and Candidate Name are gone). Owner's screenshot.
 - **New design Contracts v3** (`src/designs/contracts-v3/`, PowerMatch Platform): contract list from the owner's Figma (recruiter photos, totals, tabs, Show Withdrawn, table with row actions) with our own header, menu and shared filter bar. New mock `src/mock/contracts-v3.ts`, images in `public/contracts-v3/`. Owner asked.
 - **Invoice v2, buttons:** Export, New Invoice, Clear Filter, the Invoice No. header and the row's eye and three dots are now shadcn buttons in PowerMatch colors; the search field (`PmFilterBar`) is the shadcn input. Owner asked.

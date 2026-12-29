@@ -1,4 +1,4 @@
-// Contracts v3. The first rows are from the owner's Figma; account types, contact details, recruiter names and the rest are made up.
+// Contracts v3. The first rows are from the owner's Figma; contact details, recruiter names and the rest are made up.
 import type { Contract, ContractParty, ContractStatus, Recruiter } from '@/designs/contracts-v3/contracts/types'
 
 export const contractRecruiters: Recruiter[] = ['Mette Jensen', 'Freja Holm', 'Mikkel Dahl', 'Jonas Mbeki', 'Clara Winther']
@@ -38,7 +38,6 @@ const build = (recruiterId: string, rows: Row[]): Contract[] => rows.map(([numbe
   return {
     id: `con-${number}`, number, recruiterId, type, status,
     company: co[company], candidate: person,
-    accountType: company === 'fyrstenborg' ? 'private' : 'company',
     contactPerson: CONTACTS[co[company].id],
     phone: `+45 20 11 40 0${person.id.slice(1)}`,
     email: `${candidate}@example.dk`,

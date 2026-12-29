@@ -1,5 +1,5 @@
 export type ContractStatus = 'not-signed' | 'missing-details' | 'signed' | 'withdrawn'
-export type AccountType = 'company' | 'private'
+export type AccountType = 'created' | 'none'
 export type AvatarTone = 'gray' | 'green' | 'orange' | 'purple' | 'pink' | 'rose'
 
 /** A company or a candidate. hasPin false = has not created a PIN yet (red ring) */
@@ -12,7 +12,6 @@ export type Contract = {
   number: number
   recruiterId: string
   company: ContractParty
-  accountType: AccountType
   candidate: ContractParty
   /** Not shown, only searched */
   contactPerson: string
