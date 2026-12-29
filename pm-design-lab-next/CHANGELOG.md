@@ -2,6 +2,8 @@
 
 ## 2026-12-29
 
+- **Jobs and Candidates, Distance filter:** removed the text "Choose a location to measure from" (`note` in `PmFilterBar` is gone). Owner asked.
+- **Jobs and Candidates, Distance filter:** no checkboxes, because only one distance can be chosen; the chosen one has a check icon on the right and the list closes after choosing (`single` in `PmFilterBar`, for every filter with one choice). Owner asked.
 - **Jobs and Candidates, Distance filter:** measures in kilometers or minutes (driving time), with a switch inside the same filter (`modes` in `PmFilterBar`). Typing "45 min" or "60 km" also picks the unit. Owner asked.
 - **Renamed designs:** Companies inside Team, Employees inside Team, Jobs inside Jobs (links are unchanged). Owner asked.
 - **New design Candidates inside Jobs** (`src/designs/candidates/`): candidate list from the owner's screenshot, in the same style as Jobs. New mock `src/mock/candidates.ts`. The Location and Distance filters from Jobs are now shared (`locationFilters`, `src/lib/locations.ts`). Jobs → Candidates in the menu opens it instead of the candidate profile; a name in the list opens the profile, and its breadcrumb goes back to the list. Owner asked.

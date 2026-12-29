@@ -53,7 +53,7 @@ export function JobsPage({ jobs, places = NO_PLACES, onExport, onAddJob, ...acti
       </div>
 
       <div className="flex flex-col gap-4">
-        <JobFilters value={filter} onChange={changeFilter} towns={towns} companies={companies} places={places} measurable={canMeasure(filter.towns, jobs, places)} sort={sort} onSortChange={changeSort} />
+        <JobFilters value={filter} onChange={changeFilter} towns={towns} companies={companies} places={places} sort={sort} onSortChange={changeSort} />
         {found.length ? (
           <>
             <JobTable jobs={found.slice(0, loaded)} {...actions} />

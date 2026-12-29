@@ -58,7 +58,7 @@ export function CandidatesPage({ candidates, places = NO_PLACES, onExport, onAdd
       </div>
 
       <div className="flex flex-col gap-4">
-        <CandidateFilters value={filter} onChange={changeFilter} towns={towns} jobTitles={jobTitles} places={places} measurable={measurable} sort={sort} onSortChange={changeSort} />
+        <CandidateFilters value={filter} onChange={changeFilter} towns={towns} jobTitles={jobTitles} places={places} sort={sort} onSortChange={changeSort} />
         {found.length ? (
           <>
             <CandidateTable candidates={found.slice(0, loaded)} allIds={found.map((c) => c.id)} selected={selected} onSelectedChange={setSelected} onView={onView} />

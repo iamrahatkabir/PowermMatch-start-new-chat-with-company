@@ -14,12 +14,10 @@ type Options = {
   options: { value: string; label: string }[]
   /** Towns that can be searched, also when nothing is there */
   places: Place[]
-  /** canMeasure(): a chosen location has a known position */
-  measurable: boolean
 }
 
 /** The Location and Distance filters for PmFilterBar. Any location and any distance can be typed. */
-export function locationFilters({ towns, distance, onChange, options, places, measurable }: Options): PmFilter[] {
+export function locationFilters({ towns, distance, onChange, options, places }: Options): PmFilter[] {
   return [
     {
       label: 'Location',
@@ -33,6 +31,7 @@ export function locationFilters({ towns, distance, onChange, options, places, me
     },
     {
       label: 'Distance',
+      single: true,
       icon: <Radius {...icon} />,
       options: distanceOptions(distance),
       searchable: true,
@@ -41,10 +40,7 @@ export function locationFilters({ towns, distance, onChange, options, places, me
       // 20 km and 20 min are not the same, so switching starts over
       modes: { options: DISTANCE_UNITS, value: distance.unit, onChange: (unit) => onChange({ distance: { amount: null, unit: unit as DistanceUnit } }) },
       value: distance.amount === null ? [] : [`${distance.amount} ${distance.unit}`],
-      // One distance at a time: the last one ticked
-      onChange: (list) => onChange({ distance: list.length ? readDistance(list[list.length - 1]) : { ...distance, amount: null } }),
-      // Measured from the chosen locations, so it waits until there is one
-      note: measurable ? undefined : towns.length ? 'Choose a town to measure from' : 'Choose a location to measure from',
+      onChange: (list) => onChange({ distance: list.length ? readDistance(list[0]) : { ...distance, amount: null } }),
     },
   ]
 }

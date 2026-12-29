@@ -14,8 +14,6 @@ type Props = {
   jobTitles: Option[]
   /** Towns that can be searched, also without candidates */
   places: Place[]
-  /** A chosen location has a known position, so a distance can be measured from it */
-  measurable: boolean
   sort: CandidateSort
   onSortChange: (sort: CandidateSort) => void
 }
@@ -23,7 +21,7 @@ type Props = {
 const icon = { size: 20, strokeWidth: 1.5, className: 'text-gray-600' }
 
 /** Candidate filters in the shared filter bar. Everything applies at once. */
-export function CandidateFilters({ value, onChange, towns, jobTitles, places, measurable, sort, onSortChange }: Props) {
+export function CandidateFilters({ value, onChange, towns, jobTitles, places, sort, onSortChange }: Props) {
   const set = (change: Partial<CandidateFilter>) => onChange({ ...value, ...change })
   return (
     <PmFilterBar
@@ -32,7 +30,7 @@ export function CandidateFilters({ value, onChange, towns, jobTitles, places, me
       onQueryChange={(query) => set({ query })}
       onClear={() => onChange(EMPTY_FILTER)}
       filters={[
-        ...locationFilters({ towns: value.towns, distance: value.distance, onChange: set, options: towns, places, measurable }),
+        ...locationFilters({ towns: value.towns, distance: value.distance, onChange: set, options: towns, places }),
         { label: 'Job Title', searchable: true, icon: <BriefcaseBusiness {...icon} />, options: jobTitles, value: value.jobTitles, onChange: (list) => set({ jobTitles: list }) },
         { label: 'Status', icon: <CircleDashed {...icon} />, options: STATUS_OPTIONS, value: value.statuses, onChange: (list) => set({ statuses: list as CandidateStatus[] }) },
         { label: 'Rating', icon: <Star {...icon} />, options: RATING_OPTIONS, value: value.ratings, onChange: (list) => set({ ratings: list }) },
