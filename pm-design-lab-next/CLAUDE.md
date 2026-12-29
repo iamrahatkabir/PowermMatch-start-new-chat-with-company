@@ -48,6 +48,7 @@ Always design for edge cases, not just the happy path: long names, long text, ma
 - Contracts v3 (`src/designs/contracts-v3/`, PowerMatch Platform): contract list, from the owner's Figma. Page `contracts/ContractsPage.tsx`, logic `contracts/logic.ts`. See its `README.md`.
 - Time Registration v2 (`src/designs/time-registration-v2/`, PowerMatch Platform): hours per employee per weekday, from the owner's screenshot. Page `time/TimePage.tsx`, logic `time/logic.ts`. See its `README.md`.
 - Employees (`src/designs/employees/`, PowerMatch Platform): employee list (Team → Employees), from the owner's screenshot. Page `employees/EmployeesPage.tsx`, logic `employees/logic.ts`. See its `README.md`.
+- Companies (`src/designs/companies/`, PowerMatch Platform): company list (Team → Companies), from the owner's screenshot, same style as Employees. Page `companies/CompaniesPage.tsx`, logic `companies/logic.ts`. See its `README.md`.
 - Test designs (`src/designs/test-designs/`): sandbox for trying designs only. When the owner says one is final, move it to the design it belongs to (as a version or a view there), remove it from Test designs, and note the move in the changelog. Experiments here may reuse pieces from any design but nothing else may import from test-designs. Now: A–D = copy of Notes in inbox A–D (own copy of its notes UI in `test-designs/notes-inbox/`) testing tags: companies / candidates / applicants tagged on a note show it on their profile too (see its README).
 - Profile Completion and Next Steps (`src/designs/profile-completion/`): candidate profile creation, one question per screen, phone + desktop side by side (candidate-facing, so mobile matters). A = Step by step V2, ported from the owner's HTML. Logic in `flow/useProfileFlow.ts` + `flow/flow.ts`, UI in `flow/ui/`, images in `public/profile-completion/`. See its `README.md`.
 - Profile Completion Mobile View (`profile-completion-mobile/`) and Web View (`profile-completion-web/`): one screen full screen (phone / desktop), came from the Create profile button. Both are thin wrappers around `profile-completion/parts/FullScreenPreview.tsx` (adds a "Skip to end" toolbar button → review step with demo answers; Mobile View alone shows the new "Profile created" step via `MobileScreen createdScreen`: A = page `flow/ui/ProfileCreatedMobile.tsx`, B = pop-over `flow/ui/ProfileCreatedSheet.tsx`); change the flow in `profile-completion/flow/`.
@@ -75,8 +76,9 @@ Controlled inputs use `value` + `onChange(value)`; named slots are props that ta
 | `PmStatusPill` | `tone` success·warning·error·info·neutral·brand, `dot` (default true), `bordered` (outlined style used in side panels) |
 | `PmMatchChip` | `score` (always green) |
 | `PmAvatar` | `name` (initials) or `src`, `size` (px), `palette` 0–3 |
-| `PmFilterBar` | The filter row for lists (owner's Figma): search field (optional), checkbox filters, Clear filter, chips below. `query` + `onQueryChange` + `searchPlaceholder` (leave out for no search field), `filters: [{ label, icon, options, value: string[], onChange, searchable? }]`, `onClear`, `actions` (right side). Used by Payroll v3, Invoice v2, Time Registration v2, Contracts v3 and Employees |
+| `PmFilterBar` | The filter row for lists (owner's Figma): search field (optional), checkbox filters, Clear filter, chips below. `query` + `onQueryChange` + `searchPlaceholder` (leave out for no search field), `filters: [{ label, icon, options, value: string[], onChange, searchable? }]`, `quickFilters: [{ label, value: boolean, onChange }]` (optional on/off checkboxes on a second row), `onClear`, `actions` (right side). Used by Payroll v3, Invoice v2, Time Registration v2, Contracts v3, Employees and Companies |
 | `PmSortMenu` | Sort button + menu: `fields: [{ value, label }]`, `value: { field \| null, direction }` + `onChange` |
+| `PmLoadMore` | Loader under a list that loads more on scroll: `onLoad`; give it a new `key` after each load. Used by Employees and Companies |
 | `PmToggle` | `checked` + `onChange(boolean)`, `label` (accessible name). Yellow when on |
 | `PmCard` | `padding` (Tailwind class, default `p-5`), `className` |
 | `PmTabs` | `value` + `onChange(key)`, `tabs: [{ key, label, count? }]` |
@@ -97,6 +99,7 @@ Mock data (`@/mock`) — each status map is `{ key: { tone, label } }`, ready fo
 - Invoices (`src/mock/invoices.ts`): `invoiceList`
 - Contracts v3 (`src/mock/contracts-v3.ts`): `contractList`, `contractRecruiters`
 - Employees (`src/mock/employees.ts`): `employeeList`
+- Companies (`src/mock/companies.ts`): `companyList` (not the older, shorter `companies`)
 - Time registration (`src/mock/time.ts`): `timeInRange(range)`, `defaultTimeRange`
 - Helpers: `candidateById(id)`, `jobById(id)`, `dkk(n)`
 
@@ -118,7 +121,7 @@ Spacing: the default 4px scale. Card padding `p-4`–`p-6`, gaps `gap-4`–`gap-
 
 ## Brand rules
 - **Date pickers:** a two-month range calendar (shadcn Calendar, Cancel / Apply) only, no quick presets (Today, Last 7 days…). Applies to every design.
-- **Tables:** never pagination; more rows load while scrolling (`LoadMore` in `src/designs/employees/employees/`), as in the live product (owner).
+- **Tables:** never pagination; more rows load while scrolling (`PmLoadMore`), as in the live product (owner).
 - Yellow is ≤5% of a screen: primary CTA, logo, active nav, small "New" badges, icon tiles. Match scores are green.
 - Page background `bg-gray-50`, surfaces white, **always** a 1px `border-gray-200` (or `border-gray-300` on inputs). No shadow-only cards, no gradients, no glassmorphism.
 - Hover changes color only (no lift or scale). Focus is the soft gray ring, never a colored ring.

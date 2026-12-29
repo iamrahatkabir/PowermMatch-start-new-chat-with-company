@@ -2,9 +2,9 @@
 import { useMemo, useState } from 'react'
 import { ChevronRight, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { PmLoadMore } from '@/ds'
 import { EmployeeFilters } from './EmployeeFilters'
 import { EmployeeTable } from './EmployeeTable'
-import { LoadMore } from './LoadMore'
 import { BATCH_SIZE, DEFAULT_FILTER, DEFAULT_SORT, EMPTY_FILTER, filterEmployees, isFiltered, optionsOf, sortEmployees } from './logic'
 import type { Employee, EmployeeFilter, EmployeeSort } from './types'
 
@@ -55,7 +55,7 @@ export function EmployeesPage({ employees, onExport, onAddEmployee, onView }: Pr
         {found.length ? (
           <>
             <EmployeeTable employees={found.slice(0, loaded)} allIds={found.map((e) => e.id)} selected={selected} onSelectedChange={setSelected} onView={onView} />
-            {loaded < found.length && <LoadMore key={loaded} onLoad={() => setLoaded(loaded + BATCH_SIZE)} />}
+            {loaded < found.length && <PmLoadMore key={loaded} onLoad={() => setLoaded(loaded + BATCH_SIZE)} />}
           </>
         ) : (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 px-6 py-16 text-center">

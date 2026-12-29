@@ -18,12 +18,16 @@ export type PmFilter = {
   searchable?: boolean
 }
 
+/** On/off filter: a plain checkbox on its own row under the others */
+export type PmQuickFilter = { label: string; value: boolean; onChange: (on: boolean) => void }
+
 type Props = {
   /** Search field; leave out all three for a bar without one */
   query?: string
   onQueryChange?: (query: string) => void
   searchPlaceholder?: string
   filters: PmFilter[]
+  quickFilters?: PmQuickFilter[]
   /** Clear filter: empty the search field and all filters */
   onClear: () => void
   /** Right side, e.g. PmSortMenu */
@@ -34,8 +38,9 @@ type Props = {
 const button = 'gap-1 px-3 text-gray-700 [&_svg]:size-5!'
 
 /** Search (optional), checkbox filters and Clear filter, with the chosen filters as chips below. Everything applies at once. */
-export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filters, onClear, actions }: Props) {
+export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filters, quickFilters = [], onClear, actions }: Props) {
   const anyChosen = filters.some((f) => f.value.length > 0)
+  const anyOn = quickFilters.some((f) => f.value)
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
@@ -51,7 +56,7 @@ export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filt
             />
           )}
           {filters.map((f) => <CheckboxFilter key={f.label} {...f} />)}
-          {(anyChosen || !!query.trim()) && (
+          {(anyChosen || anyOn || !!query.trim()) && (
             <Button type="button" variant="ghost" size="lg" className={`${button} bg-gray-50 hover:bg-gray-100`} onClick={onClear}>
               <img src="/brand/filters/x-close.svg" width={20} height={20} alt="" /><span className="px-0.5">Clear filter</span>
             </Button>
@@ -59,6 +64,17 @@ export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filt
         </div>
         {actions}
       </div>
+
+      {quickFilters.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 py-1.5">
+          {quickFilters.map((f) => (
+            <label key={f.label} className="flex cursor-pointer items-center gap-2 text-sm font-medium whitespace-nowrap text-gray-700 select-none">
+              <Checkbox checked={f.value} onCheckedChange={(on) => f.onChange(on === true)} className="border-gray-300 bg-white data-checked:border-gray-600 data-checked:bg-gray-600 data-checked:text-white" />
+              {f.label}
+            </label>
+          ))}
+        </div>
+      )}
 
       {anyChosen && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">

@@ -2,6 +2,9 @@
 
 ## 2026-12-29
 
+- **Companies, quick filters:** Active Jobs, Has Employee and Unpaid Invoice are now checkboxes instead of buttons, so they don't look like the filter menus (`quickFilters` in `PmFilterBar`). Owner asked.
+- **Companies, Industry filter:** uses the owner's building icon (`public/brand/filters/industry.svg`). Owner asked.
+- **New design Companies** (`src/designs/companies/`, PowerMatch Platform): company list (Team → Companies) from the owner's screenshot, in the same style as Employees. New mock `src/mock/companies.ts`. The shared `PmFilterBar` got `quickFilters` (on/off buttons: Active Jobs, Has Employee, Unpaid Invoice), and the scroll loader from Employees is now the shared `PmLoadMore`. Owner asked.
 - **Employees, no pagination:** more rows load while scrolling, as in the live product. No other table had page numbers. Owner asked.
 - **Employees, sort:** the Sort menu now has Employee, Job Title, Added Date and Status, and opens on Added Date, Descending. Owner's screenshot.
 - **New design Employees** (`src/designs/employees/`, PowerMatch Platform): employee list from the owner's screenshot (breadcrumb, count, Export, Add Employee, table) in the style of the other lists: shared filter bar and sort, shadcn buttons. New mock `src/mock/employees.ts`. Owner asked.

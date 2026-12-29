@@ -4,7 +4,7 @@ Internal employee list (Team → Employees, desktop only), built 29.12.2026 from
 
 ## Files
 - `employees/EmployeesPage.tsx`: the page. Props: `employees`, `onExport`, `onAddEmployee`, `onView(id)` (name clicked).
-- `employees/EmployeeFilters.tsx` (wraps the shared `PmFilterBar` + `PmSortMenu`), `EmployeeTable.tsx`, `EmployeeAvatar.tsx`. `LoadMore.tsx` is the loader under the table.
+- `employees/EmployeeFilters.tsx` (wraps the shared `PmFilterBar` + `PmSortMenu`), `EmployeeTable.tsx`, `EmployeeAvatar.tsx`. The loader under the table is the shared `PmLoadMore`.
 - `employees/types.ts`: data shapes. `employees/logic.ts`: filter, sort, formats, rows per load (25).
 - `parts/EmployeesPreview.tsx`: prototype only. Mock: `src/mock/employees.ts` (776 active, 48 inactive).
 

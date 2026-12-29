@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 import { LoaderCircle } from 'lucide-react'
 
 /** Loader under an infinite list: calls onLoad each time it scrolls into view. Give it a new `key` after each load. */
-export function LoadMore({ onLoad }: { onLoad: () => void }) {
+export function PmLoadMore({ onLoad }: { onLoad: () => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const load = useRef(onLoad)
   useEffect(() => { load.current = onLoad })
