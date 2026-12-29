@@ -36,7 +36,7 @@ export const PM_NAV: NavItem[] = [
   { key: 'invoicing', label: 'Invoicing', icon: 'document-text' },
   {
     key: 'team', label: 'Team', icon: 'profile-2user', children: [
-      { key: 'candidates', label: 'Candidates', icon: 'user-tick' },
+      { key: 'candidates', label: 'Employees', icon: 'user-tick' },
       { key: 'companies', label: 'Companies', icon: 'building' },
     ],
   },
