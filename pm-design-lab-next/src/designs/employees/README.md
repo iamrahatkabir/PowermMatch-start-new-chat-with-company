@@ -4,14 +4,15 @@ Internal employee list (Team → Employees, desktop only), built 29.12.2026 from
 
 ## Files
 - `employees/EmployeesPage.tsx`: the page. Props: `employees`, `onExport`, `onAddEmployee`, `onView(id)` (name clicked).
-- `employees/EmployeeFilters.tsx` (wraps the shared `PmFilterBar` + `PmSortMenu`), `EmployeeTable.tsx`, `EmployeeAvatar.tsx`. Paging is `NotesPagination` from `notes-profile/notes/`.
-- `employees/types.ts`: data shapes. `employees/logic.ts`: filter, sort, formats, page size (25).
+- `employees/EmployeeFilters.tsx` (wraps the shared `PmFilterBar` + `PmSortMenu`), `EmployeeTable.tsx`, `EmployeeAvatar.tsx`. `LoadMore.tsx` is the loader under the table.
+- `employees/types.ts`: data shapes. `employees/logic.ts`: filter, sort, formats, rows per load (25).
 - `parts/EmployeesPreview.tsx`: prototype only. Mock: `src/mock/employees.ts` (776 active, 48 inactive).
 
 ## Behaviour
 - **Opens on active employees**, as in the screenshot. The number in the title is how many match the filters.
-- **Filters** apply at once, no Search button: search field (name, email, phone, address), Job Title, Status, Town. Clear filter shows everyone, inactive too. Filtering unticks rows and goes back to page 1; ticks stay when changing page.
+- **Filters** apply at once, no Search button: search field (name, email, phone, address), Job Title, Status, Town. Clear filter shows everyone, inactive too. Filtering unticks rows and starts from the top.
 - **Sort** (owner): Employee, Job Title, Added Date, Status + Ascending / Descending. Opens on Added Date, Descending (newest first).
+- **No pagination** (owner): 25 more rows load when the list is scrolled to the end. The box in the table header ticks everyone who matches the filters, loaded or not.
 - **Missing data** shows "-". A photo that cannot be loaded shows initials.
 - No action yet: Export, Add Employee, the name (only callbacks), ticked rows.
 

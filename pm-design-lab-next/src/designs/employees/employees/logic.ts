@@ -1,6 +1,7 @@
 import type { Employee, EmployeeFilter, EmployeeSort, EmployeeSortField, EmployeeStatus } from './types'
 
-export const PAGE_SIZE = 25
+/** Rows added each time the list is scrolled to the end */
+export const BATCH_SIZE = 25
 
 export const EMPTY_FILTER: EmployeeFilter = { query: '', jobTitles: [], statuses: [], towns: [] }
 /** The page opens on active employees */

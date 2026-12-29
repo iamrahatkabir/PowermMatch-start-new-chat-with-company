@@ -118,6 +118,7 @@ Spacing: the default 4px scale. Card padding `p-4`–`p-6`, gaps `gap-4`–`gap-
 
 ## Brand rules
 - **Date pickers:** a two-month range calendar (shadcn Calendar, Cancel / Apply) only, no quick presets (Today, Last 7 days…). Applies to every design.
+- **Tables:** never pagination; more rows load while scrolling (`LoadMore` in `src/designs/employees/employees/`), as in the live product (owner).
 - Yellow is ≤5% of a screen: primary CTA, logo, active nav, small "New" badges, icon tiles. Match scores are green.
 - Page background `bg-gray-50`, surfaces white, **always** a 1px `border-gray-200` (or `border-gray-300` on inputs). No shadow-only cards, no gradients, no glassmorphism.
 - Hover changes color only (no lift or scale). Focus is the soft gray ring, never a colored ring.

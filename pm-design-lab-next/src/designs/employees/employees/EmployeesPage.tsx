@@ -1,11 +1,11 @@
 'use client'
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ChevronRight, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { NotesPagination } from '@/designs/notes-profile/notes/NotesPagination'
 import { EmployeeFilters } from './EmployeeFilters'
 import { EmployeeTable } from './EmployeeTable'
-import { DEFAULT_FILTER, DEFAULT_SORT, EMPTY_FILTER, filterEmployees, isFiltered, optionsOf, PAGE_SIZE, sortEmployees } from './logic'
+import { LoadMore } from './LoadMore'
+import { BATCH_SIZE, DEFAULT_FILTER, DEFAULT_SORT, EMPTY_FILTER, filterEmployees, isFiltered, optionsOf, sortEmployees } from './logic'
 import type { Employee, EmployeeFilter, EmployeeSort } from './types'
 
 type Props = {
@@ -20,20 +20,18 @@ export function EmployeesPage({ employees, onExport, onAddEmployee, onView }: Pr
   const [filter, setFilter] = useState<EmployeeFilter>(DEFAULT_FILTER)
   const [sort, setSort] = useState<EmployeeSort>(DEFAULT_SORT)
   const [selected, setSelected] = useState<string[]>([])
-  const [page, setPage] = useState(1)
-  const top = useRef<HTMLDivElement>(null)
+  const [loaded, setLoaded] = useState(BATCH_SIZE)
 
   const jobTitles = useMemo(() => optionsOf(employees.map((e) => e.jobTitle)), [employees])
   const towns = useMemo(() => optionsOf(employees.map((e) => e.town)), [employees])
   const found = useMemo(() => sortEmployees(filterEmployees(employees, filter), sort), [employees, filter, sort])
 
   // Rows that disappear must not stay ticked
-  const changeFilter = (f: EmployeeFilter) => { setFilter(f); setSelected([]); setPage(1) }
-  const changeSort = (s: EmployeeSort) => { setSort(s); setPage(1) }
-  const changePage = (p: number) => { setPage(p); top.current?.scrollIntoView() }
+  const changeFilter = (f: EmployeeFilter) => { setFilter(f); setSelected([]); setLoaded(BATCH_SIZE) }
+  const changeSort = (s: EmployeeSort) => { setSort(s); setLoaded(BATCH_SIZE) }
 
   return (
-    <div ref={top} className="flex min-h-full flex-col gap-6 bg-white px-8 py-6">
+    <div className="flex min-h-full flex-col gap-6 bg-white px-8 py-6">
       <div className="flex flex-col gap-4">
         <nav className="flex items-center gap-2 text-sm text-gray-600" aria-label="Breadcrumb">
           <Users size={18} strokeWidth={1.5} className="shrink-0 text-gray-500" />
@@ -56,8 +54,8 @@ export function EmployeesPage({ employees, onExport, onAddEmployee, onView }: Pr
         <EmployeeFilters value={filter} onChange={changeFilter} jobTitles={jobTitles} towns={towns} sort={sort} onSortChange={changeSort} />
         {found.length ? (
           <>
-            <EmployeeTable employees={found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)} selected={selected} onSelectedChange={setSelected} onView={onView} />
-            <NotesPagination page={page} total={found.length} pageSize={PAGE_SIZE} onPageChange={changePage} />
+            <EmployeeTable employees={found.slice(0, loaded)} allIds={found.map((e) => e.id)} selected={selected} onSelectedChange={setSelected} onView={onView} />
+            {loaded < found.length && <LoadMore key={loaded} onLoad={() => setLoaded(loaded + BATCH_SIZE)} />}
           </>
         ) : (
           <div className="flex flex-col items-center gap-3 rounded-xl border border-gray-200 px-6 py-16 text-center">

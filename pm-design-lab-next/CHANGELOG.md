@@ -2,8 +2,9 @@
 
 ## 2026-12-29
 
+- **Employees, no pagination:** more rows load while scrolling, as in the live product. No other table had page numbers. Owner asked.
 - **Employees, sort:** the Sort menu now has Employee, Job Title, Added Date and Status, and opens on Added Date, Descending. Owner's screenshot.
-- **New design Employees** (`src/designs/employees/`, PowerMatch Platform): employee list from the owner's screenshot (breadcrumb, count, Export, Add Employee, table) in the style of the other lists: shared filter bar and sort, shadcn buttons, 25 per page. New mock `src/mock/employees.ts`. Owner asked.
+- **New design Employees** (`src/designs/employees/`, PowerMatch Platform): employee list from the owner's screenshot (breadcrumb, count, Export, Add Employee, table) in the style of the other lists: shared filter bar and sort, shadcn buttons. New mock `src/mock/employees.ts`. Owner asked.
 - **Navigation bar:** Team → Candidates is now called Employees (nav key is still `candidates`). Owner asked.
 - **Navigation bar, all PowerMatch Platform pages:** new design from the owner's Figma (new icons, Inbox items All calls / Missed calls / Emails / Chats / SMS, colored counts). Collapsed by default; hover opens it over the page, the arrow next to the logo keeps it open and pushes the page, and this is remembered on every page. Admin Settings now uses the same bar (its own copy is gone). Support and Communication left the Inbox menu; Notifications stays (not in the Figma) because it opens the notification settings. Contracts v3 and Invoice v2 tables adapt their columns when the bar is open. Items in `src/ds/pmNav.ts`, icons in `public/nav/`. Owner asked.
 - **Contracts v3, Account Type:** the filter now has Account Created and No Account Yet (the company or candidate has a red ring) instead of Company / Private. Owner asked.

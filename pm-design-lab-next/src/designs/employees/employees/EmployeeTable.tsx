@@ -7,8 +7,10 @@ import { formatAdded, STATUS_PILL } from './logic'
 import type { Employee } from './types'
 
 type Props = {
-  /** The rows of the page that is shown */
+  /** The rows loaded so far */
   employees: Employee[]
+  /** Everyone who matches the filters, also those not loaded yet; ticked by the box in the header */
+  allIds: string[]
   selected: string[]
   onSelectedChange: (ids: string[]) => void
   onView?: (id: string) => void
@@ -19,9 +21,9 @@ const box = 'border-gray-300 bg-white data-checked:border-gray-600 data-checked:
 const cell = 'px-3 @min-[1250px]:px-4'
 const head = 'px-3 @min-[1250px]:px-4 text-left font-medium whitespace-nowrap'
 
-export function EmployeeTable({ employees, selected, onSelectedChange, onView }: Props) {
-  const ids = employees.map((e) => e.id)
-  const all = ids.every((id) => selected.includes(id))
+export function EmployeeTable({ employees, allIds, selected, onSelectedChange, onView }: Props) {
+  const ticked = new Set(selected)
+  const all = allIds.every((id) => ticked.has(id))
   return (
     <div className="@container shrink-0 overflow-x-auto rounded-xl border border-gray-200">
       <table className="w-full min-w-[1100px] table-fixed text-sm text-gray-600">
@@ -31,9 +33,9 @@ export function EmployeeTable({ employees, selected, onSelectedChange, onView }:
               <span className="flex items-center gap-3">
                 <Checkbox
                   className={box}
-                  aria-label="Select all employees on this page"
+                  aria-label="Select all employees"
                   checked={all}
-                  onCheckedChange={(on) => onSelectedChange(on ? [...new Set([...selected, ...ids])] : selected.filter((id) => !ids.includes(id)))}
+                  onCheckedChange={(on) => onSelectedChange(on ? allIds : [])}
                 />
                 Employee
               </span>
@@ -49,7 +51,7 @@ export function EmployeeTable({ employees, selected, onSelectedChange, onView }:
         </thead>
         <tbody className="divide-y divide-gray-200">
           {employees.map((e) => {
-            const checked = selected.includes(e.id)
+            const checked = ticked.has(e.id)
             const status = STATUS_PILL[e.status]
             const added = formatAdded(e.addedAt)
             return (
