@@ -13,6 +13,7 @@ const NAV_PAGES: Record<string, NavPage> = {
   invoicing: { slug: 'invoice-v2' },
   candidates: { slug: 'employees' },
   companies: { slug: 'companies' },
+  'jobs-all': { slug: 'jobs' },
   'jobs-applicants': { slug: 'notes-candidate-profile' }, // no candidate list yet, so the profile
   settings: { slug: 'settings' },
   'numbers-hours': settings('numbers-hours'),

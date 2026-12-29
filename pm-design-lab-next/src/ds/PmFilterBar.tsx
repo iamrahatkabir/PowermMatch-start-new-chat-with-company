@@ -16,6 +16,11 @@ export type PmFilter = {
   onChange: (value: string[]) => void
   /** Search field on top of the list */
   searchable?: boolean
+  searchPlaceholder?: string
+  /** More choices for the searched text that are not in the list, e.g. any distance or any town; shown after the list's own matches */
+  searchOptions?: (text: string) => { value: string; label: string }[]
+  /** What is still needed before the choice has an effect; shown in the list and after the chips */
+  note?: string
 }
 
 /** On/off filter: a plain checkbox on its own row under the others */
@@ -43,8 +48,9 @@ export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filt
   const anyOn = quickFilters.some((f) => f.value)
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
+      <div className="flex items-start justify-between gap-2">
+        {/* The search field gets smaller first; then the last buttons go to a second line */}
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
           {onQueryChange && (
             <Input
               type="search"
@@ -52,7 +58,7 @@ export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filt
               placeholder={searchPlaceholder}
               value={query}
               onChange={(e) => onQueryChange(e.target.value)}
-              className="h-9 w-80 border-gray-200 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-600 [&::-webkit-search-cancel-button]:hidden"
+              className="h-9 w-auto max-w-80 min-w-0 grow basis-44 border-gray-200 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-600 [&::-webkit-search-cancel-button]:hidden"
             />
           )}
           {filters.map((f) => <CheckboxFilter key={f.label} {...f} />)}
@@ -86,24 +92,31 @@ export function PmFilterBar({ query = '', onQueryChange, searchPlaceholder, filt
 }
 
 /** Button (dashed border while the filter is applied) with a checkbox list that stays open while ticking. */
-function CheckboxFilter({ label, icon, options, value, onChange, searchable }: PmFilter) {
+function CheckboxFilter({ label, icon, options, value, onChange, searchable, searchPlaceholder = 'Search', searchOptions, note }: PmFilter) {
   const [open, setOpen] = useState(false)
+  const [search, setSearch] = useState('')
+  // Matched here, not by Command: it misses choices that change while typing
+  const text = search.trim().toLowerCase()
+  const extra = (text && searchOptions?.(search)) || []
+  const shown = [...options.filter((o) => o.label.toLowerCase().includes(text)), ...extra]
+    .filter((o, i, all) => all.findIndex((x) => x.value === o.value) === i)
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover open={open} onOpenChange={(o) => { setOpen(o); setSearch('') }}>
       <PopoverTrigger asChild>
         <Button type="button" variant="outline" size="lg" className={`${button} ${value.length ? 'border-dashed border-gray-300' : ''}`}>
           {icon}<span className="px-0.5">{label}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className={`${searchable ? 'w-[320px]' : 'w-auto max-w-[320px] min-w-[186px]'} border border-gray-200 p-0 shadow-lg ring-0`}>
-        <Command tabIndex={searchable ? -1 : 0} className="p-0 outline-none [&_[data-slot=input-group]]:border-gray-200 [&_[data-slot=input-group]]:bg-white" filter={(_, search, keywords) => (keywords?.join(' ').toLowerCase().includes(search.trim().toLowerCase()) ? 1 : 0)}>
-          {searchable && <CommandInput placeholder="Search" />}
+        <Command tabIndex={searchable ? -1 : 0} className="p-0 outline-none [&_[data-slot=input-group]]:border-gray-200 [&_[data-slot=input-group]]:bg-white" shouldFilter={false}>
+          {searchable && <CommandInput placeholder={searchPlaceholder} value={search} onValueChange={setSearch} />}
+          {note && <p className="border-b border-gray-200 px-3 py-2 text-xs text-gray-600">{note}</p>}
           <CommandList className="px-1.5 py-1">
             <CommandEmpty>No results</CommandEmpty>
-            {options.map((o) => {
+            {shown.map((o) => {
               const on = value.includes(o.value)
               return (
-                <CommandItem key={o.value} value={o.value} keywords={[o.label]} aria-checked={on} className="my-0.5 rounded-md py-2.5 pr-2.5 text-gray-900 [&>svg]:hidden" onSelect={() => onChange(on ? value.filter((v) => v !== o.value) : [...value, o.value])}>
+                <CommandItem key={o.value} value={o.value} aria-checked={on} className="my-0.5 rounded-md py-2.5 pr-2.5 text-gray-900 [&>svg]:hidden" onSelect={() => onChange(on ? value.filter((v) => v !== o.value) : [...value, o.value])}>
                   <Checkbox checked={on} tabIndex={-1} aria-hidden className="pointer-events-none border-gray-300 bg-white data-checked:border-gray-600! data-checked:bg-gray-600! data-checked:text-white! [&_svg]:text-white!" />
                   <span className="min-w-0 truncate" title={o.label}>{o.label}</span>
                 </CommandItem>
@@ -117,7 +130,7 @@ function CheckboxFilter({ label, icon, options, value, onChange, searchable }: P
 }
 
 /** "Company: Nordlys × Volt × +1"; hovering +1 shows the rest */
-function Chips({ label, options, value, onChange }: PmFilter) {
+function Chips({ label, options, value, onChange, note }: PmFilter) {
   if (!value.length) return null
   const chip = (v: string) => {
     const text = options.find((o) => o.value === v)?.label ?? v
@@ -142,6 +155,7 @@ function Chips({ label, options, value, onChange }: PmFilter) {
           <HoverCardContent align="start" className="flex w-auto max-w-[320px] flex-wrap gap-1 p-2 text-xs font-medium text-gray-600">{value.slice(2).map(chip)}</HoverCardContent>
         </HoverCard>
       )}
+      {note && <span className="shrink-0 font-normal text-warning-700">{note}</span>}
     </div>
   )
 }

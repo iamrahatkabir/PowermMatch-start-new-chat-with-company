@@ -2,6 +2,11 @@
 
 ## 2026-12-29
 
+- **Jobs, Location filter:** any location can be searched and chosen, also when no job is there; the Distance filter measures from it. New mock `src/mock/places.ts`. Owner asked.
+- **Jobs, Distance filter:** no longer blocked before a location is chosen; it can be picked first, with a note to choose a location (`note` in `PmFilterBar`). Owner asked.
+- **Jobs, candidate steps:** Application Received, Telephone Screening, Presentation, Job Interview, Employee. Owner's names.
+- **Jobs, Distance filter:** 1-25 km in the list, and a search field where any distance can be typed, e.g. 50 (`searchOptions` in `PmFilterBar`). Owner asked.
+- **New design Jobs** (`src/designs/jobs/`, PowerMatch Platform): job list (Jobs → Jobs) from the owner's screenshot, in the same style as Employees and Companies, and connected to the menu. New mock `src/mock/jobs.ts`. On narrow screens the search field in `PmFilterBar` gets smaller and the last buttons go to a second line. Owner asked.
 - **All PowerMatch Platform pages are connected:** clicking an item in the navigation bar opens its page (Inbox V2, Time Registration v2, Payroll v3, Contracts v3, Invoice v2, Employees, Companies, candidate profile, Admin Settings), from every page. Mapping in `src/lab/navPages.ts`. The company profile breadcrumb goes back to Companies. Owner asked.
 - **Navigation bar:** Jobs → Applicants is now called Candidates (nav key is still `jobs-applicants`); the breadcrumb on the Applicant/Candidate profile says Candidates too, and that page now highlights Jobs → Candidates in the menu instead of Employees. Owner asked.
 - **Companies, sort:** the Sort menu now has Company Name, Industry, Added Date and Status, plus Ascending / Descending, and opens on Added Date, Descending like Employees. Owner asked.
