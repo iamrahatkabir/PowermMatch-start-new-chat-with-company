@@ -7,8 +7,8 @@ export const EMPTY_FILTER: CompanyFilter = {
   query: '', industries: [], sellers: [], statuses: [], towns: [], hasActiveJobs: false, hasEmployees: false, unpaidInvoice: false,
 }
 
-/** No field = the order the companies came in */
-export const DEFAULT_SORT: CompanySort = { field: null, direction: 'asc' }
+/** Newest first, as in Employees. No field = the order the companies came in */
+export const DEFAULT_SORT: CompanySort = { field: 'addedAt', direction: 'desc' }
 
 export const STATUS_PILL: Record<CompanyStatus, { badge: string; label: string }> = {
   lookingFor: { badge: 'border-gray-200 bg-gray-50 text-gray-700', label: 'Looking For' },
@@ -23,10 +23,11 @@ export const INVOICE_PILL: Record<CompanyInvoice, { badge: string; label: string
 
 export const STATUS_OPTIONS = (Object.keys(STATUS_PILL) as CompanyStatus[]).map((value) => ({ value, label: STATUS_PILL[value].label }))
 
+/** The Sort menu (owner's list) */
 export const SORT_FIELDS: { value: CompanySortField; label: string }[] = [
   { value: 'name', label: 'Company Name' },
-  { value: 'activeJobs', label: 'Active Jobs' },
-  { value: 'employees', label: 'Employees' },
+  { value: 'industry', label: 'Industry' },
+  { value: 'addedAt', label: 'Added Date' },
   { value: 'status', label: 'Status' },
 ]
 
@@ -53,17 +54,17 @@ export function filterCompanies(companies: CompanyRow[], f: CompanyFilter) {
     && (!f.unpaidInvoice || c.invoice === 'unpaid'))
 }
 
-/** Status sorts in the order of the Status filter */
+/** Status sorts in the order of the Status filter. Companies without an industry come last in both directions */
 export function sortCompanies(companies: CompanyRow[], { field, direction }: CompanySort) {
   if (!field) return companies
   const collator = new Intl.Collator('da')
   const order = Object.keys(STATUS_PILL)
-  const by = (a: CompanyRow, b: CompanyRow) => {
-    if (field === 'name') return collator.compare(a.name, b.name)
-    if (field === 'status') return order.indexOf(a.status) - order.indexOf(b.status)
-    return (a[field] ?? 0) - (b[field] ?? 0)
-  }
-  return [...companies].sort((a, b) => (direction === 'asc' ? by(a, b) : by(b, a)))
+  const by = (a: CompanyRow, b: CompanyRow) =>
+    field === 'status' ? order.indexOf(a.status) - order.indexOf(b.status) : collator.compare(a[field] ?? '', b[field] ?? '')
+  return [...companies].sort((a, b) => {
+    if (field === 'industry' && !a.industry !== !b.industry) return a.industry ? -1 : 1
+    return direction === 'asc' ? by(a, b) : by(b, a)
+  })
 }
 
 /** Every value once, A–Z, as filter options */

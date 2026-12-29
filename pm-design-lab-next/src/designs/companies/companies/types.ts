@@ -23,6 +23,8 @@ export type CompanyRow = {
   seller?: string
   /** No invoice yet = undefined */
   invoice?: CompanyInvoice
+  /** Local date and time, yyyy-mm-ddThh:mm; not shown, only sorted */
+  addedAt: string
   status: CompanyStatus
 }
 
@@ -38,6 +40,6 @@ export type CompanyFilter = {
   unpaidInvoice: boolean
 }
 
-export type CompanySortField = 'name' | 'activeJobs' | 'employees' | 'status'
+export type CompanySortField = 'name' | 'industry' | 'addedAt' | 'status'
 /** field null = not sorted; the direction is kept for when a field is chosen */
 export type CompanySort = { field: CompanySortField | null; direction: 'asc' | 'desc' }

@@ -2,6 +2,7 @@
 
 ## 2026-12-29
 
+- **Companies, sort:** the Sort menu now has Company Name, Industry, Added Date and Status, plus Ascending / Descending, and opens on Added Date, Descending like Employees. Owner asked.
 - **Companies, quick filters:** Active Jobs, Has Employee and Unpaid Invoice are now checkboxes instead of buttons, so they don't look like the filter menus (`quickFilters` in `PmFilterBar`). Owner asked.
 - **Companies, Industry filter:** uses the owner's building icon (`public/brand/filters/industry.svg`). Owner asked.
 - **New design Companies** (`src/designs/companies/`, PowerMatch Platform): company list (Team → Companies) from the owner's screenshot, in the same style as Employees. New mock `src/mock/companies.ts`. The shared `PmFilterBar` got `quickFilters` (on/off buttons: Active Jobs, Has Employee, Unpaid Invoice), and the scroll loader from Employees is now the shared `PmLoadMore`. Owner asked.
